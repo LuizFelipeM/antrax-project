@@ -1,2 +1,3 @@
-# antrax-project
-Antrax Project
+# Antrax Project game prototype
+
+Antrax Project game prototype
