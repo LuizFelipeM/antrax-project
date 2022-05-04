@@ -5,7 +5,8 @@ extends KinematicBody
 # camera and its orientation.
 
 
-onready var camera: CameraRig = $CameraRig
+#onready var camera: CameraRig = $CameraRig
+onready var camera: IsoCamera = $IsoCamera
 onready var skin: Mannequiny = $Mannequiny
 onready var state_machine: StateMachine = $StateMachine
 

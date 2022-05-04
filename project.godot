@@ -20,6 +20,11 @@ _global_script_classes=[ {
 "path": "res://src/Player/Camera/CameraState.gd"
 }, {
 "base": "Spatial",
+"class": "IsoCamera",
+"language": "GDScript",
+"path": "res://src/Player/IsometricCamera/IsoCamera.gd"
+}, {
+"base": "Spatial",
 "class": "Mannequiny",
 "language": "GDScript",
 "path": "res://src/Player/Mannequiny.gd"
@@ -47,6 +52,7 @@ _global_script_classes=[ {
 _global_script_class_icons={
 "CameraRig": "",
 "CameraState": "",
+"IsoCamera": "",
 "Mannequiny": "",
 "Player": "",
 "PlayerState": "",
