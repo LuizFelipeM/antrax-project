@@ -19,8 +19,12 @@ var _is_aiming: = false
 
 
 func process(delta: float) -> void:
-	camera_rig.global_transform.origin = camera_rig.player.global_transform.origin + camera_rig._position_start
+	isometric_camera.global_transform.origin = isometric_camera.player.global_transform.origin + isometric_camera._position_start
+#	Commented for disable camera rotations and make it fixed
+#	mouse_rotate(delta)
+#	towards_camera_rotate(delta)
 
+func mouse_rotate(delta: float) -> void:
 	var look_direction: = get_look_direction()
 	var move_direction: = get_move_direction()
 
@@ -30,39 +34,40 @@ func process(delta: float) -> void:
 	elif look_direction.length() > 0:
 		update_rotation(look_direction * sensitivity_gamepad * delta)
 
+func towards_camera_rotate(delta: float) -> void:
+	var move_direction: = get_move_direction()
 	var is_moving_towards_camera: bool = (
 		move_direction.x >= -deadzone and move_direction.x <= deadzone
 	)
 	if not (is_moving_towards_camera or _is_aiming):
-		auto_rotate(move_direction)
+		auto_rotate(move_direction, delta)
+	isometric_camera.rotation.y = wrapf(isometric_camera.rotation.y, -PI, PI)
 
-	camera_rig.rotation.y = wrapf(camera_rig.rotation.y, -PI, PI)
 
-
-func auto_rotate(move_direction: Vector3) -> void:
-	var offset: float = camera_rig.player.rotation.y - camera_rig.rotation.y
+func auto_rotate(move_direction: Vector3, delta: float) -> void:
+	var offset: float = isometric_camera.player.rotation.y - isometric_camera.rotation.y
 	var target_angle: float = (
-		camera_rig.player.rotation.y - 2 * PI if offset > PI
-		else camera_rig.player.rotation.y + 2 * PI if offset < -PI
-		else camera_rig.player.rotation.y
+		isometric_camera.player.rotation.y - 2 * PI if offset > PI
+		else isometric_camera.player.rotation.y + 2 * PI if offset < -PI
+		else isometric_camera.player.rotation.y
 	)
-	camera_rig.rotation.y = lerp(camera_rig.rotation.y, target_angle, 0.015)
+	isometric_camera.rotation.y = lerp(isometric_camera.rotation.y, target_angle, delta)
 
 
 func unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("zoom_in"):
-		camera_rig.zoom += ZOOM_STEP
+		isometric_camera.zoom += ZOOM_STEP
 	elif event.is_action_pressed("zoom_out"):
-		camera_rig.zoom -= ZOOM_STEP
+		isometric_camera.zoom -= ZOOM_STEP
 	elif event is InputEventMouseMotion and Input.get_mouse_mode() == Input.MOUSE_MODE_CAPTURED:
 		_input_relative += event.get_relative()
 
 
 func update_rotation(offset: Vector2) -> void:
-	camera_rig.rotation.y -= offset.x
-	camera_rig.rotation.x += offset.y * -1.0 if is_y_inverted else offset.y
-	camera_rig.rotation.x = clamp(camera_rig.rotation.x, ANGLE_X_MIN, ANGLE_X_MAX)
-	camera_rig.rotation.z = 0
+	isometric_camera.rotation.y -= offset.x
+	isometric_camera.rotation.x += offset.y * -1.0 if is_y_inverted else offset.y
+	isometric_camera.rotation.x = clamp(isometric_camera.rotation.x, ANGLE_X_MIN, ANGLE_X_MAX)
+	isometric_camera.rotation.z = 0
 
 
 # Returns the direction of the camera movement from the player

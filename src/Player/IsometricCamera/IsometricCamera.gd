@@ -1,15 +1,15 @@
 tool
 extends Spatial
-class_name CameraRig
+class_name IsometricCamera
 # Accessor class that gives the nodes in the scene access the player or some
 # frequently used nodes in the scene itself.
 
 
 signal aim_fired(target_position)
 
-onready var camera: InterpolatedCamera = $InterpolatedCamera
+onready var camera: ClippedCamera = $ClippedCamera
 onready var spring_arm: SpringArm = $SpringArm
-onready var aim_ray: RayCast = $InterpolatedCamera/AimRay
+onready var aim_ray: RayCast = $ClippedCamera/AimRay
 onready var aim_target: Sprite3D = $AimTarget
 
 var player: KinematicBody

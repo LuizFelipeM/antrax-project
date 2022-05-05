@@ -23,9 +23,9 @@ func physics_process(delta: float) -> void:
 
 	# Calculate a move direction vector relative to the camera
 	# The basis stores the (right, up, -forwards) vectors of our camera.
-	var forwards: Vector3 = player.camera.global_transform.basis.z * input_direction.z
-	var right: Vector3 = player.camera.global_transform.basis.x * input_direction.x
-	var move_direction: = forwards + right
+#	var forwards: Vector3 = input_direction.z * player.camera.global_transform.basis.z
+#	var right: Vector3 = input_direction.x * player.camera.global_transform.basis.x
+	var move_direction: = input_direction #forwards + right
 	
 	if move_direction.length() > 1.0:
 		move_direction = move_direction.normalized()

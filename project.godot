@@ -9,20 +9,15 @@
 config_version=4
 
 _global_script_classes=[ {
-"base": "Spatial",
-"class": "CameraRig",
-"language": "GDScript",
-"path": "res://src/Player/Camera/CameraRig.gd"
-}, {
 "base": "State",
 "class": "CameraState",
 "language": "GDScript",
-"path": "res://src/Player/Camera/CameraState.gd"
+"path": "res://src/Player/IsometricCamera/CameraState.gd"
 }, {
 "base": "Spatial",
-"class": "IsoCamera",
+"class": "IsometricCamera",
 "language": "GDScript",
-"path": "res://src/Player/IsometricCamera/IsoCamera.gd"
+"path": "res://src/Player/IsometricCamera/IsometricCamera.gd"
 }, {
 "base": "Spatial",
 "class": "Mannequiny",
@@ -50,9 +45,8 @@ _global_script_classes=[ {
 "path": "res://src/Main/StateMachine/StateMachine.gd"
 } ]
 _global_script_class_icons={
-"CameraRig": "",
 "CameraState": "",
-"IsoCamera": "",
+"IsometricCamera": "",
 "Mannequiny": "",
 "Player": "",
 "PlayerState": "",
