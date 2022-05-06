@@ -9,8 +9,13 @@ const ANGLE_X_MIN: = -PI/4
 const ANGLE_X_MAX: = PI/3
 
 export var is_y_inverted: = false
-export var fov_default: = 70.0
+
+export var fov_default: = 75.0
+export var fov_margin: = 10.0
+export var fov_multiplier = 0.1
+
 export var deadzone := PI/10
+
 export var sensitivity_gamepad: = Vector2(2.5, 2.5)
 export var sensitivity_mouse: = Vector2(0.1, 0.1)
 
@@ -19,20 +24,42 @@ var _is_aiming: = false
 
 
 func process(delta: float) -> void:
-	isometric_camera.global_transform.origin = isometric_camera.player.global_transform.origin + isometric_camera._position_start
+	isometric_camera.global_transform.origin = camera_mouse_spring(delta)
+	
 #	Commented for disable camera rotations and make it fixed
+#	isometric_camera.global_transform.origin = isometric_camera.player.global_transform.origin + isometric_camera._position_start
 #	mouse_rotate(delta)
 #	towards_camera_rotate(delta)
+
+
+func camera_mouse_spring(delta: float) -> Vector3:
+	var mouse_camera_position: Vector3 = vec2_to_vec3(apply_sensitivity(delta, sensitivity_mouse), 1, 0)
+	var marged_fov = fov_default - fov_margin
+	
+	var x_marged_fov = marged_fov * fov_multiplier/2
+	var z_marged_fov = marged_fov * fov_multiplier
+	
+	mouse_camera_position.x = clamp(mouse_camera_position.x, -x_marged_fov, x_marged_fov)
+	mouse_camera_position.z = clamp(mouse_camera_position.z, -z_marged_fov, z_marged_fov)
+	
+	var player_camera_position = isometric_camera.player.global_transform.origin + isometric_camera._position_start
+	return player_camera_position + mouse_camera_position
+
+# Refactoration for lambda function like:
+# func apply_sensitivity(delta: float) -> (sensitivity: Vector2) -> Vector2
+# needed in Godot 4.0
+func apply_sensitivity(delta: float, sensitivity: Vector2) -> Vector2:
+	return _input_relative * sensitivity * delta
 
 func mouse_rotate(delta: float) -> void:
 	var look_direction: = get_look_direction()
 	var move_direction: = get_move_direction()
 
 	if _input_relative.length() > 0:
-		update_rotation(_input_relative * sensitivity_mouse * delta)
+		update_rotation(apply_sensitivity(delta, sensitivity_mouse))
 		_input_relative = Vector2.ZERO
 	elif look_direction.length() > 0:
-		update_rotation(look_direction * sensitivity_gamepad * delta)
+		update_rotation(apply_sensitivity(delta, sensitivity_gamepad))
 
 func towards_camera_rotate(delta: float) -> void:
 	var move_direction: = get_move_direction()
@@ -85,3 +112,17 @@ static func get_move_direction() -> Vector3:
 		0,
 		Input.get_action_strength("move_back") - Input.get_action_strength("move_front")
 	)
+
+func vec2_to_vec3(vec: Vector2, axis: int, value) -> Vector3:
+	var array
+	if is_y_inverted:
+		array = [vec.x, vec.y * -1]
+	else:
+		array = [vec.y, vec.x * -1]
+	array.insert(axis, value)
+	return Vector3(array[0], array[1], array[2])
+
+func vec3_to_vec2(vec: Vector3, axis: int) -> Vector2:
+	var array = [vec.x, vec.y, vec.z]
+	array.remove(axis)
+	return Vector2(array[0], array[1])

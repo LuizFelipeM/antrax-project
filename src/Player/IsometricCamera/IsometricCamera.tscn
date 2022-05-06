@@ -16,9 +16,11 @@ height = 0.5
 script = ExtResource( 7 )
 
 [node name="ClippedCamera" type="ClippedCamera" parent="."]
-transform = Transform( 1, 0, 0, 0, 0.707107, 0.707107, 0, -0.707107, 0.707107, 0, 0, 0 )
+transform = Transform( -1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 0, 0 )
+projection = 1
 current = true
-fov = 85.0
+fov = 75.0
+size = 11.0
 
 [node name="AimRay" type="RayCast" parent="ClippedCamera"]
 transform = Transform( 1, 0, 0, 0, 0.999847, 0.0174524, 0, -0.0174524, 0.999847, 0, -0.194905, -0.679715 )
@@ -49,6 +51,8 @@ initial_state = NodePath("Camera/Default")
 [node name="Camera" type="Node" parent="StateMachine"]
 script = ExtResource( 2 )
 fov_default = 85.0
+fov_multiplier = 0.115
+sensitivity_mouse = Vector2( 0.15, 0.15 )
 
 [node name="Default" type="Node" parent="StateMachine/Camera"]
 script = ExtResource( 1 )

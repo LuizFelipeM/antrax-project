@@ -59,9 +59,9 @@ func _on_Camera_aim_fired(target_vector: Vector3) -> void:
 
 static func get_input_direction() -> Vector3:
 	return Vector3(
-			Input.get_action_strength("move_right") - Input.get_action_strength("move_left"),
+			Input.get_action_strength("move_back") - Input.get_action_strength("move_front"),
 			0,
-			Input.get_action_strength("move_back") - Input.get_action_strength("move_front")
+			Input.get_action_strength("move_left") - Input.get_action_strength("move_right")
 		)
 
 
