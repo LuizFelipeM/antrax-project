@@ -43,6 +43,11 @@ _global_script_classes=[ {
 "class": "StateMachine",
 "language": "GDScript",
 "path": "res://src/Main/StateMachine/StateMachine.gd"
+}, {
+"base": "Node",
+"class": "VectorHelper",
+"language": "GDScript",
+"path": "res://helpers/VectorHelper.gd"
 } ]
 _global_script_class_icons={
 "CameraState": "",
@@ -51,7 +56,8 @@ _global_script_class_icons={
 "Player": "",
 "PlayerState": "",
 "State": "",
-"StateMachine": ""
+"StateMachine": "",
+"VectorHelper": ""
 }
 
 [application]
@@ -66,8 +72,6 @@ window/size/width=1920
 window/size/height=1080
 window/size/test_width=1280
 window/size/test_height=720
-mouse_cursor/custom_image="res://assets/theme/icons/mouse_aim.png"
-mouse_cursor/custom_image_hotspot=Vector2( 16, 16 )
 window/stretch/mode="2d"
 window/stretch/aspect="keep"
 

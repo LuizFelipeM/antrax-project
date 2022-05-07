@@ -2,15 +2,15 @@
 
 importer="texture"
 type="StreamTexture"
-path="res://.import/mouse_aim.png-ef1804b0051d979e395b113b583a092c.stex"
+path="res://.import/aim.png-a47cb0bea0469f27d30415485fdd01b3.stex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/theme/icons/mouse_aim.png"
-dest_files=[ "res://.import/mouse_aim.png-ef1804b0051d979e395b113b583a092c.stex" ]
+source_file="res://assets/theme/icons/aim.png"
+dest_files=[ "res://.import/aim.png-a47cb0bea0469f27d30415485fdd01b3.stex" ]
 
 [params]
 

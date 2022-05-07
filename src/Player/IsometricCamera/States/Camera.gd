@@ -33,16 +33,20 @@ func process(delta: float) -> void:
 
 
 func camera_mouse_spring(delta: float) -> Vector3:
-	var mouse_camera_position: Vector3 = vec2_to_vec3(apply_sensitivity(delta, sensitivity_mouse), 1, 0)
-	var marged_fov = fov_default - fov_margin
+	var marged_fov: = fov_default - fov_margin
+	var mouse_camera_position: = VectorHelper.vec2_to_vec3(
+		apply_sensitivity(delta, sensitivity_mouse),
+		Vector3.AXIS_Y, 0,
+		is_y_inverted
+	)
 	
-	var x_marged_fov = marged_fov * fov_multiplier/2
-	var z_marged_fov = marged_fov * fov_multiplier
+	var x_marged_fov: float = marged_fov * fov_multiplier/2
+	var z_marged_fov: float = marged_fov * fov_multiplier
 	
 	mouse_camera_position.x = clamp(mouse_camera_position.x, -x_marged_fov, x_marged_fov)
 	mouse_camera_position.z = clamp(mouse_camera_position.z, -z_marged_fov, z_marged_fov)
 	
-	var player_camera_position = isometric_camera.player.global_transform.origin + isometric_camera._position_start
+	var player_camera_position: = isometric_camera.player.global_transform.origin + isometric_camera._position_start
 	return player_camera_position + mouse_camera_position
 
 # Refactoration for lambda function like:
@@ -86,7 +90,7 @@ func unhandled_input(event: InputEvent) -> void:
 		isometric_camera.zoom += ZOOM_STEP
 	elif event.is_action_pressed("zoom_out"):
 		isometric_camera.zoom -= ZOOM_STEP
-	elif event is InputEventMouseMotion and Input.get_mouse_mode() == Input.MOUSE_MODE_CAPTURED:
+	elif event is InputEventMouseMotion and Input.get_mouse_mode() != Input.MOUSE_MODE_VISIBLE:
 		_input_relative += event.get_relative()
 
 
@@ -113,16 +117,4 @@ static func get_move_direction() -> Vector3:
 		Input.get_action_strength("move_back") - Input.get_action_strength("move_front")
 	)
 
-func vec2_to_vec3(vec: Vector2, axis: int, value) -> Vector3:
-	var array
-	if is_y_inverted:
-		array = [vec.x, vec.y * -1]
-	else:
-		array = [vec.y, vec.x * -1]
-	array.insert(axis, value)
-	return Vector3(array[0], array[1], array[2])
 
-func vec3_to_vec2(vec: Vector3, axis: int) -> Vector2:
-	var array = [vec.x, vec.y, vec.z]
-	array.remove(axis)
-	return Vector2(array[0], array[1])
