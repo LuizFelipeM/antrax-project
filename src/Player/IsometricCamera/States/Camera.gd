@@ -17,7 +17,6 @@ export var sensitivity_mouse: = Vector2(0.1, 0.1)
 var _input_relative: = Vector2.ZERO
 var _is_aiming: = false
 
-
 func process(delta: float) -> void:
 	isometric_camera.global_transform.origin = camera_mouse_spring(delta)
 	
@@ -27,25 +26,51 @@ func process(delta: float) -> void:
 #	towards_camera_rotate(delta)
 
 
+func unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("zoom_in"):
+		isometric_camera.zoom += ZOOM_STEP
+	elif event.is_action_pressed("zoom_out"):
+		isometric_camera.zoom -= ZOOM_STEP
+	elif event is InputEventMouseMotion and Input.get_mouse_mode() != Input.MOUSE_MODE_VISIBLE:
+		_input_relative += event.relative
+
+
 func camera_mouse_spring(delta: float) -> Vector3:
-	var mouse_camera_position: Vector3
-		
-	if not is_y_inverted:
-		mouse_camera_position = VectorHelper\
-		.inverted_vec2_to_vec3(apply_sensitivity(delta, sensitivity_mouse))
-	else:
-		mouse_camera_position = VectorHelper\
-		.vec2_to_vec3(apply_sensitivity(delta, sensitivity_mouse))
+	var mouse_helper: = MouseHelper.new(isometric_camera.get_viewport())
+	var viewport_offset: = VectorHelper.vec2_to_vec3(mouse_helper.middle_screen_position.relative)
+	
+	var max_camera_position: = isometric_camera._position_start + viewport_offset
+	var min_camera_position: = isometric_camera._position_start - viewport_offset
+
+	if Input.is_action_pressed("print_btn"):
+		print('viewport_offset = ', viewport_offset)
+		# print('camera_offset = ', max_camera_position)
+
+	var mouse_camera_position: Vector3 = VectorHelper\
+	.vec2_to_vec3(_get_sensitivity_input(delta), Vector3.AXIS_Y, not is_y_inverted)
 	
 	mouse_camera_position.z *= -1
 	
-	var player_camera_position: = isometric_camera.player.global_transform.origin + isometric_camera._position_start
-	return player_camera_position + mouse_camera_position
+	var player_camera_position: = isometric_camera.player.global_transform.origin + isometric_camera._position_start + mouse_camera_position
+	
+	player_camera_position.x = clamp(player_camera_position.x, min_camera_position.x, max_camera_position.x)
+	player_camera_position.y = clamp(player_camera_position.y, min_camera_position.y, max_camera_position.y)
+	player_camera_position.z = clamp(player_camera_position.z, min_camera_position.z, max_camera_position.z)
+
+	return player_camera_position
+
+
+func _get_sensitivity_input(delta: float) -> Vector2:
+	return _apply_sensitivity(
+		delta,
+		sensitivity_gamepad if get_look_direction().length() > 0 else sensitivity_mouse
+	)
+
 
 # Refactoration for lambda function like:
 # func apply_sensitivity(delta: float) -> (sensitivity: Vector2) -> Vector2
 # needed in Godot 4.0
-func apply_sensitivity(delta: float, sensitivity: Vector2) -> Vector2:
+func _apply_sensitivity(delta: float, sensitivity: Vector2) -> Vector2:
 	return _input_relative * sensitivity * delta
 
 
@@ -55,10 +80,10 @@ func mouse_rotate(delta: float) -> void:
 	var move_direction: = get_move_direction()
 
 	if _input_relative.length() > 0:
-		update_rotation(apply_sensitivity(delta, sensitivity_mouse))
+		update_rotation(_apply_sensitivity(delta, sensitivity_mouse))
 		_input_relative = Vector2.ZERO
 	elif look_direction.length() > 0:
-		update_rotation(apply_sensitivity(delta, sensitivity_gamepad))
+		update_rotation(_apply_sensitivity(delta, sensitivity_gamepad))
 
 func towards_camera_rotate(delta: float) -> void:
 	var move_direction: = get_move_direction()
@@ -78,15 +103,6 @@ func auto_rotate(move_direction: Vector3, delta: float) -> void:
 		else isometric_camera.player.rotation.y
 	)
 	isometric_camera.rotation.y = lerp(isometric_camera.rotation.y, target_angle, delta)
-
-
-func unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("zoom_in"):
-		isometric_camera.zoom += ZOOM_STEP
-	elif event.is_action_pressed("zoom_out"):
-		isometric_camera.zoom -= ZOOM_STEP
-	elif event is InputEventMouseMotion and Input.get_mouse_mode() != Input.MOUSE_MODE_VISIBLE:
-		_input_relative += event.get_relative()
 
 
 func update_rotation(offset: Vector2) -> void:

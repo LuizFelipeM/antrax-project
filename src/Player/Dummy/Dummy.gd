@@ -1,5 +1,5 @@
 extends Spatial
-class_name Mannequiny
+class_name Dummy
 # Controls the animation tree's transitions for this animated character.
 
 # # It has a signal connected to the player state machine, and uses the resulting

@@ -15,14 +15,19 @@ _global_script_classes=[ {
 "path": "res://src/Player/IsometricCamera/CameraState.gd"
 }, {
 "base": "Spatial",
+"class": "Dummy",
+"language": "GDScript",
+"path": "res://src/Player/Dummy/Dummy.gd"
+}, {
+"base": "Spatial",
 "class": "IsometricCamera",
 "language": "GDScript",
 "path": "res://src/Player/IsometricCamera/IsometricCamera.gd"
 }, {
-"base": "Spatial",
-"class": "Mannequiny",
+"base": "Node",
+"class": "MiddleScreenPositionDto",
 "language": "GDScript",
-"path": "res://src/Player/Mannequiny.gd"
+"path": "res://dto/MiddleScreenPosition.gd"
 }, {
 "base": "Node",
 "class": "MouseHelper",
@@ -56,8 +61,9 @@ _global_script_classes=[ {
 } ]
 _global_script_class_icons={
 "CameraState": "",
+"Dummy": "",
 "IsometricCamera": "",
-"Mannequiny": "",
+"MiddleScreenPositionDto": "",
 "MouseHelper": "",
 "Player": "",
 "PlayerState": "",

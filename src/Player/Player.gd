@@ -6,7 +6,7 @@ extends KinematicBody
 
 
 onready var camera: IsometricCamera = $IsometricCamera
-onready var skin: Mannequiny = $Mannequiny
+onready var skin: Dummy = $Dummy
 onready var state_machine: StateMachine = $StateMachine
 
 func _get_configuration_warning() -> String:

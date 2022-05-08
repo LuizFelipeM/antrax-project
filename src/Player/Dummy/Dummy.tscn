@@ -1,7 +1,7 @@
-[gd_scene load_steps=33 format=2]
+[gd_scene load_steps=35 format=2]
 
-[ext_resource path="res://assets/3d/mannequiny/Blanco.material" type="Material" id=1]
-[ext_resource path="res://src/Player/Mannequiny.gd" type="Script" id=2]
+[ext_resource path="res://src/Player/Dummy/Dummy.gd" type="Script" id=1]
+[ext_resource path="res://assets/3d/mannequiny/Blanco.material" type="Material" id=2]
 [ext_resource path="res://assets/3d/mannequiny/Negro.material" type="Material" id=3]
 [ext_resource path="res://assets/3d/mannequiny/Azul.material" type="Material" id=4]
 
@@ -38,7 +38,7 @@ surfaces/2 = {
 "blend_shape_data": [  ],
 "format": 97535,
 "index_count": 0,
-"material": ExtResource( 1 ),
+"material": ExtResource( 2 ),
 "primitive": 4,
 "skeleton_aabb": [ AABB( -0.103423, 1.02885, -0.0483198, 0.206845, 0.247864, 0.158574 ), AABB( 0.0309827, 0.500017, -0.0561643, 0.142269, 0.470549, 0.111278 ), AABB( 0.0906058, 0.0840667, -0.0747238, 0.121563, 0.489147, 0.11623 ), AABB( 0.148919, 0.0840667, -0.0747238, 0.0632502, 0.0598752, 0.0636524 ), AABB( 0, 0, 0, -1, -1, -1 ), AABB( -0.173252, 0.500017, -0.0561643, 0.142269, 0.470549, 0.111278 ), AABB( -0.212169, 0.0840667, -0.0747238, 0.121563, 0.489147, 0.11623 ), AABB( -0.212169, 0.0840667, -0.0747238, 0.0632502, 0.0598752, 0.0636524 ), AABB( 0, 0, 0, -1, -1, -1 ), AABB( -0.103423, 1.02885, -0.0483198, 0.206845, 0.247864, 0.158574 ), AABB( -0.103423, 1.21831, -0.072814, 0.206845, 0.349563, 0.183078 ), AABB( -0.103884, 1.46035, -0.072814, 0.207768, 0.328587, 0.145316 ), AABB( -0.103884, 1.46035, -0.0428189, 0.207768, 0.328587, 0.115321 ), AABB( -0.214303, 1.38633, -0.0536298, 0.185968, 0.0923027, 0.0915292 ), AABB( -0.461286, 1.38633, -0.0536298, 0.333539, 0.0898073, 0.0915292 ), AABB( -0.659882, 1.40224, -0.0397611, 0.248308, 0.0564893, 0.0564891 ), AABB( -0.660701, 1.41222, -0.0261142, 0.0354956, 0.0364982, 0.0364982 ), AABB( 0, 0, 0, -1, -1, -1 ), AABB( 0, 0, 0, -1, -1, -1 ), AABB( 0, 0, 0, -1, -1, -1 ), AABB( 0, 0, 0, -1, -1, -1 ), AABB( 0, 0, 0, -1, -1, -1 ), AABB( 0, 0, 0, -1, -1, -1 ), AABB( 0, 0, 0, -1, -1, -1 ), AABB( 0, 0, 0, -1, -1, -1 ), AABB( 0, 0, 0, -1, -1, -1 ), AABB( 0, 0, 0, -1, -1, -1 ), AABB( 0, 0, 0, -1, -1, -1 ), AABB( 0, 0, 0, -1, -1, -1 ), AABB( -0.127747, 1.38633, -0.0629481, 0.34205, 0.1067, 0.100848 ), AABB( 0.127747, 1.38633, -0.0536298, 0.333539, 0.0898073, 0.0915292 ), AABB( 0.411574, 1.40224, -0.0397611, 0.248308, 0.0564893, 0.0564891 ), AABB( 0.625205, 1.41222, -0.0261142, 0.0354956, 0.0364982, 0.0364982 ) ],
 "vertex_count": 11856
@@ -3718,7 +3718,8 @@ blend_point_1/node = SubResource( 18 )
 blend_point_1/pos = 0.595652
 min_space = 0.0
 
-[sub_resource type="AnimationNodeStateMachineTransition" id=20]
+[sub_resource type="AnimationNodeAnimation" id=29]
+animation = "air_jump_anticipation"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id=21]
 advance_condition = "is_moving"
@@ -3734,28 +3735,35 @@ xfade_time = 0.05
 
 [sub_resource type="AnimationNodeStateMachineTransition" id=26]
 
+[sub_resource type="AnimationNodeStateMachineTransition" id=30]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id=31]
+
 [sub_resource type="AnimationNodeStateMachine" id=27]
 states/idle/node = SubResource( 14 )
 states/idle/position = Vector2( 448, 104 )
 states/jump/node = SubResource( 15 )
-states/jump/position = Vector2( 660, 252 )
+states/jump/position = Vector2( 787, 256 )
 states/land/node = SubResource( 16 )
-states/land/position = Vector2( 448, 215 )
+states/land/position = Vector2( 448, 256 )
 states/move_ground/node = SubResource( 19 )
-states/move_ground/position = Vector2( 660, 104 )
-transitions = [ "idle", "jump", SubResource( 20 ), "land", "idle", SubResource( 21 ), "jump", "land", SubResource( 22 ), "idle", "move_ground", SubResource( 23 ), "move_ground", "idle", SubResource( 24 ), "move_ground", "jump", SubResource( 25 ), "jump", "move_ground", SubResource( 26 ) ]
+states/move_ground/position = Vector2( 787, 104 )
+states/pre_jump/node = SubResource( 29 )
+states/pre_jump/position = Vector2( 610.891, 183.267 )
+transitions = [ "land", "idle", SubResource( 21 ), "jump", "land", SubResource( 22 ), "idle", "move_ground", SubResource( 23 ), "move_ground", "idle", SubResource( 24 ), "move_ground", "jump", SubResource( 25 ), "jump", "move_ground", SubResource( 26 ), "idle", "pre_jump", SubResource( 30 ), "pre_jump", "jump", SubResource( 31 ) ]
 start_node = "idle"
-graph_offset = Vector2( -74.1091, 2 )
+graph_offset = Vector2( 11.8909, 84.267 )
 
 [sub_resource type="AnimationNodeStateMachinePlayback" id=28]
 
-[node name="Mannequiny" type="Spatial"]
-script = ExtResource( 2 )
+[node name="Dummy" type="Spatial"]
+script = ExtResource( 1 )
 __meta__ = {
 "_editor_description_": ""
 }
 
 [node name="root" type="Spatial" parent="."]
+transform = Transform( -1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 0, 0 )
 
 [node name="Skeleton" type="Skeleton" parent="root"]
 bones/0/name = "pelvis"
