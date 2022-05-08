@@ -14,6 +14,7 @@ var custom_cursor: = ImageTexture.new()
 func _ready() -> void:
 	set_custom_cursor()
 	set_mouse_mode()
+	reset_mouse_position()
 
 
 func _input(event: InputEvent) -> void:
@@ -22,6 +23,12 @@ func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("toggle_mouse_captured"):
 		toggle_mouse_mode()
 		get_tree().set_input_as_handled()
+
+
+func reset_mouse_position() -> void:
+	var viewport = get_viewport()
+	var reset_coordinates: = MouseHelper.new(viewport).middle_screen_position
+	viewport.warp_mouse(reset_coordinates)
 
 
 func set_custom_cursor() -> void:

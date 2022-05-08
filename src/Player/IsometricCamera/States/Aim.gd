@@ -36,8 +36,6 @@ func enter(msg: Dictionary = {}) -> void:
 	_parent._is_aiming = true
 	isometric_camera.aim_target.visible = true
 
-	isometric_camera.spring_arm.translation = isometric_camera._position_start + offset_camera
-
 	tween.interpolate_property(isometric_camera.camera, 'fov', isometric_camera.camera.fov, fov, 0.5, Tween.TRANS_QUAD, Tween.EASE_OUT)
 	tween.start()
 
@@ -45,8 +43,6 @@ func enter(msg: Dictionary = {}) -> void:
 func exit() -> void:
 	_parent._is_aiming = false
 	isometric_camera.aim_target.visible = false
-
-	isometric_camera.spring_arm.translation = isometric_camera.spring_arm._position_start
 
 	tween.interpolate_property(isometric_camera.camera, 'fov', isometric_camera.camera.fov, _parent.fov_default, 0.5, Tween.TRANS_QUAD, Tween.EASE_OUT)
 	tween.start()

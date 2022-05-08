@@ -8,7 +8,6 @@ class_name IsometricCamera
 signal aim_fired(target_position)
 
 onready var camera: ClippedCamera = $ClippedCamera
-onready var spring_arm: SpringArm = $SpringArm
 onready var aim_ray: RayCast = $ClippedCamera/AimRay
 onready var aim_target: Sprite3D = $AimTarget
 
@@ -31,4 +30,3 @@ func _get_configuration_warning() -> String:
 
 func set_zoom(value: float) -> void:
 	zoom = clamp(value, 0.0, 1.0)
-	spring_arm.zoom = zoom

@@ -9,11 +9,6 @@ const ANGLE_X_MIN: = -PI/4
 const ANGLE_X_MAX: = PI/3
 
 export var is_y_inverted: = false
-
-export var fov_default: = 75.0
-export var fov_margin: = 10.0
-export var fov_multiplier = 0.1
-
 export var deadzone := PI/10
 
 export var sensitivity_gamepad: = Vector2(2.5, 2.5)
@@ -33,18 +28,16 @@ func process(delta: float) -> void:
 
 
 func camera_mouse_spring(delta: float) -> Vector3:
-	var marged_fov: = fov_default - fov_margin
-	var mouse_camera_position: = VectorHelper.vec2_to_vec3(
-		apply_sensitivity(delta, sensitivity_mouse),
-		Vector3.AXIS_Y, 0,
-		is_y_inverted
-	)
+	var mouse_camera_position: Vector3
+		
+	if not is_y_inverted:
+		mouse_camera_position = VectorHelper\
+		.inverted_vec2_to_vec3(apply_sensitivity(delta, sensitivity_mouse))
+	else:
+		mouse_camera_position = VectorHelper\
+		.vec2_to_vec3(apply_sensitivity(delta, sensitivity_mouse))
 	
-	var x_marged_fov: float = marged_fov * fov_multiplier/2
-	var z_marged_fov: float = marged_fov * fov_multiplier
-	
-	mouse_camera_position.x = clamp(mouse_camera_position.x, -x_marged_fov, x_marged_fov)
-	mouse_camera_position.z = clamp(mouse_camera_position.z, -z_marged_fov, z_marged_fov)
+	mouse_camera_position.z *= -1
 	
 	var player_camera_position: = isometric_camera.player.global_transform.origin + isometric_camera._position_start
 	return player_camera_position + mouse_camera_position
@@ -55,6 +48,8 @@ func camera_mouse_spring(delta: float) -> Vector3:
 func apply_sensitivity(delta: float, sensitivity: Vector2) -> Vector2:
 	return _input_relative * sensitivity * delta
 
+
+# Remove in the future
 func mouse_rotate(delta: float) -> void:
 	var look_direction: = get_look_direction()
 	var move_direction: = get_move_direction()
