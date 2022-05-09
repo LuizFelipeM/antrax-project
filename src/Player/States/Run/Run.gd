@@ -1,6 +1,5 @@
 extends PlayerState
-# Basic state when the player is moving around until jumping or lack of input.
-
+class_name Run
 
 func unhandled_input(event: InputEvent) -> void:
 	_parent.unhandled_input(event)
@@ -17,8 +16,18 @@ func physics_process(delta: float) -> void:
 
 
 func enter(msg: = {}) -> void:
-	skin.transition_to(skin.States.RUN)
-	skin.is_moving = true
+	if msg.velocity and msg.looking_at:
+		if msg.velocity.z > 0.01:
+			skin.walk_transition_to(skin.WalkStates.BACKWARD)
+		if msg.velocity.z < -0.01:
+			skin.walk_transition_to(skin.WalkStates.FORWARD)
+
+		if msg.velocity.x > 0.01:
+			skin.walk_transition_to(skin.WalkStates.LEFT)
+		if msg.velocity.x < -0.01:
+			skin.walk_transition_to(skin.WalkStates.RIGHT)
+		
+		skin.is_moving = true
 	_parent.enter()
 
 

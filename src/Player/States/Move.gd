@@ -1,4 +1,5 @@
 extends PlayerState
+class_name Move
 # Parent state for all movement-related states for the Player.
 # Holds all of the base movement logic.
 # Child states can override this state's functions or change its properties.
@@ -11,16 +12,17 @@ export var gravity = -80.0
 export var jump_impulse = 25
 
 var velocity: = Vector3.ZERO
+var looking_at: = Vector3.ZERO
 
 
 func _process(delta: float) -> void:
 	# Rotation towards mouse position
 	var mouse_helper: = MouseHelper.new(get_viewport())
 	var mouse_coordinates: = mouse_helper.mouse_coordinates
-	var mouse_position: = mouse_coordinates
 
-	skin.move_direction = mouse_position
-	player.look_at(mouse_position, Vector3.UP)
+	looking_at = mouse_coordinates
+	skin.move_direction = mouse_coordinates
+	player.look_at(mouse_coordinates, Vector3.UP)
 	# Fix character look position offsetting a fixed value
 	player.rotate_y(PI/2)
 

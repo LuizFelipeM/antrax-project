@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=2]
+[gd_scene load_steps=14 format=2]
 
 [ext_resource path="res://src/Player/Player.gd" type="Script" id=1]
 [ext_resource path="res://src/Player/Dummy/Dummy.tscn" type="PackedScene" id=2]
@@ -6,8 +6,12 @@
 [ext_resource path="res://src/Player/States/Move.gd" type="Script" id=4]
 [ext_resource path="res://src/Player/States/Idle.gd" type="Script" id=5]
 [ext_resource path="res://src/Player/States/Air.gd" type="Script" id=6]
-[ext_resource path="res://src/Player/States/Run.gd" type="Script" id=7]
+[ext_resource path="res://src/Player/States/Run/RunStates/Foward.gd" type="Script" id=7]
 [ext_resource path="res://src/Player/IsometricCamera/IsometricCamera.tscn" type="PackedScene" id=8]
+[ext_resource path="res://src/Player/States/Run/RunStates/Left.gd" type="Script" id=9]
+[ext_resource path="res://src/Player/States/Run/Run.gd" type="Script" id=10]
+[ext_resource path="res://src/Player/States/Run/RunStates/Right.gd" type="Script" id=11]
+[ext_resource path="res://src/Player/States/Run/RunStates/Backward.gd" type="Script" id=12]
 
 [sub_resource type="CapsuleShape" id=2]
 radius = 0.25
@@ -38,7 +42,19 @@ script = ExtResource( 5 )
 script = ExtResource( 6 )
 
 [node name="Run" type="Node" parent="StateMachine/Move"]
+script = ExtResource( 10 )
+
+[node name="Backward" type="Node" parent="StateMachine/Move/Run"]
+script = ExtResource( 12 )
+
+[node name="Foward" type="Node" parent="StateMachine/Move/Run"]
 script = ExtResource( 7 )
+
+[node name="Left" type="Node" parent="StateMachine/Move/Run"]
+script = ExtResource( 9 )
+
+[node name="Right" type="Node" parent="StateMachine/Move/Run"]
+script = ExtResource( 11 )
 
 [node name="IsometricCamera" parent="." instance=ExtResource( 8 )]
 transform = Transform( 0.45399, -0.891007, 0, 0.891007, 0.45399, 0, 0, 0, 1, 2.5, 5.75, 0 )

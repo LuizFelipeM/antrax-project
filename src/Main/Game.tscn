@@ -49,5 +49,3 @@ shape = SubResource( 5 )
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = ExtResource( 4 )
-
-[editable path="Player"]

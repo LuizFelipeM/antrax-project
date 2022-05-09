@@ -3722,10 +3722,12 @@ min_space = 0.0
 animation = "air_jump_anticipation"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id=21]
+switch_mode = 2
 advance_condition = "is_moving"
 xfade_time = 0.05
 
 [sub_resource type="AnimationNodeStateMachineTransition" id=22]
+switch_mode = 2
 
 [sub_resource type="AnimationNodeStateMachineTransition" id=23]
 
@@ -3736,6 +3738,7 @@ xfade_time = 0.05
 [sub_resource type="AnimationNodeStateMachineTransition" id=26]
 
 [sub_resource type="AnimationNodeStateMachineTransition" id=30]
+switch_mode = 2
 
 [sub_resource type="AnimationNodeStateMachineTransition" id=31]
 
@@ -3752,7 +3755,7 @@ states/pre_jump/node = SubResource( 29 )
 states/pre_jump/position = Vector2( 610.891, 183.267 )
 transitions = [ "land", "idle", SubResource( 21 ), "jump", "land", SubResource( 22 ), "idle", "move_ground", SubResource( 23 ), "move_ground", "idle", SubResource( 24 ), "move_ground", "jump", SubResource( 25 ), "jump", "move_ground", SubResource( 26 ), "idle", "pre_jump", SubResource( 30 ), "pre_jump", "jump", SubResource( 31 ) ]
 start_node = "idle"
-graph_offset = Vector2( 11.8909, 84.267 )
+graph_offset = Vector2( 70.0371, 80.267 )
 
 [sub_resource type="AnimationNodeStateMachinePlayback" id=28]
 
