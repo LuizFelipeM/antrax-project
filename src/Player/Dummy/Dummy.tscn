@@ -1,4 +1,4 @@
-[gd_scene load_steps=35 format=2]
+[gd_scene load_steps=33 format=2]
 
 [ext_resource path="res://src/Player/Dummy/Dummy.gd" type="Script" id=1]
 [ext_resource path="res://assets/3d/mannequiny/Blanco.material" type="Material" id=2]
@@ -3718,16 +3718,11 @@ blend_point_1/node = SubResource( 18 )
 blend_point_1/pos = 0.595652
 min_space = 0.0
 
-[sub_resource type="AnimationNodeAnimation" id=29]
-animation = "air_jump_anticipation"
-
 [sub_resource type="AnimationNodeStateMachineTransition" id=21]
-switch_mode = 2
 advance_condition = "is_moving"
 xfade_time = 0.05
 
 [sub_resource type="AnimationNodeStateMachineTransition" id=22]
-switch_mode = 2
 
 [sub_resource type="AnimationNodeStateMachineTransition" id=23]
 
@@ -3737,10 +3732,7 @@ switch_mode = 2
 
 [sub_resource type="AnimationNodeStateMachineTransition" id=26]
 
-[sub_resource type="AnimationNodeStateMachineTransition" id=30]
-switch_mode = 2
-
-[sub_resource type="AnimationNodeStateMachineTransition" id=31]
+[sub_resource type="AnimationNodeStateMachineTransition" id=29]
 
 [sub_resource type="AnimationNodeStateMachine" id=27]
 states/idle/node = SubResource( 14 )
@@ -3751,11 +3743,9 @@ states/land/node = SubResource( 16 )
 states/land/position = Vector2( 448, 256 )
 states/move_ground/node = SubResource( 19 )
 states/move_ground/position = Vector2( 787, 104 )
-states/pre_jump/node = SubResource( 29 )
-states/pre_jump/position = Vector2( 610.891, 183.267 )
-transitions = [ "land", "idle", SubResource( 21 ), "jump", "land", SubResource( 22 ), "idle", "move_ground", SubResource( 23 ), "move_ground", "idle", SubResource( 24 ), "move_ground", "jump", SubResource( 25 ), "jump", "move_ground", SubResource( 26 ), "idle", "pre_jump", SubResource( 30 ), "pre_jump", "jump", SubResource( 31 ) ]
+transitions = [ "land", "idle", SubResource( 21 ), "jump", "land", SubResource( 22 ), "idle", "move_ground", SubResource( 23 ), "move_ground", "idle", SubResource( 24 ), "move_ground", "jump", SubResource( 25 ), "jump", "move_ground", SubResource( 26 ), "idle", "jump", SubResource( 29 ) ]
 start_node = "idle"
-graph_offset = Vector2( 70.0371, 80.267 )
+graph_offset = Vector2( 70.0371, 112.544 )
 
 [sub_resource type="AnimationNodeStateMachinePlayback" id=28]
 

@@ -11,3 +11,7 @@ func unhandled_input(event: InputEvent) -> void:
 
 func process(delta: float) -> void:
 	_parent.process(delta)
+
+
+func physics_process(delta: float) -> void:
+	_parent.physics_process(delta)

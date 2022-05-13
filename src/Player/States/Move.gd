@@ -18,9 +18,8 @@ var looking_at: = Vector3.ZERO
 func _process(delta: float) -> void:
 	# Rotation towards mouse position
 	var mouse_helper: = MouseHelper.new(get_viewport())
-	var mouse_coordinates: = mouse_helper.mouse_coordinates
+	var mouse_coordinates: = mouse_helper.mouse_coordinates.relative
 
-	looking_at = mouse_coordinates
 	skin.move_direction = mouse_coordinates
 	player.look_at(mouse_coordinates, Vector3.UP)
 	# Fix character look position offsetting a fixed value

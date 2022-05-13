@@ -1,5 +1,5 @@
 extends Node
-class_name MiddleScreenPositionDto
+class_name MiddleScreenPosition
 
 
 var absolute: = Vector2.ZERO

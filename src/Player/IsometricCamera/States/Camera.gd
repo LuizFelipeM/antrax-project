@@ -11,19 +11,22 @@ const ANGLE_X_MAX: = PI/3
 export var is_y_inverted: = false
 export var deadzone := PI/10
 
+export var sensitivity_camera: = 0.8
 export var sensitivity_gamepad: = Vector2(2.5, 2.5)
 export var sensitivity_mouse: = Vector2(0.1, 0.1)
+
+export var max_camera_distance: = 50.0
+export var max_camera_percent: = 50.0
+
 
 var _input_relative: = Vector2.ZERO
 var _is_aiming: = false
 
-func process(delta: float) -> void:
-	isometric_camera.global_transform.origin = camera_mouse_spring(delta)
-	
-#	Commented for disable camera rotations and make it fixed
-#	isometric_camera.global_transform.origin = isometric_camera.player.global_transform.origin + isometric_camera._position_start
-#	mouse_rotate(delta)
-#	towards_camera_rotate(delta)
+func physics_process(delta: float) -> void:
+	isometric_camera.transform = isometric_camera.transform.interpolate_with(
+			Transform(isometric_camera.global_transform.basis, camera_mouse_spring(delta)),
+			sensitivity_camera
+		)
 
 
 func unhandled_input(event: InputEvent) -> void:
@@ -36,28 +39,26 @@ func unhandled_input(event: InputEvent) -> void:
 
 
 func camera_mouse_spring(delta: float) -> Vector3:
-	var mouse_helper: = MouseHelper.new(isometric_camera.get_viewport())
-	var viewport_offset: = VectorHelper.vec2_to_vec3(mouse_helper.middle_screen_position.relative)
-	
-	var max_camera_position: = isometric_camera._position_start + viewport_offset
-	var min_camera_position: = isometric_camera._position_start - viewport_offset
+	var viewport: = isometric_camera.get_viewport()
 
-	if Input.is_action_pressed("print_btn"):
-		print('viewport_offset = ', viewport_offset)
-		# print('camera_offset = ', max_camera_position)
+	# Considerar criar um singleton com esse trecho de código
+	# para poder pegar a posição do mouse em qualquer local:
+	var ray_length: = 100
+	var mouse_pos: = viewport.get_mouse_position()
+	var from: = isometric_camera.camera.project_ray_origin(mouse_pos) # isometric_camera.camera == get_viewport().get_camera()
+	var to: = from + isometric_camera.camera.project_ray_normal(mouse_pos) * ray_length
 
-	var mouse_camera_position: Vector3 = VectorHelper\
-	.vec2_to_vec3(_get_sensitivity_input(delta), Vector3.AXIS_Y, not is_y_inverted)
+	var space_state: = viewport.get_world().get_direct_space_state()
+	var ray_intersection: = space_state.intersect_ray(from, to, [], 1)
+	# ------------------------------------------------------------------
 	
-	mouse_camera_position.z *= -1
+	var camera_position: = isometric_camera.player.global_transform.origin + isometric_camera._position_start
 	
-	var player_camera_position: = isometric_camera.player.global_transform.origin + isometric_camera._position_start + mouse_camera_position
-	
-	player_camera_position.x = clamp(player_camera_position.x, min_camera_position.x, max_camera_position.x)
-	player_camera_position.y = clamp(player_camera_position.y, min_camera_position.y, max_camera_position.y)
-	player_camera_position.z = clamp(player_camera_position.z, min_camera_position.z, max_camera_position.z)
+	if typeof(ray_intersection.position) == TYPE_VECTOR3:
+		camera_position = (camera_position + ray_intersection.position) / 2
 
-	return player_camera_position
+	camera_position.y = isometric_camera.global_transform.origin.y
+	return camera_position
 
 
 func _get_sensitivity_input(delta: float) -> Vector2:
@@ -72,45 +73,6 @@ func _get_sensitivity_input(delta: float) -> Vector2:
 # needed in Godot 4.0
 func _apply_sensitivity(delta: float, sensitivity: Vector2) -> Vector2:
 	return _input_relative * sensitivity * delta
-
-
-# Remove in the future
-func mouse_rotate(delta: float) -> void:
-	var look_direction: = get_look_direction()
-	var move_direction: = get_move_direction()
-
-	if _input_relative.length() > 0:
-		update_rotation(_apply_sensitivity(delta, sensitivity_mouse))
-		_input_relative = Vector2.ZERO
-	elif look_direction.length() > 0:
-		update_rotation(_apply_sensitivity(delta, sensitivity_gamepad))
-
-func towards_camera_rotate(delta: float) -> void:
-	var move_direction: = get_move_direction()
-	var is_moving_towards_camera: bool = (
-		move_direction.x >= -deadzone and move_direction.x <= deadzone
-	)
-	if not (is_moving_towards_camera or _is_aiming):
-		auto_rotate(move_direction, delta)
-	isometric_camera.rotation.y = wrapf(isometric_camera.rotation.y, -PI, PI)
-
-
-func auto_rotate(move_direction: Vector3, delta: float) -> void:
-	var offset: float = isometric_camera.player.rotation.y - isometric_camera.rotation.y
-	var target_angle: float = (
-		isometric_camera.player.rotation.y - 2 * PI if offset > PI
-		else isometric_camera.player.rotation.y + 2 * PI if offset < -PI
-		else isometric_camera.player.rotation.y
-	)
-	isometric_camera.rotation.y = lerp(isometric_camera.rotation.y, target_angle, delta)
-
-
-func update_rotation(offset: Vector2) -> void:
-	isometric_camera.rotation.y -= offset.x
-	isometric_camera.rotation.x += offset.y * -1.0 if is_y_inverted else offset.y
-	isometric_camera.rotation.x = clamp(isometric_camera.rotation.x, ANGLE_X_MIN, ANGLE_X_MAX)
-	isometric_camera.rotation.z = 0
-
 
 # Returns the direction of the camera movement from the player
 static func get_look_direction() -> Vector2:

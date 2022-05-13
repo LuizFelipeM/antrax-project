@@ -25,9 +25,14 @@ _global_script_classes=[ {
 "path": "res://src/Player/IsometricCamera/IsometricCamera.gd"
 }, {
 "base": "Node",
-"class": "MiddleScreenPositionDto",
+"class": "MiddleScreenPosition",
 "language": "GDScript",
 "path": "res://dto/MiddleScreenPosition.gd"
+}, {
+"base": "Node",
+"class": "MouseCoordinates",
+"language": "GDScript",
+"path": "res://dto/MouseCoordinates.gd"
 }, {
 "base": "Node",
 "class": "MouseHelper",
@@ -78,7 +83,8 @@ _global_script_class_icons={
 "CameraState": "",
 "Dummy": "",
 "IsometricCamera": "",
-"MiddleScreenPositionDto": "",
+"MiddleScreenPosition": "",
+"MouseCoordinates": "",
 "MouseHelper": "",
 "Move": "",
 "Player": "",
@@ -98,8 +104,8 @@ config/icon="res://icon.png"
 
 [display]
 
-window/size/width=1280
-window/size/height=720
+window/size/width=1920
+window/size/height=1080
 window/size/test_width=1280
 window/size/test_height=720
 window/stretch/mode="2d"

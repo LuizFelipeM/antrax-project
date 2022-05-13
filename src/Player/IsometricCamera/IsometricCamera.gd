@@ -8,14 +8,10 @@ class_name IsometricCamera
 signal aim_fired(target_position)
 
 onready var camera: ClippedCamera = $ClippedCamera
-onready var aim_ray: RayCast = $ClippedCamera/AimRay
-onready var aim_target: Sprite3D = $AimTarget
+onready var _position_start: Vector3 = translation
 
 var player: KinematicBody
-
 var zoom: = 0.5 setget set_zoom
-
-onready var _position_start: Vector3 = translation
 
 
 func _ready() -> void:

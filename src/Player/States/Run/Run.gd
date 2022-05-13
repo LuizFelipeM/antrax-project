@@ -16,18 +16,19 @@ func physics_process(delta: float) -> void:
 
 
 func enter(msg: = {}) -> void:
-	if msg.velocity and msg.looking_at:
-		if msg.velocity.z > 0.01:
-			skin.walk_transition_to(skin.WalkStates.BACKWARD)
-		if msg.velocity.z < -0.01:
-			skin.walk_transition_to(skin.WalkStates.FORWARD)
-
-		if msg.velocity.x > 0.01:
-			skin.walk_transition_to(skin.WalkStates.LEFT)
-		if msg.velocity.x < -0.01:
-			skin.walk_transition_to(skin.WalkStates.RIGHT)
+	# if msg.velocity and msg.looking_at:
+	skin.walk_transition_to(skin.WalkStates.BACKWARD)
+#		if msg.velocity.z > 0.01:
+#			skin.walk_transition_to(skin.WalkStates.BACKWARD)
+#		if msg.velocity.z < -0.01:
+#			skin.walk_transition_to(skin.WalkStates.FORWARD)
+#
+#		if msg.velocity.x > 0.01:
+#			skin.walk_transition_to(skin.WalkStates.LEFT)
+#		if msg.velocity.x < -0.01:
+#			skin.walk_transition_to(skin.WalkStates.RIGHT)
 		
-		skin.is_moving = true
+	skin.is_moving = true
 	_parent.enter()
 
 
