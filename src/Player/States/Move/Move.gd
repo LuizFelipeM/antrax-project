@@ -26,7 +26,7 @@ func physics_process(delta: float) -> void:
 	velocity = player.move_and_slide(velocity, Vector3.UP)
 
 	# Rotation
-	var mouse_coordinates: = MousePosition.global_position
+	var mouse_coordinates: = Mouse.global_position
 	mouse_coordinates.y = player.global_transform.origin.y
 
 	skin.move_direction = mouse_coordinates

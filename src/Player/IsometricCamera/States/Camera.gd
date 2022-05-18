@@ -52,7 +52,7 @@ func camera_mouse_spring(delta: float) -> Vector3:
 	var min_value: = isometric_camera.player.global_transform.origin - gap
 
 	if Input.is_action_pressed("print_btn"):
-		print(MousePosition.global_position)
+		print(Mouse.global_position)
 
 	camera_position.x = clamp(camera_position.x, min_value.x, max_value.x)
 	camera_position.z = clamp(camera_position.z, min_value.z, max_value.z)
