@@ -26,8 +26,8 @@ func _input(event: InputEvent) -> void:
 
 
 func reset_mouse_position() -> void:
-	var viewport = get_viewport()
-	var reset_coordinates: = MouseHelper.new(viewport).middle_screen_position.absolute
+	var viewport: = get_viewport()
+	var reset_coordinates: = viewport.size/2
 	viewport.warp_mouse(reset_coordinates)
 
 

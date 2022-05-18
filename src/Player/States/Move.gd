@@ -15,22 +15,6 @@ var velocity: = Vector3.ZERO
 var looking_at: = Vector3.ZERO
 
 
-func _process(delta: float) -> void:
-	# Rotation towards mouse position
-	var mouse_helper: = MouseHelper.new(get_viewport())
-	var mouse_coordinates: = mouse_helper.mouse_coordinates.relative
-
-	skin.move_direction = mouse_coordinates
-	player.look_at(mouse_coordinates, Vector3.UP)
-	# Fix character look position offsetting a fixed value
-	player.rotate_y(PI/2)
-
-
-func unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("jump"):
-		_state_machine.transition_to("Move/Air", { velocity = velocity, jump_impulse = jump_impulse })
-
-
 func physics_process(delta: float) -> void:
 	var move_direction: = get_input_direction()
 	
@@ -40,6 +24,18 @@ func physics_process(delta: float) -> void:
 	# Movement
 	velocity = calculate_velocity(velocity, move_direction, delta)
 	velocity = player.move_and_slide(velocity, Vector3.UP)
+
+	# Rotation
+	var mouse_coordinates: = MousePosition.global_position
+	mouse_coordinates.y = player.global_transform.origin.y
+
+	skin.move_direction = mouse_coordinates
+	player.look_at(mouse_coordinates, Vector3.UP)
+
+
+func unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("jump"):
+		_state_machine.transition_to("Move/Air", { velocity = velocity, jump_impulse = jump_impulse })
 
 
 func enter(msg: Dictionary = {}) -> void:

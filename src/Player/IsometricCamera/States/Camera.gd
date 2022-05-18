@@ -19,8 +19,10 @@ export var max_camera_distance: = 50.0
 export var max_camera_percent: = 50.0
 
 
+var _max_position: int
 var _input_relative: = Vector2.ZERO
 var _is_aiming: = false
+
 
 func physics_process(delta: float) -> void:
 	isometric_camera.transform = isometric_camera.transform.interpolate_with(
@@ -39,26 +41,35 @@ func unhandled_input(event: InputEvent) -> void:
 
 
 func camera_mouse_spring(delta: float) -> Vector3:
-	var viewport: = isometric_camera.get_viewport()
-
-	# Considerar criar um singleton com esse trecho de código
-	# para poder pegar a posição do mouse em qualquer local:
-	var ray_length: = 100
-	var mouse_pos: = viewport.get_mouse_position()
-	var from: = isometric_camera.camera.project_ray_origin(mouse_pos) # isometric_camera.camera == get_viewport().get_camera()
-	var to: = from + isometric_camera.camera.project_ray_normal(mouse_pos) * ray_length
-
-	var space_state: = viewport.get_world().get_direct_space_state()
-	var ray_intersection: = space_state.intersect_ray(from, to, [], 1)
-	# ------------------------------------------------------------------
-	
 	var camera_position: = isometric_camera.player.global_transform.origin + isometric_camera._position_start
 	
-	if typeof(ray_intersection.position) == TYPE_VECTOR3:
-		camera_position = (camera_position + ray_intersection.position) / 2
-
+	# Precisa ser ajustado para que a camera semifixa funcione corretamente
+	# camera_position = (camera_position + MousePosition.global_position) / 2.5
 	camera_position.y = isometric_camera.global_transform.origin.y
+
+	var gap: = Vector3(5, 0, 2)
+	var max_value: = isometric_camera.player.global_transform.origin + gap
+	var min_value: = isometric_camera.player.global_transform.origin - gap
+
+	if Input.is_action_pressed("print_btn"):
+		print(MousePosition.global_position)
+
+	camera_position.x = clamp(camera_position.x, min_value.x, max_value.x)
+	camera_position.z = clamp(camera_position.z, min_value.z, max_value.z)
+
 	return camera_position
+
+
+func _apply_camera_rotation(vector: Vector3) -> Vector3:
+	var new_vector: = vector
+	var camera_rotation: = isometric_camera.rotation
+
+	if camera_rotation.x != 0:
+		new_vector.x *= sin(camera_rotation.x)
+	if camera_rotation.z != 0:
+		new_vector.z *= cos(camera_rotation.z)
+
+	return new_vector
 
 
 func _get_sensitivity_input(delta: float) -> Vector2:
@@ -73,6 +84,19 @@ func _get_sensitivity_input(delta: float) -> Vector2:
 # needed in Godot 4.0
 func _apply_sensitivity(delta: float, sensitivity: Vector2) -> Vector2:
 	return _input_relative * sensitivity * delta
+
+
+func _get_max_camera_position() -> Vector3:
+	var viewport: = isometric_camera.get_viewport()
+	var ray_length: = 100
+	# var viewport_min_position: = Vector2(0, 0)
+	var viewport_max_position: = viewport.size
+	var from: = isometric_camera.camera.project_ray_origin(viewport_max_position) # isometric_camera.camera == get_viewport().get_camera()
+	var to: = from + isometric_camera.camera.project_ray_normal(viewport_max_position) * ray_length
+
+	var space_state: = viewport.get_world().get_direct_space_state()
+	var ray_intersection: = space_state.intersect_ray(from, to, [], 1)
+	return ray_intersection.position
 
 # Returns the direction of the camera movement from the player
 static func get_look_direction() -> Vector2:
