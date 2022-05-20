@@ -21,7 +21,13 @@ initial_state = NodePath("Camera/Default")
 
 [node name="Camera" type="Node" parent="StateMachine"]
 script = ExtResource( 2 )
+__meta__ = {
+"_editor_description_": ""
+}
+sensitivity_camera = 0.45
 sensitivity_mouse = Vector2( 0.15, 0.15 )
+max_camera_distance = Vector2( 1.1, 8 )
+gap_between_player_camera = 6.0
 
 [node name="Default" type="Node" parent="StateMachine/Camera"]
 script = ExtResource( 1 )

@@ -5,19 +5,14 @@ extends CameraState
 
 const ZOOM_STEP: = 0.1
 
-const ANGLE_X_MIN: = -PI/4
-const ANGLE_X_MAX: = PI/3
-
 export var is_y_inverted: = false
-export var deadzone := PI/10
 
 export var sensitivity_camera: = 0.8
 export var sensitivity_gamepad: = Vector2(2.5, 2.5)
 export var sensitivity_mouse: = Vector2(0.1, 0.1)
 
-export var max_camera_distance: = 50.0
-export var max_camera_percent: = 50.0
-
+export var max_camera_distance: = Vector2.ZERO
+export var gap_between_player_camera: = 2.5
 
 var _max_position: int
 var _input_relative: = Vector2.ZERO
@@ -25,7 +20,8 @@ var _is_aiming: = false
 
 
 func physics_process(delta: float) -> void:
-	isometric_camera.transform = isometric_camera.transform.interpolate_with(
+	isometric_camera.transform = isometric_camera.transform\
+		.interpolate_with(
 			Transform(isometric_camera.global_transform.basis, camera_mouse_spring(delta)),
 			sensitivity_camera
 		)
@@ -41,21 +37,28 @@ func unhandled_input(event: InputEvent) -> void:
 
 
 func camera_mouse_spring(delta: float) -> Vector3:
-	var camera_position: = isometric_camera.player.global_transform.origin + isometric_camera._position_start
+	var player_camera_gap: = Vector3(gap_between_player_camera, 0, 0)
+	var camera_position: = isometric_camera.player.global_transform.origin + player_camera_gap
 	
 	# Precisa ser ajustado para que a camera semifixa funcione corretamente
-	# camera_position = (camera_position + MousePosition.global_position) / 2.5
+	camera_position = (camera_position + Mouse.global_position) / 2
 	camera_position.y = isometric_camera.global_transform.origin.y
 
-	var gap: = Vector3(5, 0, 2)
-	var max_value: = isometric_camera.player.global_transform.origin + gap
+	var gap: = VectorHelper.vec2_to_vec3(max_camera_distance)
+	var max_value: = isometric_camera.player.global_transform.origin + gap + player_camera_gap
 	var min_value: = isometric_camera.player.global_transform.origin - gap
 
 	if Input.is_action_pressed("print_btn"):
-		print(Mouse.global_position)
+		print('Mouse.global_position = ', Mouse.global_position)
+		print('max_value = ', max_value)
+		print('min_value = ', min_value)
+		print('camera_position 1 = ', camera_position)
 
 	camera_position.x = clamp(camera_position.x, min_value.x, max_value.x)
 	camera_position.z = clamp(camera_position.z, min_value.z, max_value.z)
+
+	if Input.is_action_pressed("print_btn"):
+		print('camera_position 2 = ', camera_position)
 
 	return camera_position
 
