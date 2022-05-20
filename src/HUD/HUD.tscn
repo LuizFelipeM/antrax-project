@@ -13,6 +13,6 @@ anchor_right = 0.5
 anchor_bottom = 0.0
 margin_left = -640.0
 margin_right = 640.0
-margin_bottom = 64.0
+margin_bottom = 44.0
 
 [node name="HUDSkills" parent="." instance=ExtResource( 1 )]
