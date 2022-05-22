@@ -22,25 +22,20 @@ var _is_aiming: = false
 func physics_process(delta: float) -> void:
 	isometric_camera.transform = isometric_camera.transform\
 		.interpolate_with(
-			Transform(isometric_camera.global_transform.basis, camera_mouse_spring(delta)),
+			Transform(isometric_camera.global_transform.basis, _camera_mouse_spring()),
 			sensitivity_camera
 		)
 
 
 func unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("zoom_in"):
-		isometric_camera.zoom += ZOOM_STEP
-	elif event.is_action_pressed("zoom_out"):
-		isometric_camera.zoom -= ZOOM_STEP
-	elif event is InputEventMouseMotion and Input.get_mouse_mode() != Input.MOUSE_MODE_VISIBLE:
+	if event is InputEventMouseMotion and Input.get_mouse_mode() != Input.MOUSE_MODE_VISIBLE:
 		_input_relative += event.relative
 
 
-func camera_mouse_spring(delta: float) -> Vector3:
+func _camera_mouse_spring() -> Vector3:
 	var player_camera_gap: = Vector3(gap_between_player_camera, 0, 0)
 	var camera_position: = isometric_camera.player.global_transform.origin + player_camera_gap
 	
-	# Precisa ser ajustado para que a camera semifixa funcione corretamente
 	camera_position = (camera_position + Mouse.global_position) / 2
 	camera_position.y = isometric_camera.global_transform.origin.y
 
@@ -48,17 +43,8 @@ func camera_mouse_spring(delta: float) -> Vector3:
 	var max_value: = isometric_camera.player.global_transform.origin + gap + player_camera_gap
 	var min_value: = isometric_camera.player.global_transform.origin - gap
 
-	if Input.is_action_pressed("print_btn"):
-		print('Mouse.global_position = ', Mouse.global_position)
-		print('max_value = ', max_value)
-		print('min_value = ', min_value)
-		print('camera_position 1 = ', camera_position)
-
 	camera_position.x = clamp(camera_position.x, min_value.x, max_value.x)
 	camera_position.z = clamp(camera_position.z, min_value.z, max_value.z)
-
-	if Input.is_action_pressed("print_btn"):
-		print('camera_position 2 = ', camera_position)
 
 	return camera_position
 

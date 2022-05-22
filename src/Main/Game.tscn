@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=2]
+[gd_scene load_steps=11 format=2]
 
 [ext_resource path="res://src/Player/Player.tscn" type="PackedScene" id=1]
 [ext_resource path="res://assets/3d/materials/floor.tres" type="Material" id=2]
@@ -7,6 +7,7 @@
 [ext_resource path="res://src/Level/Playground.tscn" type="PackedScene" id=5]
 [ext_resource path="res://src/CustomMouse/CustomMouse.tscn" type="PackedScene" id=6]
 [ext_resource path="res://src/HUD/HUD.tscn" type="PackedScene" id=7]
+[ext_resource path="res://src/Mob/Mob.tscn" type="PackedScene" id=8]
 
 [sub_resource type="PlaneMesh" id=4]
 size = Vector2( 100, 100 )
@@ -23,6 +24,12 @@ script = ExtResource( 3 )
 [node name="Player" parent="." instance=ExtResource( 1 )]
 collision_layer = 4
 collision_mask = 3
+
+[node name="Mob" parent="." instance=ExtResource( 8 )]
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.041, -5.464 )
+collision_layer = 4
+collision_mask = 3
+should_die = false
 
 [node name="CustomMouse" parent="." instance=ExtResource( 6 )]
 
