@@ -54,6 +54,11 @@ _global_script_classes=[ {
 "language": "GDScript",
 "path": "res://src/Player/States/Move/Run/Run.gd"
 }, {
+"base": "Spatial",
+"class": "Skill",
+"language": "GDScript",
+"path": "res://src/Skills/Skill.gd"
+}, {
 "base": "PlayerState",
 "class": "SkillState",
 "language": "GDScript",
@@ -89,6 +94,7 @@ _global_script_class_icons={
 "Player": "",
 "PlayerState": "",
 "Run": "",
+"Skill": "",
 "SkillState": "",
 "State": "",
 "StateMachine": "",

@@ -1,4 +1,4 @@
-[gd_scene load_steps=17 format=2]
+[gd_scene load_steps=18 format=2]
 
 [ext_resource path="res://src/Player/Player.gd" type="Script" id=1]
 [ext_resource path="res://src/Player/Dummy/Dummy.tscn" type="PackedScene" id=2]
@@ -15,6 +15,7 @@
 [ext_resource path="res://src/Skills/Shot/SimpleShot.tscn" type="PackedScene" id=13]
 [ext_resource path="res://src/Player/Statusbar/Statusbar.tscn" type="PackedScene" id=14]
 [ext_resource path="res://src/Skills/AoE/Cone/SkillAoECone.tscn" type="PackedScene" id=15]
+[ext_resource path="res://src/Player/Skills.gd" type="Script" id=16]
 
 [sub_resource type="CapsuleShape" id=2]
 radius = 0.25
@@ -22,8 +23,6 @@ height = 1.25
 
 [node name="Player" type="KinematicBody"]
 script = ExtResource( 1 )
-Skill_lmb = ExtResource( 15 )
-Skill_rmb = ExtResource( 13 )
 
 [node name="Statusbar" parent="." instance=ExtResource( 14 )]
 transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.85, 0 )
@@ -69,6 +68,11 @@ script = ExtResource( 9 )
 
 [node name="Right" type="Node" parent="StateMachine/Move/Run"]
 script = ExtResource( 11 )
+
+[node name="Skills" type="Node" parent="."]
+script = ExtResource( 16 )
+Skill_lmb = ExtResource( 15 )
+Skill_rmb = ExtResource( 13 )
 
 [connection signal="energy_changed" from="." to="Statusbar" method="_on_Mob_energy_changed"]
 [connection signal="health_changed" from="." to="Statusbar" method="_on_Mob_health_changed"]

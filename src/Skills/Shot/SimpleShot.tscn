@@ -17,6 +17,8 @@ collision_mask = 7
 contacts_reported = 1
 contact_monitor = true
 script = ExtResource( 1 )
+damage = 10
+energy_generated = 5
 projectile_speed = 20.0
 
 [node name="CollisionShape" type="CollisionShape" parent="."]
