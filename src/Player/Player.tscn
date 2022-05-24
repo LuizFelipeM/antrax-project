@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=2]
+[gd_scene load_steps=17 format=2]
 
 [ext_resource path="res://src/Player/Player.gd" type="Script" id=1]
 [ext_resource path="res://src/Player/Dummy/Dummy.tscn" type="PackedScene" id=2]
@@ -13,6 +13,8 @@
 [ext_resource path="res://src/Player/States/Move/Run/RunStates/Right.gd" type="Script" id=11]
 [ext_resource path="res://src/Player/States/Move/Run/RunStates/Backward.gd" type="Script" id=12]
 [ext_resource path="res://src/Skills/Shot/SimpleShot.tscn" type="PackedScene" id=13]
+[ext_resource path="res://src/Player/Statusbar/Statusbar.tscn" type="PackedScene" id=14]
+[ext_resource path="res://src/Skills/AoE/Cone/SkillAoECone.tscn" type="PackedScene" id=15]
 
 [sub_resource type="CapsuleShape" id=2]
 radius = 0.25
@@ -20,7 +22,14 @@ height = 1.25
 
 [node name="Player" type="KinematicBody"]
 script = ExtResource( 1 )
-skill = ExtResource( 13 )
+Skill_lmb = ExtResource( 15 )
+Skill_rmb = ExtResource( 13 )
+
+[node name="Statusbar" parent="." instance=ExtResource( 14 )]
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.85, 0 )
+
+[node name="IsometricCamera" parent="." instance=ExtResource( 8 )]
+transform = Transform( 0.45399, -0.891007, 0, 0.891007, 0.45399, 0, 0, 0, 1, 2.5, 5.75, 0 )
 
 [node name="Dummy" parent="." instance=ExtResource( 2 )]
 transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.223 )
@@ -61,5 +70,5 @@ script = ExtResource( 9 )
 [node name="Right" type="Node" parent="StateMachine/Move/Run"]
 script = ExtResource( 11 )
 
-[node name="IsometricCamera" parent="." instance=ExtResource( 8 )]
-transform = Transform( 0.45399, -0.891007, 0, 0.891007, 0.45399, 0, 0, 0, 1, 2.5, 5.75, 0 )
+[connection signal="energy_changed" from="." to="Statusbar" method="_on_Mob_energy_changed"]
+[connection signal="health_changed" from="." to="Statusbar" method="_on_Mob_health_changed"]

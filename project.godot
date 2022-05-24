@@ -20,9 +20,14 @@ _global_script_classes=[ {
 "path": "res://src/Player/Dummy/Dummy.gd"
 }, {
 "base": "Sprite3D",
+"class": "Energybar3D",
+"language": "GDScript",
+"path": "res://src/Player/Statusbar/Energybar/Energybar.gd"
+}, {
+"base": "Sprite3D",
 "class": "Healthbar3D",
 "language": "GDScript",
-"path": "res://src/Player/Statusbar/Healthbar.gd"
+"path": "res://src/Player/Statusbar/Healthbar/Healthbar.gd"
 }, {
 "base": "Spatial",
 "class": "IsometricCamera",
@@ -77,6 +82,7 @@ _global_script_classes=[ {
 _global_script_class_icons={
 "CameraState": "",
 "Dummy": "",
+"Energybar3D": "",
 "Healthbar3D": "",
 "IsometricCamera": "",
 "Move": "",

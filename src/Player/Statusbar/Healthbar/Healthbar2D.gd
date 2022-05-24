@@ -11,7 +11,8 @@ var healthbar_3d: Healthbar3D
 func _ready() -> void:
 	yield(owner, "ready")
 	healthbar_3d = owner
-	value = healthbar_3d.max_health
+	value = healthbar_3d.initial_health
+	max_value = healthbar_3d.max_health
 
 
 func update_bar(amount: int) -> void:
