@@ -1,4 +1,5 @@
 extends PlayerState
+class_name Move
 # Parent state for all movement-related states for the Player.
 # Holds all of the base movement logic.
 # Child states can override this state's functions or change its properties.
@@ -11,44 +12,30 @@ export var gravity = -80.0
 export var jump_impulse = 25
 
 var velocity: = Vector3.ZERO
-
-
-func unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("jump"):
-		_state_machine.transition_to("Move/Air", { velocity = velocity, jump_impulse = jump_impulse })
+var looking_at: = Vector3.ZERO
 
 
 func physics_process(delta: float) -> void:
-	var input_direction: = get_input_direction()
-
-	# Calculate a move direction vector relative to the camera
-	# The basis stores the (right, up, -forwards) vectors of our camera.
-#	var forwards: Vector3 = input_direction.z * player.camera.global_transform.basis.z
-#	var right: Vector3 = input_direction.x * player.camera.global_transform.basis.x
-	var move_direction: = input_direction #forwards + right
+	var move_direction: = get_input_direction()
 	
 	if move_direction.length() > 1.0:
 		move_direction = move_direction.normalized()
-		
-	move_direction.y = 0
-	skin.move_direction = move_direction
-
-	# Rotation
-	if move_direction:
-		player.look_at(player.global_transform.origin + move_direction, Vector3.UP)
-#	player.look_at(
-#		VectorHelper.vec2_to_vec3(
-#			get_viewport().get_mouse_position(),
-#			Vector3.AXIS_Y, 0,
-#			false
-#		),
-#		Vector3.UP
-#	)
-	
 
 	# Movement
 	velocity = calculate_velocity(velocity, move_direction, delta)
 	velocity = player.move_and_slide(velocity, Vector3.UP)
+
+	# Rotation
+	var mouse_coordinates: = Mouse.global_position
+	mouse_coordinates.y = player.global_transform.origin.y
+
+	skin.move_direction = mouse_coordinates
+	player.look_at(mouse_coordinates, Vector3.UP)
+
+
+func unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("skill_space"):
+		_state_machine.transition_to("Move/Air", { velocity = velocity, jump_impulse = jump_impulse })
 
 
 func enter(msg: Dictionary = {}) -> void:

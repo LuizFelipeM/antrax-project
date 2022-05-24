@@ -5,10 +5,12 @@ class_name PlayerState
 
 
 var player: Player
-var skin: Mannequiny
+var skin: Dummy
+var camera: IsometricCamera
 
 
 func _ready() -> void:
 	yield(owner, "ready")
 	player = owner
 	skin = owner.skin
+	camera = owner.camera

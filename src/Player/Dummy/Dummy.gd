@@ -1,5 +1,5 @@
 extends Spatial
-class_name Mannequiny
+class_name Dummy
 # Controls the animation tree's transitions for this animated character.
 
 # # It has a signal connected to the player state machine, and uses the resulting
@@ -7,6 +7,7 @@ class_name Mannequiny
 
 
 enum States {IDLE, RUN, AIR, LAND}
+enum WalkStates {BACKWARD, FORWARD, LEFT, RIGHT}
 
 onready var animation_tree: AnimationTree = $AnimationTree
 onready var _playback: AnimationNodeStateMachinePlayback = animation_tree["parameters/playback"]
@@ -40,4 +41,19 @@ func transition_to(state_id: int) -> void:
 		States.AIR:
 			_playback.travel("jump")
 		_:
+			_playback.travel("idle")
+
+func walk_transition_to(state_id: int) -> void:
+	match state_id:
+		WalkStates.BACKWARD:
+			# _playback.travel("walk_backward")
+			_playback.travel("move_ground")
+		WalkStates.FORWARD:
+			# _playback.travel("walk_forward")
+			_playback.travel("move_ground")
+		WalkStates.LEFT:
+			# _playback.travel("walk_left")
+			_playback.travel("idle")
+		WalkStates.RIGHT:
+			# _playback.travel("walk_right")
 			_playback.travel("idle")

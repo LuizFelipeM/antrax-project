@@ -1,0 +1,33 @@
+[gd_scene load_steps=6 format=2]
+
+[ext_resource path="res://src/Mob/Mob.gd" type="Script" id=1]
+[ext_resource path="res://src/Player/Statusbar/Statusbar.tscn" type="PackedScene" id=2]
+[ext_resource path="res://assets/3d/mannequiny/Azul.material" type="Material" id=3]
+
+[sub_resource type="CylinderShape" id=1]
+radius = 0.3
+height = 1.75
+
+[sub_resource type="CapsuleMesh" id=2]
+material = ExtResource( 3 )
+radius = 0.3
+mid_height = 1.25
+
+[node name="Mob" type="RigidBody"]
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0 )
+mode = 1
+script = ExtResource( 1 )
+
+[node name="Statusbar" parent="." instance=ExtResource( 2 )]
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.85, 0 )
+
+[node name="CollisionShape" type="CollisionShape" parent="."]
+shape = SubResource( 1 )
+
+[node name="MeshInstance" type="MeshInstance" parent="."]
+transform = Transform( 1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0 )
+mesh = SubResource( 2 )
+material/0 = null
+
+[connection signal="energy_changed" from="." to="Statusbar" method="_on_Mob_energy_changed"]
+[connection signal="health_changed" from="." to="Statusbar" method="_on_Mob_health_changed"]

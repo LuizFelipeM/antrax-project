@@ -15,7 +15,6 @@ func unhandled_input(event: InputEvent) -> void:
 
 func physics_process(delta: float) -> void:
 	var direction: = (target - player.get_global_transform().origin).normalized()
-	var aim_length: float = player.camera.aim_ray.cast_to.length() - target.length() + 1.0
 
 	_parent.velocity = direction * speed
 	_parent.physics_process(delta)

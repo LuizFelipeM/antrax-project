@@ -1,0 +1,233 @@
+[gd_scene load_steps=7 format=2]
+
+[ext_resource path="res://src/HUD/Status/TimerCount.gd" type="Script" id=1]
+[ext_resource path="res://icon.png" type="Texture" id=2]
+
+[sub_resource type="StyleBoxFlat" id=3]
+bg_color = Color( 0.219608, 0.215686, 0.239216, 1 )
+
+[sub_resource type="StyleBoxFlat" id=4]
+bg_color = Color( 0.0705882, 0.54902, 0.737255, 0.666667 )
+
+[sub_resource type="StyleBoxFlat" id=2]
+bg_color = Color( 0.235294, 0.243137, 0.25098, 1 )
+
+[sub_resource type="StyleBoxFlat" id=5]
+bg_color = Color( 0.737255, 0.101961, 0.0705882, 0.666667 )
+
+[node name="HUDStatus" type="Control"]
+anchor_right = 1.0
+anchor_bottom = 0.061
+margin_bottom = 0.079998
+
+[node name="Status" type="HBoxContainer" parent="."]
+anchor_left = 0.5
+anchor_right = 0.5
+margin_left = -224.5
+margin_right = 224.5
+margin_bottom = 44.0
+alignment = 1
+
+[node name="Allies" type="HBoxContainer" parent="Status"]
+margin_right = 188.0
+margin_bottom = 44.0
+
+[node name="PlayerStatus3" type="VBoxContainer" parent="Status/Allies"]
+margin_right = 44.0
+margin_bottom = 44.0
+
+[node name="PanelContainer" type="PanelContainer" parent="Status/Allies/PlayerStatus3"]
+margin_right = 44.0
+margin_bottom = 44.0
+custom_styles/panel = SubResource( 3 )
+
+[node name="TextureRect" type="TextureRect" parent="Status/Allies/PlayerStatus3/PanelContainer"]
+margin_right = 44.0
+margin_bottom = 44.0
+texture = ExtResource( 2 )
+expand = true
+stretch_mode = 6
+
+[node name="Label" type="Label" parent="Status/Allies/PlayerStatus3/PanelContainer"]
+margin_right = 44.0
+margin_bottom = 44.0
+rect_min_size = Vector2( 44, 44 )
+text = "Name"
+align = 1
+
+[node name="PlayerStatus2" type="VBoxContainer" parent="Status/Allies"]
+margin_left = 48.0
+margin_right = 92.0
+margin_bottom = 44.0
+
+[node name="PanelContainer" type="PanelContainer" parent="Status/Allies/PlayerStatus2"]
+margin_right = 44.0
+margin_bottom = 44.0
+custom_styles/panel = SubResource( 3 )
+
+[node name="TextureRect" type="TextureRect" parent="Status/Allies/PlayerStatus2/PanelContainer"]
+margin_right = 44.0
+margin_bottom = 44.0
+texture = ExtResource( 2 )
+expand = true
+stretch_mode = 6
+
+[node name="Label" type="Label" parent="Status/Allies/PlayerStatus2/PanelContainer"]
+margin_right = 44.0
+margin_bottom = 44.0
+rect_min_size = Vector2( 44, 44 )
+text = "Name"
+align = 1
+
+[node name="PlayerStatus" type="VBoxContainer" parent="Status/Allies"]
+margin_left = 96.0
+margin_right = 140.0
+margin_bottom = 44.0
+
+[node name="PanelContainer" type="PanelContainer" parent="Status/Allies/PlayerStatus"]
+margin_right = 44.0
+margin_bottom = 44.0
+custom_styles/panel = SubResource( 3 )
+
+[node name="TextureRect" type="TextureRect" parent="Status/Allies/PlayerStatus/PanelContainer"]
+margin_right = 44.0
+margin_bottom = 44.0
+texture = ExtResource( 2 )
+expand = true
+stretch_mode = 6
+
+[node name="Label" type="Label" parent="Status/Allies/PlayerStatus/PanelContainer"]
+margin_right = 44.0
+margin_bottom = 44.0
+rect_min_size = Vector2( 44, 44 )
+text = "Name"
+align = 1
+
+[node name="WinRouds" type="PanelContainer" parent="Status/Allies"]
+margin_left = 144.0
+margin_right = 188.0
+margin_bottom = 44.0
+custom_styles/panel = SubResource( 4 )
+
+[node name="Count" type="Label" parent="Status/Allies/WinRouds"]
+margin_right = 44.0
+margin_bottom = 44.0
+rect_min_size = Vector2( 44, 44 )
+text = "2"
+align = 1
+valign = 1
+
+[node name="RoundTimer" type="PanelContainer" parent="Status"]
+margin_left = 192.0
+margin_right = 257.0
+margin_bottom = 44.0
+rect_min_size = Vector2( 64, 44 )
+custom_styles/panel = SubResource( 2 )
+
+[node name="CenterContainer" type="CenterContainer" parent="Status/RoundTimer"]
+margin_right = 65.0
+margin_bottom = 44.0
+rect_min_size = Vector2( 65, 44 )
+
+[node name="TimerCount" type="Label" parent="Status/RoundTimer/CenterContainer"]
+margin_left = 18.0
+margin_top = 15.0
+margin_right = 46.0
+margin_bottom = 29.0
+text = "5:00"
+script = ExtResource( 1 )
+
+[node name="Timer" type="Timer" parent="Status/RoundTimer/CenterContainer/TimerCount"]
+wait_time = 180.0
+one_shot = true
+autostart = true
+
+[node name="Enemies" type="HBoxContainer" parent="Status"]
+margin_left = 261.0
+margin_right = 449.0
+margin_bottom = 44.0
+
+[node name="LostRouds" type="PanelContainer" parent="Status/Enemies"]
+margin_right = 44.0
+margin_bottom = 44.0
+custom_styles/panel = SubResource( 5 )
+
+[node name="Count" type="Label" parent="Status/Enemies/LostRouds"]
+margin_right = 44.0
+margin_bottom = 44.0
+rect_min_size = Vector2( 44, 44 )
+text = "2"
+align = 1
+valign = 1
+
+[node name="PlayerStatus" type="VBoxContainer" parent="Status/Enemies"]
+margin_left = 48.0
+margin_right = 92.0
+margin_bottom = 44.0
+
+[node name="PanelContainer" type="PanelContainer" parent="Status/Enemies/PlayerStatus"]
+margin_right = 44.0
+margin_bottom = 44.0
+custom_styles/panel = SubResource( 3 )
+
+[node name="TextureRect" type="TextureRect" parent="Status/Enemies/PlayerStatus/PanelContainer"]
+margin_right = 44.0
+margin_bottom = 44.0
+texture = ExtResource( 2 )
+expand = true
+stretch_mode = 6
+
+[node name="Label" type="Label" parent="Status/Enemies/PlayerStatus/PanelContainer"]
+margin_right = 44.0
+margin_bottom = 44.0
+rect_min_size = Vector2( 44, 44 )
+text = "Name"
+align = 1
+
+[node name="PlayerStatus2" type="VBoxContainer" parent="Status/Enemies"]
+margin_left = 96.0
+margin_right = 140.0
+margin_bottom = 44.0
+
+[node name="PanelContainer" type="PanelContainer" parent="Status/Enemies/PlayerStatus2"]
+margin_right = 44.0
+margin_bottom = 44.0
+custom_styles/panel = SubResource( 3 )
+
+[node name="TextureRect" type="TextureRect" parent="Status/Enemies/PlayerStatus2/PanelContainer"]
+margin_right = 44.0
+margin_bottom = 44.0
+texture = ExtResource( 2 )
+expand = true
+stretch_mode = 6
+
+[node name="Label" type="Label" parent="Status/Enemies/PlayerStatus2/PanelContainer"]
+margin_right = 44.0
+margin_bottom = 44.0
+rect_min_size = Vector2( 44, 44 )
+text = "Name"
+align = 1
+
+[node name="PlayerStatus3" type="VBoxContainer" parent="Status/Enemies"]
+margin_left = 144.0
+margin_right = 188.0
+margin_bottom = 44.0
+
+[node name="PanelContainer" type="PanelContainer" parent="Status/Enemies/PlayerStatus3"]
+margin_right = 44.0
+margin_bottom = 44.0
+custom_styles/panel = SubResource( 3 )
+
+[node name="TextureRect" type="TextureRect" parent="Status/Enemies/PlayerStatus3/PanelContainer"]
+margin_right = 44.0
+margin_bottom = 44.0
+texture = ExtResource( 2 )
+expand = true
+stretch_mode = 6
+
+[node name="Label" type="Label" parent="Status/Enemies/PlayerStatus3/PanelContainer"]
+margin_right = 44.0
+margin_bottom = 44.0
+rect_min_size = Vector2( 44, 44 )
+text = "Name"
+align = 1
