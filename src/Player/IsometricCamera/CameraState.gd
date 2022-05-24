@@ -4,9 +4,9 @@ class_name CameraState
 # get autocompletion and type hints.
 
 
-var camera_rig: CameraRig
+var isometric_camera: IsometricCamera
 
 
 func _ready() -> void:
 	yield(owner, "ready")
-	camera_rig = owner
+	isometric_camera = owner

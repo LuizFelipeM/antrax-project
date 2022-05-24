@@ -5,10 +5,9 @@ extends KinematicBody
 # camera and its orientation.
 
 
-onready var camera: CameraRig = $CameraRig
+onready var camera: IsometricCamera = $IsometricCamera
 onready var skin: Mannequiny = $Mannequiny
 onready var state_machine: StateMachine = $StateMachine
-
 
 func _get_configuration_warning() -> String:
 	return "Missing camera node" if not camera else ""

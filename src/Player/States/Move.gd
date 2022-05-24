@@ -23,9 +23,9 @@ func physics_process(delta: float) -> void:
 
 	# Calculate a move direction vector relative to the camera
 	# The basis stores the (right, up, -forwards) vectors of our camera.
-	var forwards: Vector3 = player.camera.global_transform.basis.z * input_direction.z
-	var right: Vector3 = player.camera.global_transform.basis.x * input_direction.x
-	var move_direction: = forwards + right
+#	var forwards: Vector3 = input_direction.z * player.camera.global_transform.basis.z
+#	var right: Vector3 = input_direction.x * player.camera.global_transform.basis.x
+	var move_direction: = input_direction #forwards + right
 	
 	if move_direction.length() > 1.0:
 		move_direction = move_direction.normalized()
@@ -36,6 +36,15 @@ func physics_process(delta: float) -> void:
 	# Rotation
 	if move_direction:
 		player.look_at(player.global_transform.origin + move_direction, Vector3.UP)
+#	player.look_at(
+#		VectorHelper.vec2_to_vec3(
+#			get_viewport().get_mouse_position(),
+#			Vector3.AXIS_Y, 0,
+#			false
+#		),
+#		Vector3.UP
+#	)
+	
 
 	# Movement
 	velocity = calculate_velocity(velocity, move_direction, delta)
@@ -59,9 +68,9 @@ func _on_Camera_aim_fired(target_vector: Vector3) -> void:
 
 static func get_input_direction() -> Vector3:
 	return Vector3(
-			Input.get_action_strength("move_right") - Input.get_action_strength("move_left"),
+			Input.get_action_strength("move_back") - Input.get_action_strength("move_front"),
 			0,
-			Input.get_action_strength("move_back") - Input.get_action_strength("move_front")
+			Input.get_action_strength("move_left") - Input.get_action_strength("move_right")
 		)
 
 

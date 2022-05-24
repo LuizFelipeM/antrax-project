@@ -9,15 +9,15 @@
 config_version=4
 
 _global_script_classes=[ {
-"base": "Spatial",
-"class": "CameraRig",
-"language": "GDScript",
-"path": "res://src/Player/Camera/CameraRig.gd"
-}, {
 "base": "State",
 "class": "CameraState",
 "language": "GDScript",
-"path": "res://src/Player/Camera/CameraState.gd"
+"path": "res://src/Player/IsometricCamera/CameraState.gd"
+}, {
+"base": "Spatial",
+"class": "IsometricCamera",
+"language": "GDScript",
+"path": "res://src/Player/IsometricCamera/IsometricCamera.gd"
 }, {
 "base": "Spatial",
 "class": "Mannequiny",
@@ -43,15 +43,21 @@ _global_script_classes=[ {
 "class": "StateMachine",
 "language": "GDScript",
 "path": "res://src/Main/StateMachine/StateMachine.gd"
+}, {
+"base": "Node",
+"class": "VectorHelper",
+"language": "GDScript",
+"path": "res://helpers/VectorHelper.gd"
 } ]
 _global_script_class_icons={
-"CameraRig": "",
 "CameraState": "",
+"IsometricCamera": "",
 "Mannequiny": "",
 "Player": "",
 "PlayerState": "",
 "State": "",
-"StateMachine": ""
+"StateMachine": "",
+"VectorHelper": ""
 }
 
 [application]
@@ -163,11 +169,6 @@ fire={
 toggle_fullscreen={
 "deadzone": 0.5,
 "events": [ Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":0,"alt":false,"shift":false,"control":false,"meta":false,"command":false,"pressed":false,"scancode":16777254,"physical_scancode":0,"unicode":0,"echo":false,"script":null)
- ]
-}
-toggle_debug_menu={
-"deadzone": 0.5,
-"events": [ Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":0,"alt":false,"shift":false,"control":false,"meta":false,"command":false,"pressed":false,"scancode":16777218,"physical_scancode":0,"unicode":0,"echo":false,"script":null)
  ]
 }
 zoom_in={
