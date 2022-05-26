@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=2]
+
+[ext_resource path="res://assets/2d/statusbar/barHorizontal_cream_200_13.png" type="Texture" id=1]
+[ext_resource path="res://src/Player/Statusbar/Cancelationbar/Cancelationbar.gd" type="Script" id=3]
+[ext_resource path="res://src/Player/Statusbar/Cancelationbar/Cancelationbar2D.gd" type="Script" id=4]
+
+[node name="Cancelationbar" type="Sprite3D"]
+billboard = 1
+script = ExtResource( 3 )
+
+[node name="Viewport" type="Viewport" parent="."]
+size = Vector2( 200, 13 )
+transparent_bg = true
+usage = 0
+render_target_v_flip = true
+
+[node name="Cancelationbar2D" type="TextureProgress" parent="Viewport"]
+margin_right = 40.0
+margin_bottom = 40.0
+texture_progress = ExtResource( 1 )
+script = ExtResource( 4 )

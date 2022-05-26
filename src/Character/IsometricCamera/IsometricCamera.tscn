@@ -1,12 +1,12 @@
 [gd_scene load_steps=5 format=2]
 
-[ext_resource path="res://src/Player/IsometricCamera/States/Default.gd" type="Script" id=1]
-[ext_resource path="res://src/Player/IsometricCamera/States/Camera.gd" type="Script" id=2]
+[ext_resource path="res://src/Character/IsometricCamera/States/Default.gd" type="Script" id=1]
+[ext_resource path="res://src/Character/IsometricCamera/States/Camera.gd" type="Script" id=2]
+[ext_resource path="res://src/Character/IsometricCamera/IsometricCamera.gd" type="Script" id=3]
 [ext_resource path="res://src/Main/StateMachine/StateMachine.gd" type="Script" id=4]
-[ext_resource path="res://src/Player/IsometricCamera/IsometricCamera.gd" type="Script" id=7]
 
 [node name="IsometricCamera" type="Spatial"]
-script = ExtResource( 7 )
+script = ExtResource( 3 )
 
 [node name="ClippedCamera" type="ClippedCamera" parent="."]
 transform = Transform( -4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 0, 0, 0 )
@@ -24,7 +24,7 @@ script = ExtResource( 2 )
 __meta__ = {
 "_editor_description_": ""
 }
-sensitivity_camera = 0.45
+sensitivity_camera = 0.2
 sensitivity_mouse = Vector2( 0.15, 0.15 )
 max_camera_distance = Vector2( 1.1, 8 )
 gap_between_player_camera = 6.0

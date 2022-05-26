@@ -12,12 +12,17 @@ _global_script_classes=[ {
 "base": "State",
 "class": "CameraState",
 "language": "GDScript",
-"path": "res://src/Player/IsometricCamera/CameraState.gd"
+"path": "res://src/Character/IsometricCamera/CameraState.gd"
+}, {
+"base": "Sprite3D",
+"class": "Cancelationbar3D",
+"language": "GDScript",
+"path": "res://src/Player/Statusbar/Cancelationbar/Cancelationbar.gd"
 }, {
 "base": "Spatial",
 "class": "Dummy",
 "language": "GDScript",
-"path": "res://src/Player/Dummy/Dummy.gd"
+"path": "res://src/Character/Dummy/Dummy.gd"
 }, {
 "base": "Sprite3D",
 "class": "Energybar3D",
@@ -32,7 +37,7 @@ _global_script_classes=[ {
 "base": "Spatial",
 "class": "IsometricCamera",
 "language": "GDScript",
-"path": "res://src/Player/IsometricCamera/IsometricCamera.gd"
+"path": "res://src/Character/IsometricCamera/IsometricCamera.gd"
 }, {
 "base": "PlayerState",
 "class": "Move",
@@ -59,11 +64,6 @@ _global_script_classes=[ {
 "language": "GDScript",
 "path": "res://src/Skills/Skill.gd"
 }, {
-"base": "PlayerState",
-"class": "SkillState",
-"language": "GDScript",
-"path": "res://src/Player/States/Skill/Skill.gd"
-}, {
 "base": "Node",
 "class": "State",
 "language": "GDScript",
@@ -86,6 +86,7 @@ _global_script_classes=[ {
 } ]
 _global_script_class_icons={
 "CameraState": "",
+"Cancelationbar3D": "",
 "Dummy": "",
 "Energybar3D": "",
 "Healthbar3D": "",
@@ -95,7 +96,6 @@ _global_script_class_icons={
 "PlayerState": "",
 "Run": "",
 "Skill": "",
-"SkillState": "",
 "State": "",
 "StateMachine": "",
 "VectorHelper": "",
