@@ -1,0 +1,51 @@
+[gd_scene load_steps=4 format=2]
+
+[ext_resource path="res://src/Debugger/InfoMessages.gd" type="Script" id=2]
+[ext_resource path="res://src/Debugger/ErrorMessages.gd" type="Script" id=3]
+[ext_resource path="res://src/Server/Server.gd" type="Script" id=4]
+
+[node name="Server" type="Control"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource( 4 )
+
+[node name="Button" type="Button" parent="."]
+anchor_left = 1.0
+anchor_right = 1.0
+margin_left = -177.0
+margin_top = 90.0
+margin_right = -112.0
+margin_bottom = 116.0
+text = "Test call"
+
+[node name="Debugger" type="PanelContainer" parent="."]
+anchor_top = 0.5
+anchor_bottom = 0.5
+margin_top = -297.0
+margin_right = 732.0
+margin_bottom = 303.0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Debugger"]
+margin_left = 7.0
+margin_top = 7.0
+margin_right = 725.0
+margin_bottom = 593.0
+custom_constants/separation = 15
+
+[node name="InfoMessages" type="RichTextLabel" parent="Debugger/HBoxContainer"]
+margin_right = 351.0
+margin_bottom = 586.0
+size_flags_horizontal = 7
+size_flags_vertical = 7
+script = ExtResource( 2 )
+
+[node name="ErrorMessages" type="RichTextLabel" parent="Debugger/HBoxContainer"]
+margin_left = 366.0
+margin_right = 718.0
+margin_bottom = 586.0
+size_flags_horizontal = 7
+size_flags_vertical = 7
+custom_colors/default_color = Color( 0.878431, 0, 0, 1 )
+script = ExtResource( 3 )
+
+[connection signal="pressed" from="Button" to="." method="_on_Button_pressed"]

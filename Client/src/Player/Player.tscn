@@ -1,0 +1,118 @@
+[gd_scene load_steps=23 format=2]
+
+[ext_resource path="res://src/Player/Player.gd" type="Script" id=1]
+[ext_resource path="res://src/Character/Dummy/Dummy.tscn" type="PackedScene" id=2]
+[ext_resource path="res://src/Main/StateMachine/StateMachine.gd" type="Script" id=3]
+[ext_resource path="res://src/Player/States/Move/Move.gd" type="Script" id=4]
+[ext_resource path="res://src/Player/States/Move/Idle.gd" type="Script" id=5]
+[ext_resource path="res://src/Player/States/Move/Air.gd" type="Script" id=6]
+[ext_resource path="res://src/Player/States/Move/Run/RunStates/Foward.gd" type="Script" id=7]
+[ext_resource path="res://src/Character/IsometricCamera/IsometricCamera.tscn" type="PackedScene" id=8]
+[ext_resource path="res://src/Player/States/Move/Run/RunStates/Left.gd" type="Script" id=9]
+[ext_resource path="res://src/Player/States/Move/Run/Run.gd" type="Script" id=10]
+[ext_resource path="res://src/Player/States/Move/Run/RunStates/Right.gd" type="Script" id=11]
+[ext_resource path="res://src/Player/States/Move/Run/RunStates/Backward.gd" type="Script" id=12]
+[ext_resource path="res://src/Skills/Shot/SimpleShot.tscn" type="PackedScene" id=13]
+[ext_resource path="res://src/Character/Status/Status.tscn" type="PackedScene" id=14]
+[ext_resource path="res://src/Skills/AoE/Cone/SkillAoECone.tscn" type="PackedScene" id=15]
+[ext_resource path="res://src/Player/Skills/Skill.gd" type="Script" id=16]
+[ext_resource path="res://src/Skills/AoE/Circle/SkillAoECircle.tscn" type="PackedScene" id=17]
+[ext_resource path="res://src/Player/Skills/Space.gd" type="Script" id=18]
+[ext_resource path="res://src/Player/Skills/LMB.gd" type="Script" id=22]
+[ext_resource path="res://src/Player/Skills/RMB.gd" type="Script" id=23]
+[ext_resource path="res://src/Player/Skills/Q.gd" type="Script" id=24]
+
+[sub_resource type="CapsuleShape" id=2]
+radius = 0.25
+height = 1.25
+
+[node name="Player" type="KinematicBody"]
+script = ExtResource( 1 )
+
+[node name="Status" parent="." instance=ExtResource( 14 )]
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0 )
+
+[node name="IsometricCamera" parent="." instance=ExtResource( 8 )]
+transform = Transform( 0.45399, -0.891007, 0, 0.891007, 0.45399, 0, 0, 0, 1, 2.5, 5.75, 0 )
+
+[node name="Dummy" parent="." instance=ExtResource( 2 )]
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.223 )
+
+[node name="CastPoint" type="Position3D" parent="Dummy"]
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.34, -0.523 )
+
+[node name="CollisionShape" type="CollisionShape" parent="."]
+transform = Transform( 1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0.875, 0 )
+shape = SubResource( 2 )
+
+[node name="StateMachine" type="Node" parent="."]
+script = ExtResource( 3 )
+initial_state = NodePath("Move/Idle")
+
+[node name="Move" type="Node" parent="StateMachine"]
+script = ExtResource( 4 )
+gravity = -100.0
+
+[node name="Idle" type="Node" parent="StateMachine/Move"]
+script = ExtResource( 5 )
+
+[node name="Air" type="Node" parent="StateMachine/Move"]
+script = ExtResource( 6 )
+
+[node name="Run" type="Node" parent="StateMachine/Move"]
+script = ExtResource( 10 )
+
+[node name="Backward" type="Node" parent="StateMachine/Move/Run"]
+script = ExtResource( 12 )
+
+[node name="Foward" type="Node" parent="StateMachine/Move/Run"]
+script = ExtResource( 7 )
+
+[node name="Left" type="Node" parent="StateMachine/Move/Run"]
+script = ExtResource( 9 )
+
+[node name="Right" type="Node" parent="StateMachine/Move/Run"]
+script = ExtResource( 11 )
+
+[node name="Skill" type="Node" parent="."]
+script = ExtResource( 16 )
+
+[node name="LMB" type="Node" parent="Skill"]
+script = ExtResource( 22 )
+skill = ExtResource( 15 )
+
+[node name="Cooldown" type="Timer" parent="Skill/LMB"]
+wait_time = 0.05
+one_shot = true
+
+[node name="RMB" type="Node" parent="Skill"]
+script = ExtResource( 23 )
+skill = ExtResource( 13 )
+
+[node name="Cooldown" type="Timer" parent="Skill/RMB"]
+wait_time = 0.05
+one_shot = true
+
+[node name="Space" type="Node" parent="Skill"]
+script = ExtResource( 18 )
+
+[node name="Cooldown" type="Timer" parent="Skill/Space"]
+wait_time = 0.05
+one_shot = true
+
+[node name="Q" type="Node" parent="Skill"]
+script = ExtResource( 24 )
+skill = ExtResource( 17 )
+
+[node name="Cooldown" type="Timer" parent="Skill/Q"]
+wait_time = 0.05
+one_shot = true
+
+[node name="R" type="Node" parent="Skill"]
+
+[node name="Cooldown" type="Timer" parent="Skill/R"]
+wait_time = 0.05
+one_shot = true
+
+[connection signal="health_depleated" from="Status" to="." method="_on_Status_health_depleated"]
+[connection signal="energy_received" from="Skill" to="." method="_on_Skill_energy_received"]
