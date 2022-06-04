@@ -8,10 +8,6 @@ func _on_NicknameText_text_changed(nickname: String) -> void:
 	_nickname = nickname
 
 
-func _on_Create_pressed() -> void:
-	pass
-
-
 func _on_Join_pressed() -> void:
 	if _nickname == "":
 		return

@@ -2,7 +2,7 @@
 
 [ext_resource path="res://src/Startup/Menu.gd" type="Script" id=1]
 
-[node name="Container" type="Control"]
+[node name="Menu" type="Control"]
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
@@ -20,17 +20,6 @@ margin_left = -45.0
 margin_top = 100.0
 margin_right = 45.0
 margin_bottom = 114.0
-text = "Project Antrax"
-align = 1
-valign = 1
-
-[node name="Test" type="Label" parent="."]
-anchor_left = 0.5
-anchor_right = 0.5
-margin_left = -45.0
-margin_top = 45.0
-margin_right = 45.0
-margin_bottom = 59.0
 text = "Project Antrax"
 align = 1
 valign = 1
@@ -53,9 +42,9 @@ alignment = 1
 
 [node name="NicknameText" type="LineEdit" parent="CenterContainer/Control"]
 margin_left = 175.0
-margin_top = 27.0
+margin_top = 56.0
 margin_right = 425.0
-margin_bottom = 87.0
+margin_bottom = 116.0
 rect_min_size = Vector2( 250, 60 )
 size_flags_horizontal = 6
 size_flags_vertical = 6
@@ -64,33 +53,15 @@ placeholder_text = "Enter nickname"
 caret_blink = true
 caret_blink_speed = 0.5
 
-[node name="Create" type="Button" parent="CenterContainer/Control"]
-margin_left = 225.0
-margin_top = 152.0
-margin_right = 375.0
-margin_bottom = 197.0
-rect_min_size = Vector2( 150, 45 )
-size_flags_horizontal = 6
-size_flags_vertical = 6
-text = "Create"
-
 [node name="Join" type="Button" parent="CenterContainer/Control"]
 margin_left = 225.0
-margin_top = 270.0
+margin_top = 241.0
 margin_right = 375.0
-margin_bottom = 315.0
+margin_bottom = 286.0
 rect_min_size = Vector2( 150, 45 )
 size_flags_horizontal = 6
 size_flags_vertical = 6
 text = "Join"
 
-[node name="IP" type="Label" parent="."]
-anchor_top = 1.0
-anchor_bottom = 1.0
-margin_top = -14.0
-margin_right = 100.0
-text = "192.168.15.157"
-
 [connection signal="text_changed" from="CenterContainer/Control/NicknameText" to="." method="_on_NicknameText_text_changed"]
-[connection signal="pressed" from="CenterContainer/Control/Create" to="." method="_on_Create_pressed"]
 [connection signal="pressed" from="CenterContainer/Control/Join" to="." method="_on_Join_pressed"]

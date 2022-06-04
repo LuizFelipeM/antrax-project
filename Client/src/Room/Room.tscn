@@ -1,6 +1,7 @@
-[gd_scene load_steps=2 format=2]
+[gd_scene load_steps=3 format=2]
 
 [ext_resource path="res://src/Room/Room.gd" type="Script" id=1]
+[ext_resource path="res://src/Room/TeamViews.gd" type="Script" id=2]
 
 [node name="Room" type="Control"]
 anchor_right = 1.0
@@ -12,291 +13,274 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-margin_left = -335.0
+margin_left = -526.5
 margin_top = -266.0
-margin_right = 335.0
+margin_right = 526.5
 margin_bottom = 266.0
-custom_constants/separation = 100
+custom_constants/separation = 50
 alignment = 1
 
 [node name="CharacterSelection" type="VBoxContainer" parent="Main"]
-margin_right = 314.0
-margin_bottom = 576.0
+margin_top = 137.0
+margin_right = 880.0
+margin_bottom = 394.0
+size_flags_horizontal = 7
+size_flags_vertical = 6
+custom_constants/separation = 20
+alignment = 1
+
+[node name="SelectionBackground" type="PanelContainer" parent="Main/CharacterSelection"]
+margin_left = 328.0
+margin_right = 552.0
+margin_bottom = 74.0
 size_flags_horizontal = 6
 size_flags_vertical = 6
-alignment = 1
 
-[node name="Background" type="PanelContainer" parent="Main/CharacterSelection"]
-margin_right = 314.0
-margin_bottom = 532.0
-
-[node name="SelectedCharacter" type="VBoxContainer" parent="Main/CharacterSelection/Background"]
+[node name="CharacterSelector" type="HBoxContainer" parent="Main/CharacterSelection/SelectionBackground"]
 margin_left = 7.0
 margin_top = 7.0
-margin_right = 307.0
-margin_bottom = 525.0
+margin_right = 217.0
+margin_bottom = 67.0
+custom_constants/separation = 15
 alignment = 1
 
-[node name="CharacterName" type="Label" parent="Main/CharacterSelection/Background/SelectedCharacter"]
-margin_right = 300.0
+[node name="Character1" type="TextureButton" parent="Main/CharacterSelection/SelectionBackground/CharacterSelector"]
+margin_right = 60.0
+margin_bottom = 60.0
+rect_min_size = Vector2( 60, 60 )
+
+[node name="Img" type="ColorRect" parent="Main/CharacterSelection/SelectionBackground/CharacterSelector/Character1"]
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+margin_left = -30.0
+margin_top = -30.0
+margin_right = 30.0
+margin_bottom = 30.0
+color = Color( 0.631373, 0, 0.886275, 1 )
+
+[node name="Character2" type="TextureButton" parent="Main/CharacterSelection/SelectionBackground/CharacterSelector"]
+margin_left = 75.0
+margin_right = 135.0
+margin_bottom = 60.0
+rect_min_size = Vector2( 60, 60 )
+
+[node name="Img" type="ColorRect" parent="Main/CharacterSelection/SelectionBackground/CharacterSelector/Character2"]
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+margin_left = -30.0
+margin_top = -30.0
+margin_right = 30.0
+margin_bottom = 30.0
+color = Color( 0.803922, 0, 0, 1 )
+
+[node name="Character3" type="TextureButton" parent="Main/CharacterSelection/SelectionBackground/CharacterSelector"]
+margin_left = 150.0
+margin_right = 210.0
+margin_bottom = 60.0
+rect_min_size = Vector2( 60, 60 )
+
+[node name="Img" type="ColorRect" parent="Main/CharacterSelection/SelectionBackground/CharacterSelector/Character3"]
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+margin_left = -30.0
+margin_top = -30.0
+margin_right = 30.0
+margin_bottom = 30.0
+color = Color( 0, 0.298039, 0.760784, 1 )
+
+[node name="SkillsBackground" type="PanelContainer" parent="Main/CharacterSelection"]
+margin_top = 94.0
+margin_right = 880.0
+margin_bottom = 257.0
+size_flags_horizontal = 7
+size_flags_vertical = 7
+
+[node name="CharacterSkills" type="HBoxContainer" parent="Main/CharacterSelection/SkillsBackground"]
+margin_left = 7.0
+margin_top = 7.0
+margin_right = 873.0
+margin_bottom = 156.0
+
+[node name="LMB" type="MarginContainer" parent="Main/CharacterSelection/SkillsBackground/CharacterSkills"]
+margin_right = 170.0
+margin_bottom = 149.0
+custom_constants/margin_right = 10
+custom_constants/margin_top = 10
+custom_constants/margin_left = 10
+custom_constants/margin_bottom = 10
+
+[node name="Skill" type="VBoxContainer" parent="Main/CharacterSelection/SkillsBackground/CharacterSkills/LMB"]
+margin_left = 10.0
+margin_top = 10.0
+margin_right = 160.0
+margin_bottom = 139.0
+custom_constants/separation = 15
+
+[node name="SkillButton" type="Label" parent="Main/CharacterSelection/SkillsBackground/CharacterSkills/LMB/Skill"]
+margin_right = 150.0
 margin_bottom = 14.0
-text = "Character Name"
-align = 1
+text = "LMB"
 
-[node name="CharacterImg" type="ColorRect" parent="Main/CharacterSelection/Background/SelectedCharacter"]
-margin_top = 18.0
-margin_right = 300.0
-margin_bottom = 518.0
-rect_min_size = Vector2( 300, 500 )
+[node name="RichTextLabel" type="RichTextLabel" parent="Main/CharacterSelection/SkillsBackground/CharacterSkills/LMB/Skill"]
+margin_top = 29.0
+margin_right = 150.0
+margin_bottom = 129.0
+rect_min_size = Vector2( 150, 100 )
+text = "Teste de skill
+aaaaaaaaaa"
 
-[node name="CharacterSelector" type="HBoxContainer" parent="Main/CharacterSelection"]
-margin_top = 536.0
-margin_right = 314.0
-margin_bottom = 576.0
-alignment = 1
+[node name="RMB" type="MarginContainer" parent="Main/CharacterSelection/SkillsBackground/CharacterSkills"]
+margin_left = 174.0
+margin_right = 344.0
+margin_bottom = 149.0
+custom_constants/margin_right = 10
+custom_constants/margin_top = 10
+custom_constants/margin_left = 10
+custom_constants/margin_bottom = 10
 
-[node name="Character1" type="TextureButton" parent="Main/CharacterSelection/CharacterSelector"]
-margin_left = 93.0
-margin_right = 133.0
-margin_bottom = 40.0
-rect_min_size = Vector2( 40, 40 )
+[node name="Skill" type="VBoxContainer" parent="Main/CharacterSelection/SkillsBackground/CharacterSkills/RMB"]
+margin_left = 10.0
+margin_top = 10.0
+margin_right = 160.0
+margin_bottom = 139.0
+custom_constants/separation = 15
 
-[node name="CharacterImg" type="ColorRect" parent="Main/CharacterSelection/CharacterSelector/Character1"]
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-margin_left = -20.0
-margin_top = -20.0
-margin_right = 20.0
-margin_bottom = 20.0
-rect_min_size = Vector2( 40, 40 )
-color = Color( 0.803922, 0, 1, 1 )
+[node name="SkillButton" type="Label" parent="Main/CharacterSelection/SkillsBackground/CharacterSkills/RMB/Skill"]
+margin_right = 150.0
+margin_bottom = 14.0
+text = "RMB"
 
-[node name="Character2" type="TextureButton" parent="Main/CharacterSelection/CharacterSelector"]
-margin_left = 137.0
-margin_right = 177.0
-margin_bottom = 40.0
-rect_min_size = Vector2( 40, 40 )
+[node name="RichTextLabel" type="RichTextLabel" parent="Main/CharacterSelection/SkillsBackground/CharacterSkills/RMB/Skill"]
+margin_top = 29.0
+margin_right = 150.0
+margin_bottom = 129.0
+rect_min_size = Vector2( 150, 100 )
+text = "Teste de skill
+aaaaaaaaaa"
 
-[node name="CharacterImg" type="ColorRect" parent="Main/CharacterSelection/CharacterSelector/Character2"]
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-margin_left = -20.0
-margin_top = -20.0
-margin_right = 20.0
-margin_bottom = 20.0
-rect_min_size = Vector2( 40, 40 )
-color = Color( 0.886275, 0, 0, 1 )
+[node name="Space" type="MarginContainer" parent="Main/CharacterSelection/SkillsBackground/CharacterSkills"]
+margin_left = 348.0
+margin_right = 518.0
+margin_bottom = 149.0
+custom_constants/margin_right = 10
+custom_constants/margin_top = 10
+custom_constants/margin_left = 10
+custom_constants/margin_bottom = 10
 
-[node name="Character3" type="TextureButton" parent="Main/CharacterSelection/CharacterSelector"]
-margin_left = 181.0
-margin_right = 221.0
-margin_bottom = 40.0
-rect_min_size = Vector2( 40, 40 )
+[node name="Skill" type="VBoxContainer" parent="Main/CharacterSelection/SkillsBackground/CharacterSkills/Space"]
+margin_left = 10.0
+margin_top = 10.0
+margin_right = 160.0
+margin_bottom = 139.0
+custom_constants/separation = 15
 
-[node name="CharacterImg" type="ColorRect" parent="Main/CharacterSelection/CharacterSelector/Character3"]
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-margin_left = -20.0
-margin_top = -20.0
-margin_right = 20.0
-margin_bottom = 20.0
-rect_min_size = Vector2( 40, 40 )
-color = Color( 0, 0.286275, 0.733333, 1 )
+[node name="SkillButton" type="Label" parent="Main/CharacterSelection/SkillsBackground/CharacterSkills/Space/Skill"]
+margin_right = 150.0
+margin_bottom = 14.0
+text = "Space"
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Main/CharacterSelection/SkillsBackground/CharacterSkills/Space/Skill"]
+margin_top = 29.0
+margin_right = 150.0
+margin_bottom = 129.0
+rect_min_size = Vector2( 150, 100 )
+text = "Teste de skill
+aaaaaaaaaa"
+
+[node name="Q" type="MarginContainer" parent="Main/CharacterSelection/SkillsBackground/CharacterSkills"]
+margin_left = 522.0
+margin_right = 692.0
+margin_bottom = 149.0
+custom_constants/margin_right = 10
+custom_constants/margin_top = 10
+custom_constants/margin_left = 10
+custom_constants/margin_bottom = 10
+
+[node name="Skill" type="VBoxContainer" parent="Main/CharacterSelection/SkillsBackground/CharacterSkills/Q"]
+margin_left = 10.0
+margin_top = 10.0
+margin_right = 160.0
+margin_bottom = 139.0
+custom_constants/separation = 15
+
+[node name="SkillButton" type="Label" parent="Main/CharacterSelection/SkillsBackground/CharacterSkills/Q/Skill"]
+margin_right = 150.0
+margin_bottom = 14.0
+text = "Q"
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Main/CharacterSelection/SkillsBackground/CharacterSkills/Q/Skill"]
+margin_top = 29.0
+margin_right = 150.0
+margin_bottom = 129.0
+rect_min_size = Vector2( 150, 100 )
+text = "Teste de skill
+aaaaaaaaaa"
+
+[node name="R" type="MarginContainer" parent="Main/CharacterSelection/SkillsBackground/CharacterSkills"]
+margin_left = 696.0
+margin_right = 866.0
+margin_bottom = 149.0
+custom_constants/margin_right = 10
+custom_constants/margin_top = 10
+custom_constants/margin_left = 10
+custom_constants/margin_bottom = 10
+
+[node name="Skill" type="VBoxContainer" parent="Main/CharacterSelection/SkillsBackground/CharacterSkills/R"]
+margin_left = 10.0
+margin_top = 10.0
+margin_right = 160.0
+margin_bottom = 139.0
+custom_constants/separation = 15
+
+[node name="SkillButton" type="Label" parent="Main/CharacterSelection/SkillsBackground/CharacterSkills/R/Skill"]
+margin_right = 150.0
+margin_bottom = 14.0
+text = "R"
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Main/CharacterSelection/SkillsBackground/CharacterSkills/R/Skill"]
+margin_top = 29.0
+margin_right = 150.0
+margin_bottom = 129.0
+rect_min_size = Vector2( 150, 100 )
+text = "Teste de skill
+aaaaaaaaaa"
 
 [node name="TeamViews" type="CenterContainer" parent="Main"]
-margin_left = 414.0
-margin_top = 151.0
-margin_right = 670.0
-margin_bottom = 425.0
+margin_left = 930.0
+margin_top = 196.0
+margin_right = 1053.0
+margin_bottom = 336.0
 size_flags_horizontal = 6
 size_flags_vertical = 6
+script = ExtResource( 2 )
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Main/TeamViews"]
-margin_right = 256.0
-margin_bottom = 274.0
-custom_constants/separation = 50
+margin_right = 123.0
+margin_bottom = 140.0
+custom_constants/separation = 60
 
-[node name="ChangeTeam" type="Button" parent="Main/TeamViews/VBoxContainer"]
-margin_right = 256.0
-margin_bottom = 54.0
-rect_min_size = Vector2( 122, 54 )
-text = "Change team"
-
-[node name="HBoxContainer" type="HBoxContainer" parent="Main/TeamViews/VBoxContainer"]
-margin_top = 104.0
-margin_right = 256.0
-margin_bottom = 274.0
-alignment = 1
-
-[node name="Team1" type="VBoxContainer" parent="Main/TeamViews/VBoxContainer/HBoxContainer"]
-margin_right = 122.0
-margin_bottom = 170.0
-
-[node name="Player1" type="PanelContainer" parent="Main/TeamViews/VBoxContainer/HBoxContainer/Team1"]
-margin_right = 122.0
-margin_bottom = 54.0
-
-[node name="HBoxContainer" type="HBoxContainer" parent="Main/TeamViews/VBoxContainer/HBoxContainer/Team1/Player1"]
-margin_left = 7.0
-margin_top = 7.0
-margin_right = 115.0
-margin_bottom = 47.0
-
-[node name="CharacterImg" type="ColorRect" parent="Main/TeamViews/VBoxContainer/HBoxContainer/Team1/Player1/HBoxContainer"]
-margin_right = 40.0
+[node name="TeamButton" type="OptionButton" parent="Main/TeamViews/VBoxContainer"]
+margin_right = 123.0
 margin_bottom = 40.0
-rect_min_size = Vector2( 40, 40 )
-color = Color( 1, 0, 0, 1 )
+rect_min_size = Vector2( 0, 40 )
+text = "Escolha o time"
 
-[node name="Nickname" type="Label" parent="Main/TeamViews/VBoxContainer/HBoxContainer/Team1/Player1/HBoxContainer"]
-margin_left = 44.0
-margin_top = 13.0
-margin_right = 108.0
-margin_bottom = 27.0
-text = "Nickname"
+[node name="ReadyButton" type="Button" parent="Main/TeamViews/VBoxContainer"]
+margin_top = 100.0
+margin_right = 123.0
+margin_bottom = 140.0
+rect_min_size = Vector2( 0, 40 )
+toggle_mode = true
+text = "Pronto"
 
-[node name="Player2" type="PanelContainer" parent="Main/TeamViews/VBoxContainer/HBoxContainer/Team1"]
-margin_top = 58.0
-margin_right = 122.0
-margin_bottom = 112.0
-
-[node name="HBoxContainer" type="HBoxContainer" parent="Main/TeamViews/VBoxContainer/HBoxContainer/Team1/Player2"]
-margin_left = 7.0
-margin_top = 7.0
-margin_right = 115.0
-margin_bottom = 47.0
-
-[node name="CharacterImg" type="ColorRect" parent="Main/TeamViews/VBoxContainer/HBoxContainer/Team1/Player2/HBoxContainer"]
-margin_right = 40.0
-margin_bottom = 40.0
-rect_min_size = Vector2( 40, 40 )
-color = Color( 1, 0, 0, 1 )
-
-[node name="Nickname" type="Label" parent="Main/TeamViews/VBoxContainer/HBoxContainer/Team1/Player2/HBoxContainer"]
-margin_left = 44.0
-margin_top = 13.0
-margin_right = 108.0
-margin_bottom = 27.0
-text = "Nickname"
-
-[node name="Player3" type="PanelContainer" parent="Main/TeamViews/VBoxContainer/HBoxContainer/Team1"]
-margin_top = 116.0
-margin_right = 122.0
-margin_bottom = 170.0
-
-[node name="HBoxContainer" type="HBoxContainer" parent="Main/TeamViews/VBoxContainer/HBoxContainer/Team1/Player3"]
-margin_left = 7.0
-margin_top = 7.0
-margin_right = 115.0
-margin_bottom = 47.0
-
-[node name="CharacterImg" type="ColorRect" parent="Main/TeamViews/VBoxContainer/HBoxContainer/Team1/Player3/HBoxContainer"]
-margin_right = 40.0
-margin_bottom = 40.0
-rect_min_size = Vector2( 40, 40 )
-color = Color( 1, 0, 0, 1 )
-
-[node name="Nickname" type="Label" parent="Main/TeamViews/VBoxContainer/HBoxContainer/Team1/Player3/HBoxContainer"]
-margin_left = 44.0
-margin_top = 13.0
-margin_right = 108.0
-margin_bottom = 27.0
-text = "Nickname"
-
-[node name="VSeparator" type="VSeparator" parent="Main/TeamViews/VBoxContainer/HBoxContainer"]
-margin_left = 126.0
-margin_right = 130.0
-margin_bottom = 170.0
-
-[node name="Team2" type="VBoxContainer" parent="Main/TeamViews/VBoxContainer/HBoxContainer"]
-margin_left = 134.0
-margin_right = 256.0
-margin_bottom = 170.0
-
-[node name="Player1" type="PanelContainer" parent="Main/TeamViews/VBoxContainer/HBoxContainer/Team2"]
-margin_right = 122.0
-margin_bottom = 54.0
-
-[node name="HBoxContainer" type="HBoxContainer" parent="Main/TeamViews/VBoxContainer/HBoxContainer/Team2/Player1"]
-margin_left = 7.0
-margin_top = 7.0
-margin_right = 115.0
-margin_bottom = 47.0
-
-[node name="Nickname" type="Label" parent="Main/TeamViews/VBoxContainer/HBoxContainer/Team2/Player1/HBoxContainer"]
-margin_top = 13.0
-margin_right = 64.0
-margin_bottom = 27.0
-text = "Nickname"
-
-[node name="CharacterImg" type="ColorRect" parent="Main/TeamViews/VBoxContainer/HBoxContainer/Team2/Player1/HBoxContainer"]
-margin_left = 68.0
-margin_right = 108.0
-margin_bottom = 40.0
-rect_min_size = Vector2( 40, 40 )
-color = Color( 0.686275, 0, 1, 1 )
-
-[node name="Player2" type="PanelContainer" parent="Main/TeamViews/VBoxContainer/HBoxContainer/Team2"]
-margin_top = 58.0
-margin_right = 122.0
-margin_bottom = 112.0
-
-[node name="HBoxContainer" type="HBoxContainer" parent="Main/TeamViews/VBoxContainer/HBoxContainer/Team2/Player2"]
-margin_left = 7.0
-margin_top = 7.0
-margin_right = 115.0
-margin_bottom = 47.0
-
-[node name="Nickname" type="Label" parent="Main/TeamViews/VBoxContainer/HBoxContainer/Team2/Player2/HBoxContainer"]
-margin_top = 13.0
-margin_right = 64.0
-margin_bottom = 27.0
-text = "Nickname"
-
-[node name="CharacterImg" type="ColorRect" parent="Main/TeamViews/VBoxContainer/HBoxContainer/Team2/Player2/HBoxContainer"]
-margin_left = 68.0
-margin_right = 108.0
-margin_bottom = 40.0
-rect_min_size = Vector2( 40, 40 )
-color = Color( 0.686275, 0, 1, 1 )
-
-[node name="Player3" type="PanelContainer" parent="Main/TeamViews/VBoxContainer/HBoxContainer/Team2"]
-margin_top = 116.0
-margin_right = 122.0
-margin_bottom = 170.0
-
-[node name="HBoxContainer" type="HBoxContainer" parent="Main/TeamViews/VBoxContainer/HBoxContainer/Team2/Player3"]
-margin_left = 7.0
-margin_top = 7.0
-margin_right = 115.0
-margin_bottom = 47.0
-
-[node name="Nickname" type="Label" parent="Main/TeamViews/VBoxContainer/HBoxContainer/Team2/Player3/HBoxContainer"]
-margin_top = 13.0
-margin_right = 64.0
-margin_bottom = 27.0
-text = "Nickname"
-
-[node name="CharacterImg" type="ColorRect" parent="Main/TeamViews/VBoxContainer/HBoxContainer/Team2/Player3/HBoxContainer"]
-margin_left = 68.0
-margin_right = 108.0
-margin_bottom = 40.0
-rect_min_size = Vector2( 40, 40 )
-color = Color( 0.686275, 0, 1, 1 )
-
-[node name="Players" type="Label" parent="Main"]
-margin_left = 770.0
-margin_top = 281.0
-margin_right = 770.0
-margin_bottom = 295.0
-
-[connection signal="pressed" from="Main/CharacterSelection/CharacterSelector/Character1" to="." method="_on_Character1_pressed"]
-[connection signal="pressed" from="Main/CharacterSelection/CharacterSelector/Character2" to="." method="_on_Character2_pressed"]
-[connection signal="pressed" from="Main/CharacterSelection/CharacterSelector/Character3" to="." method="_on_Character3_pressed"]
-[connection signal="pressed" from="Main/TeamViews/VBoxContainer/ChangeTeam" to="." method="_on_ChangeTeam_pressed"]
+[connection signal="pressed" from="Main/CharacterSelection/SelectionBackground/CharacterSelector/Character1" to="." method="_on_Character1_pressed"]
+[connection signal="pressed" from="Main/CharacterSelection/SelectionBackground/CharacterSelector/Character2" to="." method="_on_Character2_pressed"]
+[connection signal="pressed" from="Main/CharacterSelection/SelectionBackground/CharacterSelector/Character3" to="." method="_on_Character3_pressed"]
+[connection signal="item_selected" from="Main/TeamViews/VBoxContainer/TeamButton" to="Main/TeamViews" method="_on_TeamButton_item_selected"]
+[connection signal="toggled" from="Main/TeamViews/VBoxContainer/ReadyButton" to="Main/TeamViews" method="_on_ReadyButton_toggled"]

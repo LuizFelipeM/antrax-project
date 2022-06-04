@@ -8,6 +8,16 @@
 
 config_version=4
 
+_global_script_classes=[ {
+"base": "Node",
+"class": "Teams",
+"language": "GDScript",
+"path": "res://network/RemoteClient/Teams.gd"
+} ]
+_global_script_class_icons={
+"Teams": ""
+}
+
 [application]
 
 config/name="Antrax Project Server"
