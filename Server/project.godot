@@ -26,8 +26,12 @@ config/icon="res://icon.png"
 
 [autoload]
 
-Logger="*res://src/Singletons/Logger.gd"
-Network="*res://src/Singletons/Network.gd"
+Logger="*res://singletons/Logger.gd"
+Network="*res://singletons/Network.gd"
+
+[logging]
+
+file_logging/enable_file_logging=true
 
 [physics]
 

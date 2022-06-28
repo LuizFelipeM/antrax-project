@@ -10,11 +10,6 @@ config_version=4
 
 _global_script_classes=[ {
 "base": "Node",
-"class": "AbstractSaveSkill",
-"language": "GDScript",
-"path": "res://src/PlayerSave/Skills/AbstractSkill.gd"
-}, {
-"base": "Node",
 "class": "AbstractSkill",
 "language": "GDScript",
 "path": "res://src/Player/Skills/AbstractSkill.gd"
@@ -39,25 +34,10 @@ _global_script_classes=[ {
 "language": "GDScript",
 "path": "res://src/Player/States/Move/Move.gd"
 }, {
-"base": "PlayerState",
-"class": "MoveSave",
-"language": "GDScript",
-"path": "res://src/PlayerSave/States/Move/Move.gd"
-}, {
 "base": "KinematicBody",
 "class": "Player",
 "language": "GDScript",
 "path": "res://src/Player/Player.gd"
-}, {
-"base": "KinematicBody",
-"class": "PlayerSave",
-"language": "GDScript",
-"path": "res://src/PlayerSave/Player.gd"
-}, {
-"base": "State",
-"class": "PlayerSaveState",
-"language": "GDScript",
-"path": "res://src/PlayerSave/PlayerState.gd"
 }, {
 "base": "State",
 "class": "PlayerState",
@@ -73,11 +53,6 @@ _global_script_classes=[ {
 "class": "Run",
 "language": "GDScript",
 "path": "res://src/Player/States/Move/Run/Run.gd"
-}, {
-"base": "PlayerState",
-"class": "RunSave",
-"language": "GDScript",
-"path": "res://src/PlayerSave/States/Move/Run/Run.gd"
 }, {
 "base": "Spatial",
 "class": "Skill",
@@ -105,36 +80,25 @@ _global_script_classes=[ {
 "path": "res://helpers/VectorHelper.gd"
 }, {
 "base": "State",
-"class": "WalkSaveState",
-"language": "GDScript",
-"path": "res://src/PlayerSave/States/Move/Run/RunState.gd"
-}, {
-"base": "State",
 "class": "WalkState",
 "language": "GDScript",
 "path": "res://src/Player/States/Move/Run/RunState.gd"
 } ]
 _global_script_class_icons={
-"AbstractSaveSkill": "",
 "AbstractSkill": "",
 "CameraState": "",
 "Dummy": "",
 "IsometricCamera": "",
 "Move": "",
-"MoveSave": "",
 "Player": "",
-"PlayerSave": "",
-"PlayerSaveState": "",
 "PlayerState": "",
 "RemoteClient": "",
 "Run": "",
-"RunSave": "",
 "Skill": "",
 "State": "",
 "StateMachine": "",
 "Teams": "",
 "VectorHelper": "",
-"WalkSaveState": "",
 "WalkState": ""
 }
 
@@ -146,8 +110,8 @@ config/icon="res://icon.png"
 
 [autoload]
 
-Network="*res://src/Singletons/Network.gd"
-Mouse="*res://src/Singletons/Mouse.gd"
+Network="*res://singletons/Network.gd"
+Mouse="*res://singletons/Mouse.gd"
 
 [debug]
 
@@ -272,6 +236,10 @@ skill_r={
 
 2d_physics/layer_1="player"
 2d_physics/layer_2="world"
+
+[logging]
+
+file_logging/enable_file_logging=true
 
 [rendering]
 

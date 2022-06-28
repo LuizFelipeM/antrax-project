@@ -1,0 +1,20 @@
+[remap]
+
+importer="wavefront_obj"
+type="Mesh"
+path="res://.import/blasterC.obj-e5877d1f353f501f5b0b24f05bafab7c.mesh"
+
+[deps]
+
+files=[ "res://.import/blasterC.obj-e5877d1f353f501f5b0b24f05bafab7c.mesh" ]
+
+source_file="res://assets/Blender/Shooter/kenney_blasterkit/Models/OBJ/blasterC.obj"
+dest_files=[ "res://.import/blasterC.obj-e5877d1f353f501f5b0b24f05bafab7c.mesh", "res://.import/blasterC.obj-e5877d1f353f501f5b0b24f05bafab7c.mesh" ]
+
+[params]
+
+generate_tangents=true
+scale_mesh=Vector3( 1, 1, 1 )
+offset_mesh=Vector3( 0, 0, 0 )
+octahedral_compression=true
+optimize_mesh_flags=4286

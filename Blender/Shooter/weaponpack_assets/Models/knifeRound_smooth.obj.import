@@ -1,0 +1,20 @@
+[remap]
+
+importer="wavefront_obj"
+type="Mesh"
+path="res://.import/knifeRound_smooth.obj-0c0347fe68b811e7a70f4745e5e604ee.mesh"
+
+[deps]
+
+files=[ "res://.import/knifeRound_smooth.obj-0c0347fe68b811e7a70f4745e5e604ee.mesh" ]
+
+source_file="res://assets/Blender/Shooter/weaponpack_assets/Models/knifeRound_smooth.obj"
+dest_files=[ "res://.import/knifeRound_smooth.obj-0c0347fe68b811e7a70f4745e5e604ee.mesh", "res://.import/knifeRound_smooth.obj-0c0347fe68b811e7a70f4745e5e604ee.mesh" ]
+
+[params]
+
+generate_tangents=true
+scale_mesh=Vector3( 1, 1, 1 )
+offset_mesh=Vector3( 0, 0, 0 )
+octahedral_compression=true
+optimize_mesh_flags=4286
