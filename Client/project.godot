@@ -14,6 +14,26 @@ _global_script_classes=[ {
 "language": "GDScript",
 "path": "res://src/Player/Skills/AbstractSkill.gd"
 }, {
+"base": "BaseSkill",
+"class": "BaseDamageSkill",
+"language": "GDScript",
+"path": "res://src/Mercenaries/Mercenary/StateMachines/Skills/BaseSkill/BaseDamageSkill.gd"
+}, {
+"base": "BaseHealSkill",
+"class": "BaseHealAndDamageSkill",
+"language": "GDScript",
+"path": "res://src/Mercenaries/Mercenary/StateMachines/Skills/BaseSkill/BaseHealAndDamageSkill.gd"
+}, {
+"base": "BaseSkill",
+"class": "BaseHealSkill",
+"language": "GDScript",
+"path": "res://src/Mercenaries/Mercenary/StateMachines/Skills/BaseSkill/BaseHealSkill.gd"
+}, {
+"base": "MercenaryState",
+"class": "BaseSkill",
+"language": "GDScript",
+"path": "res://src/Mercenaries/Mercenary/StateMachines/Skills/BaseSkill/BaseSkill.gd"
+}, {
 "base": "State",
 "class": "CameraState",
 "language": "GDScript",
@@ -24,15 +44,35 @@ _global_script_classes=[ {
 "language": "GDScript",
 "path": "res://src/Character/Dummy/Dummy.gd"
 }, {
+"base": "MercenaryState",
+"class": "Idle",
+"language": "GDScript",
+"path": "res://src/Mercenaries/Mercenary/StateMachines/Moves/Idle.gd"
+}, {
 "base": "Spatial",
 "class": "IsometricCamera",
 "language": "GDScript",
 "path": "res://src/Character/IsometricCamera/IsometricCamera.gd"
 }, {
+"base": "KinematicBody",
+"class": "Mercenary",
+"language": "GDScript",
+"path": "res://src/Mercenaries/Mercenary/Mercenary.gd"
+}, {
+"base": "State",
+"class": "MercenaryState",
+"language": "GDScript",
+"path": "res://src/Mercenaries/Mercenary/StateMachines/MercenaryState.gd"
+}, {
 "base": "PlayerState",
 "class": "Move",
 "language": "GDScript",
 "path": "res://src/Player/States/Move/Move.gd"
+}, {
+"base": "MercenaryState",
+"class": "Moves",
+"language": "GDScript",
+"path": "res://src/Mercenaries/Mercenary/StateMachines/Moves/Moves.gd"
 }, {
 "base": "KinematicBody",
 "class": "Player",
@@ -59,6 +99,11 @@ _global_script_classes=[ {
 "language": "GDScript",
 "path": "res://src/Skills/Skill.gd"
 }, {
+"base": "Spatial",
+"class": "SkinMesh",
+"language": "GDScript",
+"path": "res://src/Mercenaries/Mercenary/SkinMesh/SkinMesh.gd"
+}, {
 "base": "Node",
 "class": "State",
 "language": "GDScript",
@@ -79,6 +124,11 @@ _global_script_classes=[ {
 "language": "GDScript",
 "path": "res://helpers/VectorHelper.gd"
 }, {
+"base": "MercenaryState",
+"class": "Walk",
+"language": "GDScript",
+"path": "res://src/Mercenaries/Mercenary/StateMachines/Moves/Walk.gd"
+}, {
 "base": "State",
 "class": "WalkState",
 "language": "GDScript",
@@ -86,26 +136,36 @@ _global_script_classes=[ {
 } ]
 _global_script_class_icons={
 "AbstractSkill": "",
+"BaseDamageSkill": "",
+"BaseHealAndDamageSkill": "",
+"BaseHealSkill": "",
+"BaseSkill": "",
 "CameraState": "",
 "Dummy": "",
+"Idle": "",
 "IsometricCamera": "",
+"Mercenary": "",
+"MercenaryState": "",
 "Move": "",
+"Moves": "",
 "Player": "",
 "PlayerState": "",
 "RemoteClient": "",
 "Run": "",
 "Skill": "",
+"SkinMesh": "",
 "State": "",
 "StateMachine": "",
 "Teams": "",
 "VectorHelper": "",
+"Walk": "",
 "WalkState": ""
 }
 
 [application]
 
 config/name="Antrax Project"
-run/main_scene="res://src/Startup/Menu.tscn"
+run/main_scene="res://src/Main/Game.tscn"
 config/icon="res://icon.png"
 
 [autoload]
@@ -229,6 +289,16 @@ skill_space={
 skill_r={
 "deadzone": 0.5,
 "events": [ Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":0,"alt":false,"shift":false,"control":false,"meta":false,"command":false,"pressed":false,"scancode":82,"physical_scancode":0,"unicode":0,"echo":false,"script":null)
+ ]
+}
+test_one={
+"deadzone": 0.5,
+"events": [ Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":0,"alt":false,"shift":false,"control":false,"meta":false,"command":false,"pressed":false,"scancode":85,"physical_scancode":0,"unicode":0,"echo":false,"script":null)
+ ]
+}
+test_two={
+"deadzone": 0.5,
+"events": [ Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":0,"alt":false,"shift":false,"control":false,"meta":false,"command":false,"pressed":false,"scancode":73,"physical_scancode":0,"unicode":0,"echo":false,"script":null)
  ]
 }
 

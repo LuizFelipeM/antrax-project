@@ -4,7 +4,7 @@ extends Label
 onready var timer: = $Timer
 
 
-func _process(dealt: float) -> void:
+func _process(delta: float) -> void:
 	var format_string: = "{minutes}:{seconds}"
 	var minutes: = int(timer.time_left/60)
 	var seconds: = int(fmod(timer.time_left, 60))

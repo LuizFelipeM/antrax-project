@@ -1,0 +1,20 @@
+[remap]
+
+importer="wavefront_obj"
+type="Mesh"
+path="res://.import/ammo_shotgun.obj-7d00fed9d7f288499ed3f8561c47bc93.mesh"
+
+[deps]
+
+files=[ "res://.import/ammo_shotgun.obj-7d00fed9d7f288499ed3f8561c47bc93.mesh" ]
+
+source_file="res://assets/Blender/Shooter/weaponpack_assets/Models/ammo_shotgun.obj"
+dest_files=[ "res://.import/ammo_shotgun.obj-7d00fed9d7f288499ed3f8561c47bc93.mesh", "res://.import/ammo_shotgun.obj-7d00fed9d7f288499ed3f8561c47bc93.mesh" ]
+
+[params]
+
+generate_tangents=true
+scale_mesh=Vector3( 1, 1, 1 )
+offset_mesh=Vector3( 0, 0, 0 )
+octahedral_compression=true
+optimize_mesh_flags=4286

@@ -10,6 +10,7 @@ export var initial_state: = NodePath()
 onready var state: State = get_node(initial_state) setget set_state
 onready var _state_name: = state.name
 
+var player
 
 func _init() -> void:
 	add_to_group("state_machine")
@@ -17,6 +18,7 @@ func _init() -> void:
 
 func _ready() -> void:
 	yield(owner, "ready")
+	player = owner
 	state.enter()
 
 

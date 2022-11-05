@@ -1,0 +1,20 @@
+[remap]
+
+importer="wavefront_obj"
+type="Mesh"
+path="res://.import/foamBulletB-low.obj-7c1a4a14935215263677290e0289a50b.mesh"
+
+[deps]
+
+files=[ "res://.import/foamBulletB-low.obj-7c1a4a14935215263677290e0289a50b.mesh" ]
+
+source_file="res://assets/Blender/Shooter/kenney_blasterkit/Models/OBJ/foamBulletB-low.obj"
+dest_files=[ "res://.import/foamBulletB-low.obj-7c1a4a14935215263677290e0289a50b.mesh", "res://.import/foamBulletB-low.obj-7c1a4a14935215263677290e0289a50b.mesh" ]
+
+[params]
+
+generate_tangents=true
+scale_mesh=Vector3( 1, 1, 1 )
+offset_mesh=Vector3( 0, 0, 0 )
+octahedral_compression=true
+optimize_mesh_flags=4286

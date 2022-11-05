@@ -1,0 +1,11 @@
+# This is an Asset Catalog Definition file for Blender.
+#
+# Empty lines and lines starting with `#` will be ignored.
+# The first non-ignored line should be the version indicator.
+# Other lines are of the format "UUID:catalog/path/for/assets:simple catalog name"
+
+VERSION 1
+
+953a4153-6051-4b96-ad5d-d8297080c533:Chest:Chest
+f58610fe-23e6-4b59-b4ee-370ba94aa90f:Chest/Hands:Chest-Hands
+07fec9f4-d389-466d-a1c2-b5dbabee9374:Legs:Legs

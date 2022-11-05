@@ -1,0 +1,20 @@
+[remap]
+
+importer="wavefront_obj"
+type="Mesh"
+path="res://.import/pistolSilencer.obj-b63730f93682ed82fffe1d3690fa6a22.mesh"
+
+[deps]
+
+files=[ "res://.import/pistolSilencer.obj-b63730f93682ed82fffe1d3690fa6a22.mesh" ]
+
+source_file="res://assets/Blender/Shooter/weaponpack_assets/Models/pistolSilencer.obj"
+dest_files=[ "res://.import/pistolSilencer.obj-b63730f93682ed82fffe1d3690fa6a22.mesh", "res://.import/pistolSilencer.obj-b63730f93682ed82fffe1d3690fa6a22.mesh" ]
+
+[params]
+
+generate_tangents=true
+scale_mesh=Vector3( 1, 1, 1 )
+offset_mesh=Vector3( 0, 0, 0 )
+octahedral_compression=true
+optimize_mesh_flags=4286

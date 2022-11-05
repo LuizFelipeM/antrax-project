@@ -7,7 +7,7 @@ export var cooldown: = 0.0
 export var cancelation_time: = 0.0
 export var skill: PackedScene
 
-onready var cooldown_timer: = $Cooldown
+onready var cooldown_timer: Timer = $Cooldown
 
 var player: Player
 var cast_point: Position3D
