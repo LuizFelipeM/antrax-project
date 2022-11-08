@@ -1,0 +1,41 @@
+[gd_scene load_steps=5 format=2]
+
+[ext_resource path="res://src/Status/StatusManager/StatusManager.tscn" type="PackedScene" id=2]
+[ext_resource path="res://src/Status/Status.gd" type="Script" id=3]
+
+[sub_resource type="StyleBoxFlat" id=1]
+bg_color = Color( 0, 0.690196, 0.0705882, 1 )
+border_width_left = 2
+border_width_top = 2
+border_width_bottom = 2
+border_color = Color( 0.247059, 0.247059, 0.247059, 1 )
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id=2]
+bg_color = Color( 0.996078, 0.419608, 0, 1 )
+border_width_left = 2
+border_width_top = 2
+border_width_bottom = 2
+border_color = Color( 0.247059, 0.247059, 0.247059, 1 )
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[node name="Status" type="Spatial"]
+script = ExtResource( 3 )
+
+[node name="HealthManager" parent="." instance=ExtResource( 2 )]
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0 )
+fg_styles = SubResource( 1 )
+
+[node name="EnergyManager" parent="." instance=ExtResource( 2 )]
+fg_styles = SubResource( 2 )
+statusbar_size = Vector2( 200, 15 )
+initial_value = 0.0
+
+[connection signal="status_depleated" from="HealthManager" to="." method="_on_HealthManager_status_depleated"]
+[connection signal="status_depleated" from="EnergyManager" to="." method="_on_EnergyManager_status_depleated"]

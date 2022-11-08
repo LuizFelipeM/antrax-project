@@ -1,0 +1,16 @@
+[gd_scene load_steps=4 format=2]
+
+[ext_resource path="res://src/Status/StatusManager/StatusManager.gd" type="Script" id=1]
+[ext_resource path="res://src/Status/StatusManager/Statusbar/Statusbar.tscn" type="PackedScene" id=2]
+[ext_resource path="res://src/Status/StatusManager/StatusWrapper/StatusWrapper.tscn" type="PackedScene" id=3]
+
+[node name="StatusManager" type="Spatial"]
+script = ExtResource( 1 )
+
+[node name="StatusWrapper" parent="." instance=ExtResource( 3 )]
+
+[node name="Statusbar" parent="." instance=ExtResource( 2 )]
+
+[connection signal="changed" from="StatusWrapper" to="." method="_on_StatusWrapper_changed"]
+[connection signal="depleted" from="StatusWrapper" to="." method="_on_StatusWrapper_depleted"]
+[connection signal="max_changed" from="StatusWrapper" to="." method="_on_StatusWrapper_max_changed"]

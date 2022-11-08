@@ -191,6 +191,10 @@ window/stretch/aspect="keep"
 
 enabled=PoolStringArray( "res://addons/multirun/plugin.cfg" )
 
+[global]
+
+screen=false
+
 [input]
 
 move_front={
