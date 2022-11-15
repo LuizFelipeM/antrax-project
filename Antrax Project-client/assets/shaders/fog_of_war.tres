@@ -1,0 +1,75 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=2]
+
+[sub_resource type="Shader" id=8]
+code = "// NOTE: Shader automatically converted from Godot Engine 3.5.1.stable's SpatialMaterial.
+
+shader_type spatial;
+//render_mode async_visible,blend_mix,depth_draw_opaque,cull_back,diffuse_burley,specular_schlick_ggx,unshaded;
+uniform vec4 albedo: hint_color;
+uniform sampler2D texture_albedo : hint_albedo;
+//uniform float specular;
+//uniform float metallic;
+//uniform float roughness : hint_range(0,1);
+//uniform float point_size : hint_range(0,128);
+uniform vec3 uv1_scale;
+uniform vec3 uv1_offset;
+//uniform vec3 uv2_scale;
+//uniform vec3 uv2_offset;
+uniform sampler2D unitPositions;
+uniform float mapWidth;
+uniform float maxRange;
+
+
+void vertex() {
+	UV=UV*uv1_scale.xy+uv1_offset.xy;
+	
+	vec3 vertex_transformed = (WORLD_MATRIX * vec4(VERTEX, 1.0)).xyz; // transform from view to world space
+	
+	float fx = vertex_transformed.x;
+	float fy = vertex_transformed.y;
+	float fz = vertex_transformed.z;
+	
+	ivec2 unitCount = textureSize(unitPositions, 0);
+	float bitmapPixelWidth = 1.0/float(unitCount.x); // offset used to read color from center of pixel
+	bool fog = true;
+	for (int i = 0; i < unitCount.x; i++) {
+		float indexOnBitmap = 1.0/float(unitCount.x) * float(i);
+		vec4 bitmapPixel = texture(unitPositions, vec2(bitmapPixelWidth/2.0) + indexOnBitmap, 0.5);
+		vec3 unitPos = vec3((bitmapPixel.x * mapWidth) - (mapWidth/2.0), 0, (bitmapPixel.z * mapWidth) - (mapWidth/2.0)); // texture() reads positions
+		
+		float dr = sqrt((fx - unitPos.x) * (fx - unitPos.x) + (fz - unitPos.z) * (fz - unitPos.z)); // radius
+		
+		float adjustedMaxRange = maxRange * 1.0;
+		if (dr <= adjustedMaxRange) {
+			// calculate gradient
+//			float dcpt = 1.0 - (dr/adjustedMaxRange); // linear
+			float dcpt = 1.0 - (pow(dr, 1.001)/adjustedMaxRange); // non-linear
+			
+			float newAlpha = dcpt; // 1.0 - dcpt
+			VERTEX.y -= 36.0 * newAlpha;
+		}
+	}
+}
+
+
+
+
+void fragment() {
+//	METALLIC = metallic;
+//	ROUGHNESS = roughness;
+//	SPECULAR = specular;
+	vec3 vertexTransformed = (inverse(INV_CAMERA_MATRIX) * vec4(VERTEX, 1.0)).xyz;
+	vec4 albedo_tex = texture(texture_albedo, UV);
+	
+	ALBEDO = albedo.rgb * albedo_tex.rgb;
+	ALPHA = albedo.a * albedo_tex.a;
+}
+"
+
+[resource]
+shader = SubResource( 8 )
+shader_param/albedo = Color( 0.290196, 0.309804, 0.32549, 1 )
+shader_param/uv1_scale = Vector3( 1, 1, 1 )
+shader_param/uv1_offset = Vector3( 0, 0, 0 )
+shader_param/mapWidth = 50.0
+shader_param/maxRange = 1.0

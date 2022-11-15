@@ -21,7 +21,7 @@ func physics_process(delta: float) -> void:
 
 func enter(msg: Dictionary = {}) -> void:
 	_parent.velocity = Vector3.ZERO
-	skin.transition_to(skin.States.IDLE)
+	skin.transition_to(PlayerSkin.States.IDLE)
 	_parent.enter()
 
 

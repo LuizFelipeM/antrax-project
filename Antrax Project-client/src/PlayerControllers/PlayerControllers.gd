@@ -1,29 +1,40 @@
-extends KinematicBody
+extends EntityBody
 class_name PlayerControllers
 
 
-export var skin_path: NodePath
-#export var cast_point_path: NodePath
-
-onready var skin: PlayerSkin = get_node(skin_path)
-#onready var cast_point: = $Dummy/CastPoint
-
-onready var status: = $Status
 onready var camera: IsometricCamera = $IsometricCamera
 onready var state_machine: StateMachine = $StateMachine
 
+var shot: = preload("res://generics/Skills/Shot/Shot.tscn")
+var aoe: = preload("res://generics/Skills/AoE/AoE.tscn")
 
-func _on_Skill_energy_received(new_energy: float):
-	status.energy.current += new_energy
-
-
-func _on_Status_health_depleated():
-	queue_free()
+var can_shoot: = true
+var can_punch: = true
 
 
-func handle_health_change(value: float) -> void:
-	status.health.current += value
+func ready() -> void:
+	show()
 
 
-func handle_energy_change(energy: float) -> void:
-	status.energy.current += energy
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("lmb") and can_shoot:
+		can_shoot = false
+		var instance: BaseSkill = shot.instance()
+		add_child(instance)
+		instance.connect("cooldown_timeout", self, "_on_shot_timeout")
+		instance.execute(self)
+	
+	if event.is_action_pressed("rmb") and can_punch:
+		can_punch = false
+		var instance: = aoe.instance()
+		add_child(instance)
+		instance.connect("cooldown_timeout", self, "_on_punch_timeout")
+		instance.execute(self)
+
+
+func _on_shot_timeout() -> void:
+	can_shoot = true
+
+
+func _on_punch_timeout() -> void:
+	can_punch = true

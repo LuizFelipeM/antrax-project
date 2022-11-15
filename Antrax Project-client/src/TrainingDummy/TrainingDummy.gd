@@ -1,13 +1,11 @@
-extends RigidBody
+extends EntityBody
 
 
 export var skill: PackedScene
 export var shoot_cd: = 0
 export var should_die: = true
 
-onready var status: = $Status
 onready var timer: = $Timer
-onready var cast_point: = $CastPoint
 
 
 func _ready() -> void:
@@ -15,20 +13,11 @@ func _ready() -> void:
 		timer.start(shoot_cd)
 
 
-func handle_hit(damage: float) -> void:
-	print("Hit")
-	status.health.current -= damage
-
-
-func handle_energy(energy: float) -> void:
-	status.energy.current += energy
-
-
-func _on_Status_health_depleated() -> void:
+func _on_health_depleated() -> void:
 	if should_die:
 		queue_free()
 	else:
-		status.health.current = 100
+		_handle_health_change(100)
 
 
 func _on_ShooterTimer_timeout() -> void:
@@ -36,5 +25,5 @@ func _on_ShooterTimer_timeout() -> void:
 	get_parent().add_child(skill_instance)
 	
 	skill_instance.set_caller(self)
-	skill_instance.transform = cast_point.global_transform
+	skill_instance.transform = _skin.cast_point.global_transform
 	skill_instance.velocity = -skill_instance.transform.basis.z

@@ -15,7 +15,7 @@ func enter(msg: Dictionary = {}) -> void:
 	match msg:
 		{"velocity": var v, "jump_impulse": var ji}:
 			_parent.velocity = v + Vector3(0, ji, 0)
-	skin.transition_to(skin.States.AIR)
+	skin.transition_to(PlayerSkin.States.AIR)
 	_parent.enter()
 
 

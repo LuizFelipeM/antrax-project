@@ -1,7 +1,7 @@
 [gd_scene load_steps=5 format=2]
 
 [ext_resource path="res://src/IsometricCamera/IsometricCamera.gd" type="Script" id=1]
-[ext_resource path="res://generics/StateMachine.gd" type="Script" id=2]
+[ext_resource path="res://generics/StateMachine/StateMachine.gd" type="Script" id=2]
 [ext_resource path="res://src/IsometricCamera/States/Camera.gd" type="Script" id=3]
 [ext_resource path="res://src/IsometricCamera/States/Default.gd" type="Script" id=4]
 

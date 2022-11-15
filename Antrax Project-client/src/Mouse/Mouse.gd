@@ -33,7 +33,7 @@ func reset_mouse_position() -> void:
 func set_custom_cursor() -> void:
 	var crosshair: Image = custom_cursor_streamtex.get_data()
 	
-	crosshair.resize(custom_cursor_size.x, custom_cursor_size.y)
+	crosshair.resize(int(custom_cursor_size.x), int(custom_cursor_size.y))
 	custom_cursor.create_from_image(crosshair)
 	
 	Input.set_custom_mouse_cursor(custom_cursor, 0, custom_cursor_size/2)

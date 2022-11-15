@@ -12,5 +12,5 @@ var camera: IsometricCamera
 func _ready() -> void:
 	yield(owner, "ready")
 	player = owner
-	skin = owner.skin
+	skin = owner._skin # Change to acess PlayerSkin through player variable
 	camera = owner.camera

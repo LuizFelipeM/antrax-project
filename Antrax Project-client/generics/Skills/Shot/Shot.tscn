@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=2]
+
+[ext_resource path="res://generics/Skills/Shot/Shot.gd" type="Script" id=1]
+
+[node name="Shot" type="Spatial"]
+script = ExtResource( 1 )
+queue_free_on_hit = true

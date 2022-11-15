@@ -4,11 +4,13 @@ class_name PlayerSkin
 
 # # It has a signal connected to the player state machine, and uses the resulting
 # state names to translate them into the states for the animation tree.
-
-
 enum States {IDLE, RUN, AIR, LAND, DASH}
 enum WalkStates {BACKWARD, FORWARD, LEFT, RIGHT}
 
+# Change to tool script and add cast point as a _get_configuration_warning warning
+#export var cast_point_path: NodePath
+#onready var cast_point: = get_node(cast_point_path)
+onready var cast_point: Position3D = $CastPoint
 onready var animation_tree: AnimationTree = $AnimationTree
 #onready var _playback: AnimationNodeStateMachinePlayback = animation_tree["parameters/playback"]
 
