@@ -11,6 +11,7 @@ enum WalkStates {BACKWARD, FORWARD, LEFT, RIGHT}
 #export var cast_point_path: NodePath
 #onready var cast_point: = get_node(cast_point_path)
 onready var cast_point: Position3D = $CastPoint
+onready var hold_point: Spatial = $HoldPoint
 onready var animation_tree: AnimationTree = $AnimationTree
 #onready var _playback: AnimationNodeStateMachinePlayback = animation_tree["parameters/playback"]
 

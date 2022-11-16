@@ -12,7 +12,7 @@
 [ext_resource path="res://assets/3d/materials/basic_blue.tres" type="Material" id=10]
 
 [sub_resource type="SphereShape" id=3]
-radius = 17.25
+radius = 22.0
 
 [sub_resource type="BoxShape" id=1]
 extents = Vector3( 0.24, 0.24, 0.9 )
@@ -21,8 +21,9 @@ extents = Vector3( 0.24, 0.24, 0.9 )
 size = Vector3( 0.2, 0.2, 0.001 )
 
 [node name="PlayerControllers" type="KinematicBody"]
+collision_layer = 0
+collision_mask = 31
 script = ExtResource( 5 )
-visibility_range_path = NodePath("VisibilityRange")
 status_path = NodePath("Status")
 skin_path = NodePath("Fighter")
 
@@ -33,24 +34,8 @@ collision_mask = 24
 [node name="CollisionShape" type="CollisionShape" parent="VisibilityRange"]
 shape = SubResource( 3 )
 
-[node name="SpotLight" type="SpotLight" parent="."]
-transform = Transform( -4.37114e-08, -0.669131, -0.743145, 0, 0.743145, -0.669131, 1, -2.92486e-08, -3.24839e-08, -2.38419e-07, 0, 0 )
-layers = 3
-light_cull_mask = 4294966274
-spot_range = 7.323
-spot_attenuation = 0.000560888
-spot_angle_attenuation = 0.63728
-
-[node name="OmniLight" type="OmniLight" parent="."]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0 )
-visible = false
-layers = 3
-light_cull_mask = 4293918721
-omni_range = 50.0
-omni_attenuation = 7.51433e-05
-
 [node name="IsometricCamera" parent="." instance=ExtResource( 3 )]
-transform = Transform( 0.529919, -0.848048, 0, 0.848048, 0.529919, 0, 0, 0, 1, 2.75, 4.85, 0 )
+transform = Transform( 0.707107, -0.707107, 0, 0.707107, 0.707107, 0, 0, 0, 1, 3.25, 4.8, 0 )
 
 [node name="Status" parent="." instance=ExtResource( 4 )]
 transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0 )
@@ -90,3 +75,6 @@ script = ExtResource( 8 )
 
 [node name="Run" type="Node" parent="StateMachine/Move"]
 script = ExtResource( 6 )
+
+[connection signal="body_entered" from="VisibilityRange" to="." method="_on_VisibilityRange_body_entered"]
+[connection signal="body_exited" from="VisibilityRange" to="." method="_on_VisibilityRange_body_exited"]

@@ -1,7 +1,9 @@
-[gd_scene load_steps=2 format=2]
+[gd_scene load_steps=3 format=2]
 
 [ext_resource path="res://generics/Skills/Shot/Shot.gd" type="Script" id=1]
+[ext_resource path="res://src/Skills/Bullet/Bullet.tscn" type="PackedScene" id=2]
 
 [node name="Shot" type="Spatial"]
 script = ExtResource( 1 )
+skill = ExtResource( 2 )
 queue_free_on_hit = true

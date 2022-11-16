@@ -17,10 +17,15 @@ script = ExtResource( 4 )
 [node name="PlayerControllers" parent="." groups=["team_1"] instance=ExtResource( 7 )]
 transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 14.6304 )
 collision_layer = 8
-collision_mask = 31
 
 [node name="TrainingDummy" parent="." groups=["team_2"] instance=ExtResource( 6 )]
 transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -3.869 )
+collision_layer = 16
+collision_mask = 31
+should_die = false
+
+[node name="TrainingDummy2" parent="." groups=["team_2"] instance=ExtResource( 6 )]
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -5.94411, 1, -3.869 )
 collision_layer = 16
 collision_mask = 31
 should_die = false

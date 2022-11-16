@@ -29,7 +29,7 @@ corner_radius_bottom_left = 5
 script = ExtResource( 3 )
 
 [node name="HealthManager" parent="." instance=ExtResource( 2 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0 )
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0 )
 fg_styles = SubResource( 1 )
 
 [node name="EnergyManager" parent="." instance=ExtResource( 2 )]

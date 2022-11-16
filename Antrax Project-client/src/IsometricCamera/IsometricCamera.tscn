@@ -23,7 +23,7 @@ script = ExtResource( 3 )
 sensitivity_camera = 0.2
 sensitivity_mouse = Vector2( 0.15, 0.15 )
 max_camera_distance = Vector2( 1.1, 8 )
-gap_between_player_camera = 6.0
+gap_between_player_camera = 10.0
 
 [node name="Default" type="Node" parent="StateMachine/Camera"]
 script = ExtResource( 4 )
