@@ -1,4 +1,4 @@
-extends BaseInstanceSkill
+extends BaseSkillInstance
 
 
 export var projectile_speed: = 15.0
@@ -17,3 +17,7 @@ func _on_Bullet_body_entered(body: Node) -> void:
 #	blood_instance.global_transform.origin = transform.origin
 #	get_tree().get_root().add_child(blood_instance)
 	pass
+
+
+func on_body_entered(body: Node) -> void:
+	_queue_free_skill()

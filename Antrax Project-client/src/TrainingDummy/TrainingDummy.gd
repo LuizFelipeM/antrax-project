@@ -17,7 +17,7 @@ func _on_health_depleated() -> void:
 	if should_die:
 		queue_free()
 	else:
-		_handle_health_change(100)
+		handle_health_change(100)
 
 
 func _on_ShooterTimer_timeout() -> void:

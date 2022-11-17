@@ -1,3 +1,2 @@
-extends BaseInstanceSkill
-class_name Punch
+extends BaseSkillInstance
 

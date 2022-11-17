@@ -1,0 +1,91 @@
+extends Node
+class_name BaseSkill
+# A base class for sub skill types, like Shot, AoE, etc.
+
+
+signal cast_started(cast_time, can_move)
+signal cast_ended(can_move)
+
+
+export var skill: PackedScene
+export var damage: = 10
+export var heal: = 0
+export var energy: = 5
+export var cast_time: = 0
+export var can_move_while_casting: = false
+
+var _instance: BaseSkillInstance
+var _already_hit: = []
+var _caller: EntityBody
+
+
+func execute(base_skill: Object, caller: EntityBody) -> void:
+	_caller = caller
+	if cast_time > 0:
+		emit_signal("cast_started", cast_time, can_move_while_casting)
+		caller.get_tree().create_timer(cast_time)\
+			.connect("timeout", self, "_on_cast_time_timeout", [base_skill])
+	else:
+		_on_cast_time_timeout(base_skill)
+
+
+func _on_cast_time_timeout(base_skill: Object) -> void:
+	emit_signal("cast_ended", true)
+	_instanciate_skill(base_skill)
+	_add_as_child()
+	_execute()
+
+
+func _execute() -> void:
+	pass
+
+
+func _instanciate_skill(base_skill: Object) -> void:
+	_instance = skill.instance()
+	_instance.set_layer(Teams.get_enemy_team(_caller).collision_layer)
+	_instance.connect("body_entered", self, "_on_body_entered")
+	_instance.execute(self)
+
+
+func _add_as_child() -> void:
+	pass
+
+
+func _on_body_entered(body: Node) -> void:
+	if _apply_damage(body) or _apply_heal(body):
+		_apply_energy()
+		_instance.on_energy_applied(body)
+	_instance.on_body_entered(body)
+
+
+func _apply_damage(body: Node) -> bool:
+	var should_damage: bool = (
+		damage > 0 and
+		body.has_method("handle_health_change") and
+		not _already_hit.has(body.get_instance_id())
+	)
+	if should_damage:
+		_already_hit.push_back(body.get_instance_id())
+		body.handle_health_change(-damage)
+	
+	return should_damage
+
+
+func _apply_heal(body: Node) -> bool:
+	var should_heal: bool = (
+		heal > 0 and
+		body is EntityBody and
+		body.has_method("handle_health_change") and
+		Teams.get_team(body).name == Teams.get_team(_caller).name and
+		not _already_hit.has(body.get_instance_id())
+	)
+	if should_heal:
+		_already_hit.push_back(body.get_instance_id())
+		body.handle_health_change(heal)
+		
+	return should_heal
+
+
+func _apply_energy() -> void:
+	if _caller != null and _caller.has_method("handle_energy_change"):
+		_caller.handle_energy_change(energy)
