@@ -10,7 +10,7 @@
 [ext_resource path="res://src/PlayerControllers/States/Idle.gd" type="Script" id=8]
 [ext_resource path="res://src/PlayerSkins/Fighter/Fighter.tscn" type="PackedScene" id=9]
 [ext_resource path="res://assets/3d/materials/basic_blue.tres" type="Material" id=10]
-[ext_resource path="res://src/PlayerControllers/SkillManager/SkillManager.tscn" type="PackedScene" id=11]
+[ext_resource path="res://src/SkillManager/SkillManager.tscn" type="PackedScene" id=11]
 
 [sub_resource type="SphereShape" id=3]
 radius = 22.0

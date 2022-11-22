@@ -3,16 +3,17 @@ class_name BaseSkill
 # A base class for sub skill types, like Shot, AoE, etc.
 
 
-signal cast_started(cast_time, can_move)
-signal cast_ended(can_move)
+signal cast_started(cast_time, slow)
+signal cast_ended()
 
 
 export var skill: PackedScene
 export var damage: = 10
 export var heal: = 0
 export var energy: = 5
-export var cast_time: = 0
-export var can_move_while_casting: = false
+export var cast_time: = 0.0
+#export var can_chain_cast: = false
+export(float, 0, 1) var slow_while_casting = 1
 
 var _instance: BaseSkillInstance
 var _already_hit: = []
@@ -22,15 +23,15 @@ var _caller: EntityBody
 func execute(base_skill: Object, caller: EntityBody) -> void:
 	_caller = caller
 	if cast_time > 0:
-		emit_signal("cast_started", cast_time, can_move_while_casting)
-		caller.get_tree().create_timer(cast_time)\
+		emit_signal("cast_started", cast_time, slow_while_casting)
+		_caller.get_tree().create_timer(cast_time)\
 			.connect("timeout", self, "_on_cast_time_timeout", [base_skill])
 	else:
 		_on_cast_time_timeout(base_skill)
 
 
 func _on_cast_time_timeout(base_skill: Object) -> void:
-	emit_signal("cast_ended", true)
+	emit_signal("cast_ended")
 	_instanciate_skill(base_skill)
 	_add_as_child()
 	_execute()
@@ -44,7 +45,13 @@ func _instanciate_skill(base_skill: Object) -> void:
 	_instance = skill.instance()
 	_instance.set_layer(Teams.get_enemy_team(_caller).collision_layer)
 	_instance.connect("body_entered", self, "_on_body_entered")
+	_instance.connect("queue_free_skill", self, "_on_queue_free_skill")
 	_instance.execute(self)
+
+
+func _on_queue_free_skill() -> void:
+	NodeHelper.safe_queue_free(_instance)
+	NodeHelper.safe_queue_free(self)
 
 
 func _add_as_child() -> void:

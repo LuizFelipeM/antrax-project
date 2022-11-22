@@ -11,6 +11,7 @@ export var move_speed: = 10.0
 export var gravity = -100.0
 export var jump_impulse = 25
 
+var slow: = 0.0 setget set_slow
 var velocity: = Vector3.ZERO
 var looking_at: = Vector3.ZERO
 
@@ -70,9 +71,18 @@ func calculate_velocity(
 	) -> Vector3:
 		var velocity_new: = velocity_current
 
-		velocity_new = move_direction * move_speed
+		velocity_new = move_direction * (move_speed * _get_slow_value())
 		if velocity_new.length() > max_speed:
 			velocity_new = velocity_new.normalized() * max_speed
 		velocity_new.y = velocity_current.y + gravity * delta
 
 		return velocity_new
+
+
+func _get_slow_value() -> float:
+	return 1 - slow
+
+
+func set_slow(value: float) -> void:
+	assert(value <= 1 and value >= 0, "Slow must be from 0 to 1")
+	slow = value

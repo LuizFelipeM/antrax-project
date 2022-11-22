@@ -7,3 +7,4 @@
 script = ExtResource( 2 )
 skill = ExtResource( 1 )
 cast_time = 2
+slow_while_casting = 0.5

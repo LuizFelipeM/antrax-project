@@ -6,6 +6,8 @@ class_name SkillWrapper
 # can control the spawn of its own skills by itself
 
 
+signal cast_started()
+
 export var cooldown: = 3
 export var charges: = 3
 export var recharge_all_at_once: = false
@@ -27,6 +29,8 @@ func execute() -> void:
 
 func _instanciate_skill() -> void:
 	_instance = skill.instance()
+	_instance.connect("cast_started", caller, "_on_cast_started")
+	_instance.connect("cast_ended", caller, "_on_cast_ended")
 	_instance.execute(self, caller)
 
 

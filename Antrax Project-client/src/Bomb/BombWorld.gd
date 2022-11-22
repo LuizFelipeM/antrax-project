@@ -2,8 +2,10 @@ extends RigidBody
 class_name BombWorld
 
 
+export var deploy_skill: PackedScene
+
 var dropped: = false
-var holder: EntityBody
+var holder: PlayerControllers
 
 
 func _process(delta: float) -> void:
@@ -13,8 +15,8 @@ func _process(delta: float) -> void:
 
 
 func _on_ObjectiveArea_body_entered(body: Node) -> void:
-	holder.skill_enablers.f = true
+	holder.skill_manager.handler.register(holder.skill_manager, "f", deploy_skill)
 
 
 func _on_ObjectiveArea_body_exited(body: Node) -> void:
-	holder.skill_enablers.f = false
+	holder.skill_manager.handler.unregister("f")

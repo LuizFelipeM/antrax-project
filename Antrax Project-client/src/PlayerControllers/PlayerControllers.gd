@@ -3,7 +3,8 @@ class_name PlayerControllers
 
 
 onready var camera: IsometricCamera = $IsometricCamera
-onready var state_machine: StateMachine = $StateMachine
+#onready var state_machine: StateMachine = $StateMachine
+onready var move: = $StateMachine/Move
 onready var skill_manager: SkillManager = $SkillManager
 
 var _visible_entities: = []
@@ -57,3 +58,13 @@ func _on_VisibilityRange_body_exited(body: Node) -> void:
 	if body is KinematicBody and body != self:
 		_visible_entities.erase(body)
 		_visiblity(body, false)
+
+
+func _on_cast_started(cast_time: float, slow: float) -> void:
+	move.slow = slow
+	skill_manager.on_cast_started()
+
+
+func _on_cast_ended() -> void:
+	move.slow = 0
+	skill_manager.on_cast_ended()

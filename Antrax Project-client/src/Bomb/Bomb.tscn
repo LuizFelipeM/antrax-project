@@ -1,8 +1,9 @@
-[gd_scene load_steps=7 format=2]
+[gd_scene load_steps=8 format=2]
 
 [ext_resource path="res://assets/3d/materials/bomb.tres" type="Material" id=1]
 [ext_resource path="res://src/Bomb/Bomb.gd" type="Script" id=2]
 [ext_resource path="res://src/Bomb/BombWorld.gd" type="Script" id=3]
+[ext_resource path="res://generics/Skills/Shot/Shot.tscn" type="PackedScene" id=4]
 
 [sub_resource type="BoxShape" id=11]
 extents = Vector3( 0.25, 0.35, 0.35 )
@@ -24,6 +25,7 @@ shape = SubResource( 11 )
 [node name="BombWorld" type="RigidBody" parent="."]
 collision_layer = 32
 script = ExtResource( 3 )
+deploy_skill = ExtResource( 4 )
 
 [node name="MeshInstance" type="MeshInstance" parent="BombWorld"]
 mesh = SubResource( 10 )

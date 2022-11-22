@@ -3,6 +3,9 @@ class_name BaseSkillInstance
 # The skill itself
 
 
+signal queue_free_skill()
+
+
 export var lifetime: = 5
 
 var _skill # BaseSkill type, but currently in Godot 3.5.1 throw cyclic dependecy error
@@ -17,9 +20,9 @@ func _ready() -> void:
 func _on_lifetime_timeout() -> void:
 	_queue_free_skill()
 
+
 func _queue_free_skill() -> void:
-	NodeHelper.safe_queue_free(self)
-	NodeHelper.safe_queue_free(_skill)
+	emit_signal("queue_free_skill")
 
 
 func execute(skill: Node) -> void:
