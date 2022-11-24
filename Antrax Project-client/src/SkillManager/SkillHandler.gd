@@ -4,14 +4,20 @@ class_name SkillHandler
 
 var base_skill: = preload("res://generics/Skills/SkillWrapper/SkillWrapper.tscn")
 
+var _manager: Node
 var _skills: = {}
 
 
-func register(manager: Node, action: String, skill: PackedScene) -> void:
+func _init(manager: Node) -> void:
+	assert(manager != null, "No skill manager provided")
+	_manager = manager
+
+
+func register(action: String, skill: PackedScene) -> void:
 	_skills[action] = base_skill.instance()
-	_skills[action].caller = manager.get_parent()
+	_skills[action].caller = _manager.get_parent()
 	_skills[action].skill = skill
-	manager.add_child(_skills[action])
+	_manager.add_child(_skills[action])
 
 
 func unregister(action: String) -> void:

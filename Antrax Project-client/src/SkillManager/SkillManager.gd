@@ -4,18 +4,18 @@ class_name SkillManager
 
 #signal casting_skill(event)
 
-export var lmb_skill: PackedScene
-export var rmb_skill: PackedScene
-export var q_skill: PackedScene
+export var auto_attack: PackedScene
+export var skill_1: PackedScene
+export var skill_2: PackedScene
 
-var handler: SkillHandler = SkillHandler.new()
+var handler: SkillHandler = SkillHandler.new(self)
 var _is_casting: = false
 
 
 func _ready() -> void:
-	handler.register(self, "lmb", lmb_skill)
-	handler.register(self, "rmb", rmb_skill)
-	handler.register(self, "q", q_skill)
+	handler.register("auto_attack", auto_attack)
+	handler.register("skill_1", skill_1)
+	handler.register("skill_2", skill_2)
 
 
 func _input(event: InputEvent) -> void:

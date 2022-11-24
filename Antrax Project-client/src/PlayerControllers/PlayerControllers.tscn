@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=2]
+[gd_scene load_steps=16 format=2]
 
 [ext_resource path="res://src/PlayerControllers/States/Move.gd" type="Script" id=1]
 [ext_resource path="res://generics/StateMachine/StateMachine.gd" type="Script" id=2]
@@ -11,6 +11,7 @@
 [ext_resource path="res://src/PlayerSkins/Fighter/Fighter.tscn" type="PackedScene" id=9]
 [ext_resource path="res://assets/3d/materials/basic_blue.tres" type="Material" id=10]
 [ext_resource path="res://src/SkillManager/SkillManager.tscn" type="PackedScene" id=11]
+[ext_resource path="res://generics/Skills/Shot/Shot.tscn" type="PackedScene" id=12]
 
 [sub_resource type="SphereShape" id=3]
 radius = 22.0
@@ -78,6 +79,7 @@ script = ExtResource( 8 )
 script = ExtResource( 6 )
 
 [node name="SkillManager" parent="." instance=ExtResource( 11 )]
+auto_attack = ExtResource( 12 )
 
 [connection signal="body_entered" from="VisibilityRange" to="." method="_on_VisibilityRange_body_entered"]
 [connection signal="body_exited" from="VisibilityRange" to="." method="_on_VisibilityRange_body_exited"]
