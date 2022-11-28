@@ -1,0 +1,24 @@
+[gd_scene load_steps=6 format=2]
+
+[ext_resource path="res://assets/3d/materials/bomb.tres" type="Material" id=1]
+[ext_resource path="res://src/Bomb/Bomb.gd" type="Script" id=2]
+[ext_resource path="res://generics/Skills/Throw/Throw.tscn" type="PackedScene" id=3]
+
+[sub_resource type="CubeMesh" id=12]
+material = ExtResource( 1 )
+size = Vector3( 0.2, 0.3, 0.3 )
+
+[sub_resource type="BoxShape" id=11]
+extents = Vector3( 0.2, 0.15, 0.15 )
+
+[node name="Bomb" type="RigidBody"]
+collision_layer = 32
+script = ExtResource( 2 )
+throw_skill = ExtResource( 3 )
+
+[node name="MeshInstance" type="MeshInstance" parent="."]
+mesh = SubResource( 12 )
+skeleton = NodePath("")
+
+[node name="DeployCollision" type="CollisionShape" parent="."]
+shape = SubResource( 11 )

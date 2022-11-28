@@ -1,2 +1,2 @@
-extends BaseSkillInstance
+extends AreaSkillInstance
 

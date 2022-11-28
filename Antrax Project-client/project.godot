@@ -14,15 +14,15 @@ _global_script_classes=[ {
 "language": "GDScript",
 "path": "res://generics/Skills/AoE/AoE.gd"
 }, {
+"base": "Area",
+"class": "AreaSkillInstance",
+"language": "GDScript",
+"path": "res://generics/Skills/SkillWrapper/SkillInstances/AreaSkillInstance.gd"
+}, {
 "base": "Node",
 "class": "BaseSkill",
 "language": "GDScript",
 "path": "res://generics/Skills/SkillWrapper/BaseSkill.gd"
-}, {
-"base": "CollisionObject",
-"class": "BaseSkillInstance",
-"language": "GDScript",
-"path": "res://generics/Skills/SkillWrapper/BaseSkillInstance.gd"
 }, {
 "base": "State",
 "class": "CameraState",
@@ -69,12 +69,17 @@ _global_script_classes=[ {
 "language": "GDScript",
 "path": "res://src/PlayerSkins/PlayerSkin.gd"
 }, {
+"base": "RigidBody",
+"class": "RigidBodySkillInstance",
+"language": "GDScript",
+"path": "res://generics/Skills/SkillWrapper/SkillInstances/RigidBodySkillInstance.gd"
+}, {
 "base": "PlayerControllersState",
 "class": "Run",
 "language": "GDScript",
 "path": "res://src/PlayerControllers/States/Run.gd"
 }, {
-"base": "BaseSubSkill",
+"base": "BaseSkill",
 "class": "Shot",
 "language": "GDScript",
 "path": "res://generics/Skills/Shot/Shot.gd"
@@ -131,8 +136,8 @@ _global_script_classes=[ {
 } ]
 _global_script_class_icons={
 "AoE": "",
+"AreaSkillInstance": "",
 "BaseSkill": "",
-"BaseSkillInstance": "",
 "CameraState": "",
 "Deploy": "",
 "EntityBody": "",
@@ -142,6 +147,7 @@ _global_script_class_icons={
 "PlayerControllers": "",
 "PlayerControllersState": "",
 "PlayerSkin": "",
+"RigidBodySkillInstance": "",
 "Run": "",
 "Shot": "",
 "SkillHandler": "",

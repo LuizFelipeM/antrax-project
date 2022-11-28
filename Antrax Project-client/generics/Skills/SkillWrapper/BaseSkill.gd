@@ -14,39 +14,41 @@ export var energy: = 5
 export var cast_time: = 0.0
 #export var can_chain_cast: = false
 export(float, 0, 1) var slow_while_casting = 1
+export var set_collision_layer: = true
 
-var _instance: BaseSkillInstance
+var _instance: CollisionObject # Area/RigidBody SkillInstance
 var _already_hit: = []
 var _caller: EntityBody
 
 
-func execute(base_skill: Object, caller: EntityBody) -> void:
+func execute(base_skill: Object, caller: EntityBody, options: = {}) -> void:
 	_caller = caller
 	if cast_time > 0:
 		emit_signal("cast_started", cast_time, slow_while_casting)
 		_caller.get_tree().create_timer(cast_time)\
-			.connect("timeout", self, "_on_cast_time_timeout", [base_skill])
+			.connect("timeout", self, "_on_cast_time_timeout", [base_skill, options])
 	else:
 		_on_cast_time_timeout(base_skill)
 
 
-func _on_cast_time_timeout(base_skill: Object) -> void:
+func _on_cast_time_timeout(base_skill: Object, options: = {}) -> void:
 	emit_signal("cast_ended")
-	_instanciate_skill(base_skill)
+	_instanciate_skill(base_skill, options)
 	_add_as_child()
-	_execute()
+	_execute(options)
 
 
-func _execute() -> void:
+func _execute(options: = {}) -> void:
 	pass
 
 
-func _instanciate_skill(base_skill: Object) -> void:
+func _instanciate_skill(base_skill: Object, options: = {}) -> void:
 	_instance = skill.instance()
-	_instance.set_layer(Teams.get_enemy_team(_caller).collision_layer)
+	if set_collision_layer:
+		_instance.set_layer(Teams.get_enemy_team(_caller).collision_layer)
 	_instance.connect("body_entered", self, "_on_body_entered")
 	_instance.connect("queue_free_skill", self, "_on_queue_free_skill")
-	_instance.execute(self)
+	_instance.execute(self, options)
 
 
 func _on_queue_free_skill() -> void:

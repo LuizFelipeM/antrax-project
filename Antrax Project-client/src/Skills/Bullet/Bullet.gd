@@ -1,4 +1,4 @@
-extends BaseSkillInstance
+extends RigidBodySkillInstance
 
 
 export var projectile_speed: = 15.0

@@ -1,5 +1,5 @@
-extends CollisionObject
-class_name BaseSkillInstance
+extends Area
+class_name AreaSkillInstance
 # The skill itself
 
 
@@ -25,7 +25,7 @@ func _queue_free_skill() -> void:
 	emit_signal("queue_free_skill")
 
 
-func execute(skill: Node) -> void:
+func execute(skill: Node, options: = {}) -> void:
 	_skill = skill
 
 

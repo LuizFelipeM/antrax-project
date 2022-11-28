@@ -16,6 +16,7 @@ var _charges_left: = charges
 
 var skill: PackedScene
 var caller: EntityBody
+var options: = {}
 
 var _instance: BaseSkill
 var _cooldowns: = []
@@ -31,7 +32,7 @@ func _instanciate_skill() -> void:
 	_instance = skill.instance()
 	_instance.connect("cast_started", caller, "_on_cast_started")
 	_instance.connect("cast_ended", caller, "_on_cast_ended")
-	_instance.execute(self, caller)
+	_instance.execute(self, caller, options)
 
 
 func _start_cooldown() -> void:

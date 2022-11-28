@@ -13,10 +13,11 @@ func _init(manager: Node) -> void:
 	_manager = manager
 
 
-func register(action: String, skill: PackedScene) -> void:
+func register(action: String, skill: PackedScene, options: = {}) -> void:
 	_skills[action] = base_skill.instance()
 	_skills[action].caller = _manager.get_parent()
 	_skills[action].skill = skill
+	_skills[action].options = options
 	_manager.add_child(_skills[action])
 
 
