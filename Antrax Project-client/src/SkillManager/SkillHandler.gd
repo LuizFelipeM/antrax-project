@@ -22,8 +22,9 @@ func register(action: String, skill: PackedScene, options: = {}) -> void:
 
 
 func unregister(action: String) -> void:
-	NodeHelper.safe_queue_free(_skills[action])
-	_skills.erase(action)
+	if _skills.has(action):
+		NodeHelper.safe_queue_free(_skills[action])
+		_skills.erase(action)
 
 
 func execute(event: InputEvent) -> void:

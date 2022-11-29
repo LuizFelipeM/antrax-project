@@ -16,9 +16,9 @@ export var cast_time: = 0.0
 export(float, 0, 1) var slow_while_casting = 1
 export var set_collision_layer: = true
 
-var _instance: CollisionObject # Area/RigidBody SkillInstance
+var _instance: Spatial # Spatial/Area/RigidBody SkillInstance
 var _already_hit: = []
-var _caller: EntityBody
+var _caller: EntityBody # PlayerControllers
 
 
 func execute(base_skill: Object, caller: EntityBody, options: = {}) -> void:
@@ -46,7 +46,8 @@ func _instanciate_skill(base_skill: Object, options: = {}) -> void:
 	_instance = skill.instance()
 	if set_collision_layer:
 		_instance.set_layer(Teams.get_enemy_team(_caller).collision_layer)
-	_instance.connect("body_entered", self, "_on_body_entered")
+	if _instance.has_signal("body_entered"):
+		_instance.connect("body_entered", self, "_on_body_entered")
 	_instance.connect("queue_free_skill", self, "_on_queue_free_skill")
 	_instance.execute(self, options)
 

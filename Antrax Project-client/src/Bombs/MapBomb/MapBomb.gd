@@ -1,7 +1,7 @@
 extends RigidBodySkillInstance
 
 
-var bomb = load("res://src/Bomb/Bomb.tscn")
+var bomb = load("res://src/Bombs/Bomb/Bomb.tscn")
 
 export(Array, NodePath) var objective_areas
 
