@@ -1,41 +1,35 @@
-[gd_scene load_steps=5 format=2]
+[gd_scene load_steps=8 format=2]
 
+[ext_resource path="res://assets/2d/StatusBar/EnergyBar.tres" type="StyleBox" id=1]
 [ext_resource path="res://src/Status/StatusManager/StatusManager.tscn" type="PackedScene" id=2]
 [ext_resource path="res://src/Status/Status.gd" type="Script" id=3]
+[ext_resource path="res://assets/2d/StatusBar/HealthBar.tres" type="StyleBox" id=4]
+[ext_resource path="res://assets/2d/StatusBar/CastBar/CastBar.tres" type="StyleBox" id=5]
+[ext_resource path="res://assets/2d/StatusBar/BackgroundBar.tres" type="StyleBox" id=6]
 
-[sub_resource type="StyleBoxFlat" id=1]
-bg_color = Color( 0, 0.690196, 0.0705882, 1 )
-border_width_left = 2
-border_width_top = 2
-border_width_bottom = 2
-border_color = Color( 0.247059, 0.247059, 0.247059, 0 )
-corner_radius_top_left = 5
-corner_radius_top_right = 5
-corner_radius_bottom_right = 5
-corner_radius_bottom_left = 5
-
-[sub_resource type="StyleBoxFlat" id=2]
-bg_color = Color( 1, 0.305882, 0, 1 )
-border_width_left = 2
-border_width_top = 2
-border_width_bottom = 2
-border_color = Color( 0.247059, 0.247059, 0.247059, 0 )
-corner_radius_top_left = 5
-corner_radius_top_right = 5
-corner_radius_bottom_right = 5
-corner_radius_bottom_left = 5
+[sub_resource type="StyleBoxEmpty" id=1]
 
 [node name="Status" type="Spatial"]
 script = ExtResource( 3 )
 
 [node name="HealthManager" parent="." instance=ExtResource( 2 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0 )
-fg_styles = SubResource( 1 )
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0 )
+fg_styles = ExtResource( 4 )
+bg_styles = ExtResource( 6 )
 
 [node name="EnergyManager" parent="." instance=ExtResource( 2 )]
-fg_styles = SubResource( 2 )
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0 )
+fg_styles = ExtResource( 1 )
+bg_styles = ExtResource( 6 )
 statusbar_size = Vector2( 200, 15 )
+initial_value = 0.0
+
+[node name="CastManager" parent="." instance=ExtResource( 2 )]
+fg_styles = ExtResource( 5 )
+bg_styles = SubResource( 1 )
+statusbar_size = Vector2( 200, 10 )
 initial_value = 0.0
 
 [connection signal="status_depleated" from="HealthManager" to="." method="_on_HealthManager_status_depleated"]
 [connection signal="status_depleated" from="EnergyManager" to="." method="_on_EnergyManager_status_depleated"]
+[connection signal="status_depleated" from="CastManager" to="." method="_on_CastManager_status_depleated"]

@@ -83,3 +83,4 @@ auto_attack = ExtResource( 12 )
 
 [connection signal="body_entered" from="VisibilityRange" to="." method="_on_VisibilityRange_body_entered"]
 [connection signal="body_exited" from="VisibilityRange" to="." method="_on_VisibilityRange_body_exited"]
+[connection signal="cast_canceled" from="SkillManager" to="." method="_on_SkillManager_cast_canceled"]

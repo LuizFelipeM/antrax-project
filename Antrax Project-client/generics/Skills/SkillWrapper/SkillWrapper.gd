@@ -28,6 +28,10 @@ func execute() -> void:
 		_start_cooldown()
 
 
+func cancel() -> void:
+	_instance.cancel()
+
+
 func _instanciate_skill() -> void:
 	_instance = skill.instance()
 	_instance.connect("cast_started", caller, "_on_cast_started")

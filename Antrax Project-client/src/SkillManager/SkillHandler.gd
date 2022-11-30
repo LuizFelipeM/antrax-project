@@ -27,8 +27,14 @@ func unregister(action: String) -> void:
 		_skills.erase(action)
 
 
-func execute(event: InputEvent) -> void:
+func execute(event: InputEvent) -> Object:
 	if event is InputEventMouseButton or event is InputEventKey:
 		for action in _skills.keys():
 			if event.is_action_pressed(action):
 				_skills[action].execute()
+				return action
+	return null
+
+
+func cancel(action: String) -> void:
+	_skills[action].cancel()

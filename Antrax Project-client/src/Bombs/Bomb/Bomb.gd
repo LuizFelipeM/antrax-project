@@ -28,8 +28,8 @@ func _connect_objective_areas(objective_areas: Array) -> void:
 
 
 func _on_ObjectiveArea_body_entered(body: Node) -> void:
-	_holder.skill_manager.handler.register("deploy", deploy_skill, { bomb = self })
+	_holder.skill_manager.handler.register("deploy_defuse", deploy_skill, { bomb = self })
 
 
 func _on_ObjectiveArea_body_exited(body: Node) -> void:
-	_holder.skill_manager.handler.unregister("deploy")
+	_holder.skill_manager.handler.unregister("deploy_defuse")

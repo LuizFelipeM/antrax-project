@@ -3,9 +3,12 @@ class_name Deploy
 
 
 func _execute(options: = {}) -> void:
-	_instance.transform = _caller.global_transform
+	var caller_transform: = _caller.global_transform
+	caller_transform.origin.y = 0
+	
+	_instance.transform = caller_transform
 	_caller.skill_manager.handler.unregister("throw")
-	_caller.skill_manager.handler.unregister("deploy")
+	_caller.skill_manager.handler.unregister("deploy_defuse")
 	NodeHelper.safe_queue_free(options.bomb)
 
 

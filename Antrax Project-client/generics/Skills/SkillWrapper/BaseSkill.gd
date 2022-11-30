@@ -3,7 +3,7 @@ class_name BaseSkill
 # A base class for sub skill types, like Shot, AoE, etc.
 
 
-signal cast_started(cast_time, slow)
+signal cast_started(cast_timer, slow)
 signal cast_ended()
 
 
@@ -19,19 +19,36 @@ export var set_collision_layer: = true
 var _instance: Spatial # Spatial/Area/RigidBody SkillInstance
 var _already_hit: = []
 var _caller: EntityBody # PlayerControllers
+var _cast_timer: Timer
 
 
 func execute(base_skill: Object, caller: EntityBody, options: = {}) -> void:
 	_caller = caller
 	if cast_time > 0:
-		emit_signal("cast_started", cast_time, slow_while_casting)
-		_caller.get_tree().create_timer(cast_time)\
-			.connect("timeout", self, "_on_cast_time_timeout", [base_skill, options])
+		_cast_timer = _create_timer(cast_time)
+		emit_signal("cast_started", _cast_timer, slow_while_casting)
+		_cast_timer.connect("timeout", self, "_on_cast_time_timeout", [base_skill, options])
 	else:
 		_on_cast_time_timeout(base_skill)
 
 
+func cancel() -> void:
+	if _cast_timer:
+		_cast_timer.stop()
+		NodeHelper.safe_queue_free(_cast_timer)
+		_cast_timer = null
+
+
+func _create_timer(time: float) -> Timer:
+	var timer: Timer = Timer.new() # XISTO Fix timer create
+	timer.one_shot = true
+	_caller.add_child(timer)
+	timer.start(time)
+	return timer
+
+
 func _on_cast_time_timeout(base_skill: Object, options: = {}) -> void:
+	NodeHelper.safe_queue_free(_cast_timer)
 	emit_signal("cast_ended")
 	_instanciate_skill(base_skill, options)
 	_add_as_child()

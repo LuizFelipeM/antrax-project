@@ -60,11 +60,23 @@ func _on_VisibilityRange_body_exited(body: Node) -> void:
 		_visiblity(body, false)
 
 
-func _on_cast_started(cast_time: float, slow: float) -> void:
+func _on_SkillManager_cast_canceled() -> void:
+	move.slow = 0
+	# XISTO Fix this call
+	_status.cast_canceled()
+	skill_manager.on_cast_canceled()
+
+
+func _on_cast_started(cast_timer: Timer, slow: float) -> void:
+	_status.change_cast(cast_timer)
 	move.slow = slow
+	# XISTO Fix this call
 	skill_manager.on_cast_started()
 
 
 func _on_cast_ended() -> void:
 	move.slow = 0
+	# XISTO Fix this call
 	skill_manager.on_cast_ended()
+
+
