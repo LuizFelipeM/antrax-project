@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=2]
+
+[ext_resource path="res://src/Skills/Punch/Punch.tscn" type="PackedScene" id=1]
+[ext_resource path="res://generics/Skills/AoE/AoE.gd" type="Script" id=2]
+
+[node name="AoE" type="Spatial"]
+script = ExtResource( 2 )
+skill = ExtResource( 1 )
+damage = 5
+energy = 10

@@ -1,0 +1,67 @@
+[gd_scene load_steps=12 format=2]
+
+[ext_resource path="res://src/Character/Status/Status.tscn" type="PackedScene" id=1]
+[ext_resource path="res://src/Character/IsometricCamera/IsometricCamera.tscn" type="PackedScene" id=2]
+[ext_resource path="res://src/Mercenaries/Mercenary/StateMachines/Moves/Walk.gd" type="Script" id=3]
+[ext_resource path="res://src/Mercenaries/Mercenary/StateMachines/Moves/Moves.gd" type="Script" id=4]
+[ext_resource path="res://src/Mercenaries/Mercenary/Mercenary.gd" type="Script" id=5]
+[ext_resource path="res://src/Main/StateMachine/StateMachine.gd" type="Script" id=6]
+[ext_resource path="res://src/Mercenaries/Mercenary/StateMachines/Skills/Skills.gd" type="Script" id=7]
+[ext_resource path="res://src/Mercenaries/Red/Skills/LMB.gd" type="Script" id=8]
+[ext_resource path="res://src/Mercenaries/Mercenary/StateMachines/Moves/Idle.gd" type="Script" id=9]
+[ext_resource path="res://src/Character/Shooter/Shooter.tscn" type="PackedScene" id=10]
+
+[sub_resource type="BoxShape" id=1]
+
+[node name="Red" type="KinematicBody"]
+script = ExtResource( 5 )
+status_path = NodePath("Status")
+camera_path = NodePath("IsometricCamera")
+state_machines_path = NodePath("StateMachines")
+skin_mesh_path = NodePath("Shooter")
+
+[node name="IsometricCamera" parent="." instance=ExtResource( 2 )]
+transform = Transform( 0.45399, -0.891007, 0, 0.891007, 0.45399, 0, 0, 0, 1, 2.5, 5.75, 0 )
+
+[node name="Status" parent="." instance=ExtResource( 1 )]
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.43924, 0 )
+
+[node name="Shooter" parent="." instance=ExtResource( 10 )]
+transform = Transform( -1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 0, 0 )
+
+[node name="CollisionShape" type="CollisionShape" parent="."]
+transform = Transform( 0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 0, 1, 0 )
+shape = SubResource( 1 )
+
+[node name="StateMachines" type="Node" parent="."]
+script = ExtResource( 6 )
+initial_state = NodePath("Moves/Idle")
+
+[node name="Moves" type="Node" parent="StateMachines"]
+script = ExtResource( 4 )
+
+[node name="Idle" type="Node" parent="StateMachines/Moves"]
+script = ExtResource( 9 )
+
+[node name="Walk" type="Node" parent="StateMachines/Moves"]
+script = ExtResource( 3 )
+
+[node name="Skills" type="Node" parent="StateMachines"]
+script = ExtResource( 7 )
+
+[node name="LMB" type="Node" parent="StateMachines/Skills"]
+script = ExtResource( 8 )
+max_range = 25
+velocity = 10.0
+
+[node name="RMB" type="Node" parent="StateMachines/Skills"]
+
+[node name="Q" type="Node" parent="StateMachines/Skills"]
+
+[node name="Space" type="Node" parent="StateMachines/Skills"]
+
+[node name="R" type="Node" parent="StateMachines/Skills"]
+
+[connection signal="health_depleated" from="Status" to="." method="_on_Status_health_depleated"]
+[connection signal="energy_gained" from="StateMachines/Skills" to="." method="_on_Skills_energy_gained"]
+[connection signal="energy_spent" from="StateMachines/Skills" to="." method="_on_Skills_energy_spent"]

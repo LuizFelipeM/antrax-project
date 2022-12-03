@@ -1,0 +1,42 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=4
+
+_global_script_classes=[ {
+"base": "Node",
+"class": "Teams",
+"language": "GDScript",
+"path": "res://network/RemoteClient/Teams.gd"
+} ]
+_global_script_class_icons={
+"Teams": ""
+}
+
+[application]
+
+config/name="Antrax Project Server"
+run/main_scene="res://src/Server/Server.tscn"
+config/icon="res://icon.png"
+
+[autoload]
+
+Logger="*res://singletons/Logger.gd"
+Network="*res://singletons/Network.gd"
+
+[logging]
+
+file_logging/enable_file_logging=true
+
+[physics]
+
+common/enable_pause_aware_picking=true
+
+[rendering]
+
+environment/default_environment="res://default_env.tres"

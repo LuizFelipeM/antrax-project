@@ -1,0 +1,12 @@
+[gd_scene load_steps=3 format=2]
+
+[ext_resource path="res://generics/Skills/Deploy/Deploy.gd" type="Script" id=1]
+[ext_resource path="res://src/Bombs/DeployedBomb/DeployedBomb.tscn" type="PackedScene" id=2]
+
+[node name="Deploy" type="Node"]
+script = ExtResource( 1 )
+skill = ExtResource( 2 )
+damage = 0
+energy = 0
+cast_time = 3.5
+set_collision_layer = false

@@ -1,0 +1,28 @@
+[gd_scene load_steps=5 format=2]
+
+[ext_resource path="res://src/TrainingDummy/TrainingDummy.gd" type="Script" id=1]
+[ext_resource path="res://src/Status/Status.tscn" type="PackedScene" id=2]
+[ext_resource path="res://src/TrainingDummy/Dummy/Dummy.tscn" type="PackedScene" id=3]
+
+[sub_resource type="CylinderShape" id=1]
+height = 1.8
+radius = 0.3
+
+[node name="TrainingDummy" type="KinematicBody"]
+collision_layer = 8
+collision_mask = 15
+script = ExtResource( 1 )
+status_path = NodePath("Status")
+skin_path = NodePath("Dummy")
+
+[node name="Status" parent="." instance=ExtResource( 2 )]
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0 )
+
+[node name="CollisionShape" type="CollisionShape" parent="."]
+shape = SubResource( 1 )
+
+[node name="Dummy" parent="." instance=ExtResource( 3 )]
+
+[node name="Timer" type="Timer" parent="."]
+
+[connection signal="timeout" from="Timer" to="." method="_on_Timer_timeout"]
