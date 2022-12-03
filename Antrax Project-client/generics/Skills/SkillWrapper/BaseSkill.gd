@@ -25,7 +25,7 @@ var _cast_timer: Timer
 func execute(base_skill: Object, caller: EntityBody, options: = {}) -> void:
 	_caller = caller
 	if cast_time > 0:
-		_cast_timer = _create_timer(cast_time)
+		_cast_timer = NodeHelper.create_timer(cast_time, _caller)
 		emit_signal("cast_started", _cast_timer, slow_while_casting)
 		_cast_timer.connect("timeout", self, "_on_cast_time_timeout", [base_skill, options])
 	else:
@@ -37,14 +37,6 @@ func cancel() -> void:
 		_cast_timer.stop()
 		NodeHelper.safe_queue_free(_cast_timer)
 		_cast_timer = null
-
-
-func _create_timer(time: float) -> Timer:
-	var timer: Timer = Timer.new() # XISTO Fix timer create
-	timer.one_shot = true
-	_caller.add_child(timer)
-	timer.start(time)
-	return timer
 
 
 func _on_cast_time_timeout(base_skill: Object, options: = {}) -> void:
@@ -82,7 +74,6 @@ func _on_body_entered(body: Node) -> void:
 	if _apply_damage(body) or _apply_heal(body):
 		_apply_energy()
 		_instance.on_energy_applied(body)
-	_instance.on_body_entered(body)
 
 
 func _apply_damage(body: Node) -> bool:

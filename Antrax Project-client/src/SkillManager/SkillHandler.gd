@@ -38,3 +38,7 @@ func execute(event: InputEvent) -> Object:
 
 func cancel(action: String) -> void:
 	_skills[action].cancel()
+
+
+func interrupt(action: String) -> void:
+	_skills[action].cancel()

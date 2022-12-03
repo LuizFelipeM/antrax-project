@@ -24,3 +24,5 @@ shape = SubResource( 1 )
 [node name="Dummy" parent="." instance=ExtResource( 3 )]
 
 [node name="Timer" type="Timer" parent="."]
+
+[connection signal="timeout" from="Timer" to="." method="_on_Timer_timeout"]

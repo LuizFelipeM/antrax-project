@@ -7,6 +7,7 @@ signal queue_free_skill()
 
 
 export var lifetime: = 5.0
+export var buff: PackedScene
 
 var _skill # BaseSkill type, but currently in Godot 3.5.1 throw cyclic dependecy error
 
@@ -31,10 +32,6 @@ func execute(skill: Node, options: = {}) -> void:
 
 
 func set_layer(value: int) -> void:
-	pass
-
-
-func on_body_entered(body: Node) -> void:
 	pass
 
 

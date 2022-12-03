@@ -10,7 +10,8 @@ onready var skill_manager: SkillManager = $SkillManager
 var _visible_entities: = []
 
 
-func ready() -> void:
+func _ready() -> void:
+#	._ready()
 	if not visible:
 		show()
 
@@ -80,3 +81,11 @@ func _on_cast_ended() -> void:
 	skill_manager.on_cast_ended()
 
 
+func interrupt() -> void:
+	move.slow = 1
+	skill_manager.interrupt()
+
+
+func resume() -> void:
+	move.slow = 0
+	skill_manager.resume()
