@@ -1,0 +1,22 @@
+[gd_scene format=2]
+
+[node name="Team" type="VBoxContainer"]
+margin_right = 200.0
+margin_bottom = 113.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Label" type="Label" parent="."]
+margin_right = 200.0
+margin_bottom = 21.0
+text = "Team 1"
+align = 1
+valign = 1
+
+[node name="PlayersList" type="ItemList" parent="."]
+margin_top = 29.0
+margin_right = 200.0
+margin_bottom = 161.0
+rect_min_size = Vector2( 200, 0 )
+items = [ "Player 1", null, false, "Player 2", null, false, "Player 3", null, false ]
+auto_height = true

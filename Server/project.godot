@@ -20,7 +20,7 @@ _global_script_class_icons={
 
 [application]
 
-config/name="Antrax Project Server"
+config/name="Antrax Project Server - Old"
 run/main_scene="res://src/Server/Server.tscn"
 config/icon="res://icon.png"
 

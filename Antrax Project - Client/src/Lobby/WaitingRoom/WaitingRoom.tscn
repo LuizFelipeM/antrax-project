@@ -1,0 +1,68 @@
+[gd_scene load_steps=2 format=2]
+
+[ext_resource path="res://src/Lobby/WaitingRoom/Team.tscn" type="PackedScene" id=1]
+
+[node name="WaitingRoom" type="Popup"]
+visible = true
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="PanelContainer" type="PanelContainer" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="CenterContainer" type="CenterContainer" parent="PanelContainer"]
+margin_right = 1280.0
+margin_bottom = 720.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/CenterContainer"]
+margin_left = 436.0
+margin_top = 264.0
+margin_right = 844.0
+margin_bottom = 456.0
+
+[node name="Teams" type="HBoxContainer" parent="PanelContainer/CenterContainer/VBoxContainer"]
+margin_right = 408.0
+margin_bottom = 161.0
+
+[node name="Team 1" parent="PanelContainer/CenterContainer/VBoxContainer/Teams" instance=ExtResource( 1 )]
+margin_bottom = 161.0
+
+[node name="Label" parent="PanelContainer/CenterContainer/VBoxContainer/Teams/Team 1" index="0"]
+text = "Time 1"
+
+[node name="PlayersList" parent="PanelContainer/CenterContainer/VBoxContainer/Teams/Team 1" index="1"]
+items = [ "Player 1", null, false, "Player 2", null, false, "Player 3", null, false ]
+
+[node name="Team 2" parent="PanelContainer/CenterContainer/VBoxContainer/Teams" instance=ExtResource( 1 )]
+margin_left = 208.0
+margin_right = 408.0
+margin_bottom = 161.0
+
+[node name="Label" parent="PanelContainer/CenterContainer/VBoxContainer/Teams/Team 2" index="0"]
+text = "Time 2"
+
+[node name="PlayersList" parent="PanelContainer/CenterContainer/VBoxContainer/Teams/Team 2" index="1"]
+items = [ "Player 1", null, false, "Player 2", null, false, "Player 3", null, false ]
+
+[node name="Buttons" type="HBoxContainer" parent="PanelContainer/CenterContainer/VBoxContainer"]
+margin_top = 169.0
+margin_right = 408.0
+margin_bottom = 192.0
+
+[node name="ChangeTeam" type="Button" parent="PanelContainer/CenterContainer/VBoxContainer/Buttons"]
+margin_right = 200.0
+margin_bottom = 23.0
+size_flags_horizontal = 3
+text = "Trocar de time"
+
+[node name="Ready" type="Button" parent="PanelContainer/CenterContainer/VBoxContainer/Buttons"]
+margin_left = 208.0
+margin_right = 408.0
+margin_bottom = 23.0
+size_flags_horizontal = 3
+toggle_mode = true
+text = "Pronto"
+
+[editable path="PanelContainer/CenterContainer/VBoxContainer/Teams/Team 1"]
+[editable path="PanelContainer/CenterContainer/VBoxContainer/Teams/Team 2"]

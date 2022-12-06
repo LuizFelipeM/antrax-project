@@ -164,7 +164,7 @@ _global_script_class_icons={
 
 [application]
 
-config/name="Antrax Project"
+config/name="Antrax Project - Old"
 run/main_scene="res://src/Main/Game.tscn"
 config/icon="res://icon.png"
 

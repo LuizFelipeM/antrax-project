@@ -182,13 +182,20 @@ _global_script_class_icons={
 
 [application]
 
-config/name="Antrax Project"
-run/main_scene="res://src/Game/Game.tscn"
+config/name="Antrax Project - Client"
+run/main_scene="res://src/Lobby/Lobby.tscn"
 config/icon="res://icon.png"
 
 [autoload]
 
+Save="*res://singletons/Save.gd"
 Mouse="*res://singletons/Mouse.gd"
+Network="*res://singletons/Network.gd"
+
+[debug]
+
+multiplayer/window_width=1270
+multiplayer/number_of_clients=1
 
 [display]
 
@@ -199,9 +206,18 @@ window/size/test_height=720
 window/stretch/mode="2d"
 window/stretch/aspect="keep"
 
+[editor_plugins]
+
+enabled=PoolStringArray( "res://addons/multirun/plugin.cfg" )
+
 [global]
 
 scene=false
+
+[gui]
+
+theme/custom="res://assets/themes/Default.theme"
+theme/custom_font="res://assets/fonts/DefaultFont.tres"
 
 [input]
 

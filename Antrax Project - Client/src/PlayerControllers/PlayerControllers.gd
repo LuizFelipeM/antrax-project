@@ -11,7 +11,6 @@ var _visible_entities: = []
 
 
 func _ready() -> void:
-#	._ready()
 	if not visible:
 		show()
 
