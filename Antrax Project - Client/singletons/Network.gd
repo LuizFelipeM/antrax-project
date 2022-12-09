@@ -2,15 +2,17 @@ extends Node
 
 
 signal successfuly_connected_to_server()
+signal players_info_updated(players)
+signal match_started()
 
 const DEFAULT_IP: = "127.0.0.1"
 const DEFAULT_PORT: = 3234
 
 var network: = NetworkedMultiplayerENet.new()
 
-var local_player_id: = 0
+var own_player_id: = 0
+var own_player_data: = {}
 sync var players: = {}
-sync var player_data: = {}
 
 onready var selected_IP: = DEFAULT_IP
 onready var selected_port: = DEFAULT_PORT
@@ -47,15 +49,29 @@ func _on_server_disconnected() -> void:
 
 func _on_connected_to_server() -> void:
 	register_player()
-	rpc_id(NetworkedMultiplayerENet.TARGET_PEER_SERVER, "send_player_info", local_player_id, player_data)
+	rpc_id(NetworkedMultiplayerENet.TARGET_PEER_SERVER, "send_player_info", own_player_id, own_player_data)
 	emit_signal("successfuly_connected_to_server")
 
 
 func register_player() -> void:
-	local_player_id = get_tree().get_network_unique_id()
-	player_data = Save.data
-	players[local_player_id] = player_data
+	own_player_id = get_tree().get_network_unique_id()
+	own_player_data = Save.data
+	players[own_player_id] = own_player_data
 
 
-sync func update_waiting_room() -> void:
-	pass
+func update_own_info(data: = {}) -> void:
+	own_player_data = Save.data
+	own_player_data.merge(data, true)
+	rpc_id(NetworkedMultiplayerENet.TARGET_PEER_SERVER, "send_player_info", own_player_id, own_player_data)
+
+
+func start_game() -> void:
+	rpc_id(NetworkedMultiplayerENet.TARGET_PEER_SERVER, "start_game")
+
+
+sync func update_players_info() -> void:
+	emit_signal("players_info_updated", players)
+
+
+sync func start_match() -> void:
+	emit_signal("match_started")

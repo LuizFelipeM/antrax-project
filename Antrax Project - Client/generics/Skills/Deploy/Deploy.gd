@@ -13,4 +13,4 @@ func _execute(options: = {}) -> void:
 
 
 func _add_as_child() -> void:
-	_caller.get_tree().get_root() .add_child(_instance)
+	_caller.get_tree().get_root().add_child(_instance)

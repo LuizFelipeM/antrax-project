@@ -9,6 +9,7 @@ onready var command_history: = $CommandHistory
 
 func _ready() -> void:
 	input_box.grab_focus()
+	Console.connect("text_updated", self, "_on_text_update")
 
 
 func _input(event: InputEvent) -> void:
@@ -16,6 +17,16 @@ func _input(event: InputEvent) -> void:
 		goto_command_history(-1)
 	if event.is_action_pressed("ui_down"):
 		goto_command_history(1)
+
+
+func _on_Input_text_entered(new_text: String) -> void:
+	input_box.clear()
+	process_command(new_text)
+
+
+func _on_text_update(text: String) -> void:
+	output_box.text = text
+	output_box.scroll_vertical = output_box.text.split("\n").size()
 
 
 func goto_command_history(offset: int) -> void:
@@ -38,32 +49,22 @@ func process_command(text: String) -> void:
 	if command_handler.commands.has(command_word):
 		var command = command_handler.commands[command_word]
 		if words.size() != command.size():
-			output_text(str('Failure executing command "', command_word, '", expected ', command.size(), ' parameters'))
+			Console.println(str('Failure executing command "', command_word, '", expected ', command.size(), ' parameters'))
 			return
 		
 		for i in range(words.size()):
 			if not check_type(words[i], command[i]):
-				output_text(str('Failure executing command "', command_word, '", parameter ', (i + 1), ' ("', words[i], '") is of the wrong type'))
+				Console.println(str('Failure executing command "', command_word, '", parameter ', (i + 1), ' ("', words[i], '") is of the wrong type'))
 				return
 		
 		var arguments: = []
 		for i in range(words.size()):
 			arguments.push_back(convert(words[i], command[i]))
 		
-		output_text(command_handler.callv(command_word, arguments))
+		Console.println(command_handler.callv(command_word, arguments))
 		return
 	
-	output_text(str('Command "', command_word, '" does not exist'))
-
-
-func output_text(text: String) -> void:
-	output_box.text = str(output_box.text, "\n", text)
-	output_box.scroll_vertical = output_box.text.split("\n").size()
-
-
-func _on_Input_text_entered(new_text: String) -> void:
-	input_box.clear()
-	process_command(new_text)
+	Console.println(str('Command "', command_word, '" does not exist'))
 
 
 func check_type(string: String, type: int) -> bool:

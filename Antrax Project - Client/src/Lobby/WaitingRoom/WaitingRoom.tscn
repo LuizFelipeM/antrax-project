@@ -1,11 +1,12 @@
-[gd_scene load_steps=2 format=2]
+[gd_scene load_steps=3 format=2]
 
 [ext_resource path="res://src/Lobby/WaitingRoom/Team.tscn" type="PackedScene" id=1]
+[ext_resource path="res://src/Lobby/WaitingRoom/WaitingRoom.gd" type="Script" id=2]
 
 [node name="WaitingRoom" type="Popup"]
-visible = true
 anchor_right = 1.0
 anchor_bottom = 1.0
+script = ExtResource( 2 )
 
 [node name="PanelContainer" type="PanelContainer" parent="."]
 anchor_right = 1.0
@@ -17,52 +18,49 @@ margin_bottom = 720.0
 
 [node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/CenterContainer"]
 margin_left = 436.0
-margin_top = 264.0
+margin_top = 329.0
 margin_right = 844.0
-margin_bottom = 456.0
+margin_bottom = 391.0
 
 [node name="Teams" type="HBoxContainer" parent="PanelContainer/CenterContainer/VBoxContainer"]
 margin_right = 408.0
-margin_bottom = 161.0
+margin_bottom = 163.0
 
-[node name="Team 1" parent="PanelContainer/CenterContainer/VBoxContainer/Teams" instance=ExtResource( 1 )]
-margin_bottom = 161.0
+[node name="Team1" parent="PanelContainer/CenterContainer/VBoxContainer/Teams" instance=ExtResource( 1 )]
+margin_bottom = 163.0
 
-[node name="Label" parent="PanelContainer/CenterContainer/VBoxContainer/Teams/Team 1" index="0"]
+[node name="TeamLabel" parent="PanelContainer/CenterContainer/VBoxContainer/Teams/Team1/HBoxContainer" index="0"]
 text = "Time 1"
 
-[node name="PlayersList" parent="PanelContainer/CenterContainer/VBoxContainer/Teams/Team 1" index="1"]
+[node name="PlayersList" parent="PanelContainer/CenterContainer/VBoxContainer/Teams/Team1" index="1"]
 items = [ "Player 1", null, false, "Player 2", null, false, "Player 3", null, false ]
 
-[node name="Team 2" parent="PanelContainer/CenterContainer/VBoxContainer/Teams" instance=ExtResource( 1 )]
+[node name="Team2" parent="PanelContainer/CenterContainer/VBoxContainer/Teams" instance=ExtResource( 1 )]
 margin_left = 208.0
 margin_right = 408.0
-margin_bottom = 161.0
+margin_bottom = 163.0
 
-[node name="Label" parent="PanelContainer/CenterContainer/VBoxContainer/Teams/Team 2" index="0"]
+[node name="TeamLabel" parent="PanelContainer/CenterContainer/VBoxContainer/Teams/Team2/HBoxContainer" index="0"]
 text = "Time 2"
 
-[node name="PlayersList" parent="PanelContainer/CenterContainer/VBoxContainer/Teams/Team 2" index="1"]
+[node name="PlayersList" parent="PanelContainer/CenterContainer/VBoxContainer/Teams/Team2" index="1"]
 items = [ "Player 1", null, false, "Player 2", null, false, "Player 3", null, false ]
 
 [node name="Buttons" type="HBoxContainer" parent="PanelContainer/CenterContainer/VBoxContainer"]
-margin_top = 169.0
+margin_top = 171.0
 margin_right = 408.0
-margin_bottom = 192.0
+margin_bottom = 194.0
 
-[node name="ChangeTeam" type="Button" parent="PanelContainer/CenterContainer/VBoxContainer/Buttons"]
-margin_right = 200.0
-margin_bottom = 23.0
-size_flags_horizontal = 3
-text = "Trocar de time"
-
-[node name="Ready" type="Button" parent="PanelContainer/CenterContainer/VBoxContainer/Buttons"]
-margin_left = 208.0
+[node name="ReadyButton" type="Button" parent="PanelContainer/CenterContainer/VBoxContainer/Buttons"]
 margin_right = 408.0
 margin_bottom = 23.0
 size_flags_horizontal = 3
 toggle_mode = true
 text = "Pronto"
 
-[editable path="PanelContainer/CenterContainer/VBoxContainer/Teams/Team 1"]
-[editable path="PanelContainer/CenterContainer/VBoxContainer/Teams/Team 2"]
+[connection signal="pressed" from="PanelContainer/CenterContainer/VBoxContainer/Teams/Team1/HBoxContainer/EnterButton" to="." method="_on_Team1EnterButton_pressed"]
+[connection signal="pressed" from="PanelContainer/CenterContainer/VBoxContainer/Teams/Team2/HBoxContainer/EnterButton" to="." method="_on_Team2EnterButton_pressed"]
+[connection signal="pressed" from="PanelContainer/CenterContainer/VBoxContainer/Buttons/ReadyButton" to="." method="_on_ReadyButton_pressed"]
+
+[editable path="PanelContainer/CenterContainer/VBoxContainer/Teams/Team1"]
+[editable path="PanelContainer/CenterContainer/VBoxContainer/Teams/Team2"]

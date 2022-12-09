@@ -3,9 +3,27 @@ class_name CommandHandler
 
 
 const commands: = {
-	set_speed = [TYPE_REAL]
+	disconnect_player = [TYPE_INT],
+	get_all_players = [],
+	start_match = []
 }
 
 
-func set_speed(speed: float) -> String:
-	return str("Speed set to = ", speed)
+func disconnect_player(id: int) -> String:
+	Network.disconnect_player(id)
+	return str("[Command] Player ", id, " disconnected")
+
+
+func get_all_players() -> String:
+	var players: = []
+	for id in Network.players.keys():
+		players.push_back(str("ID: ", id, " Name: ", Network.players[id].playerName))
+	return str("[Command] ", ", ".join(players))
+
+
+func start_match() -> String:
+	if Network.ready_players < Network.players.size():
+		return "[Command] Players not ready"
+	
+	Network.start_match()
+	return str("[Command] Match started")

@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=2]
+
+[ext_resource path="res://src/Map/Map.tscn" type="PackedScene" id=1]
+
+[node name="Main" type="Node"]
+
+[node name="Players" type="Node" parent="."]
+
+[node name="Map" parent="." instance=ExtResource( 1 )]
