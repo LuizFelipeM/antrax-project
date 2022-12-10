@@ -26,7 +26,7 @@ margin_right = 1024.0
 margin_bottom = 600.0
 
 [node name="DebuggerConsole" type="MarginContainer" parent="Debugger/HBoxContainer"]
-margin_right = 950.0
+margin_right = 1024.0
 margin_bottom = 600.0
 size_flags_horizontal = 3
 size_flags_vertical = 3
@@ -34,14 +34,14 @@ size_flags_vertical = 3
 [node name="VBoxContainer" type="VBoxContainer" parent="Debugger/HBoxContainer/DebuggerConsole"]
 margin_left = 16.0
 margin_top = 16.0
-margin_right = 934.0
+margin_right = 1008.0
 margin_bottom = 584.0
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
 [node name="Output" type="TextEdit" parent="Debugger/HBoxContainer/DebuggerConsole/VBoxContainer"]
 unique_name_in_owner = true
-margin_right = 918.0
+margin_right = 992.0
 margin_bottom = 300.0
 rect_min_size = Vector2( 0, 300 )
 focus_mode = 0
@@ -51,10 +51,11 @@ syntax_highlighting = true
 [node name="Input" type="LineEdit" parent="Debugger/HBoxContainer/DebuggerConsole/VBoxContainer"]
 unique_name_in_owner = true
 margin_top = 308.0
-margin_right = 918.0
+margin_right = 992.0
 margin_bottom = 339.0
 
 [node name="DebuggerViewer" type="MarginContainer" parent="Debugger/HBoxContainer"]
+visible = false
 margin_left = 958.0
 margin_right = 1024.0
 margin_bottom = 600.0
