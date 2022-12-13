@@ -54,15 +54,30 @@ _global_script_classes=[ {
 "language": "GDScript",
 "path": "res://src/IsometricCamera/IsometricCamera.gd"
 }, {
+"base": "KinematicBody",
+"class": "KinematicEntity",
+"language": "GDScript",
+"path": "res://src/KinematicEntities/KinematicEntity.gd"
+}, {
 "base": "PlayerControllersState",
 "class": "Move",
 "language": "GDScript",
 "path": "res://src/PlayerControllers/States/Move.gd"
 }, {
 "base": "Node",
+"class": "Movement",
+"language": "GDScript",
+"path": "res://src/KinematicEntities/Common/Movement.gd"
+}, {
+"base": "Node",
 "class": "NodeHelper",
 "language": "GDScript",
 "path": "res://helpers/NodeHelper.gd"
+}, {
+"base": "KinematicEntity",
+"class": "Player",
+"language": "GDScript",
+"path": "res://src/KinematicEntities/Player/Player.gd"
 }, {
 "base": "EntityBody",
 "class": "PlayerControllers",
@@ -78,6 +93,11 @@ _global_script_classes=[ {
 "class": "PlayerSkin",
 "language": "GDScript",
 "path": "res://src/PlayerSkins/PlayerSkin.gd"
+}, {
+"base": "KinematicEntity",
+"class": "PuppetPlayer",
+"language": "GDScript",
+"path": "res://src/KinematicEntities/PuppetPlayer/PuppetPlayer.gd"
 }, {
 "base": "RigidBody",
 "class": "RigidBodySkillInstance",
@@ -159,11 +179,15 @@ _global_script_class_icons={
 "Deploy": "",
 "EntityBody": "",
 "IsometricCamera": "",
+"KinematicEntity": "",
 "Move": "",
+"Movement": "",
 "NodeHelper": "",
+"Player": "",
 "PlayerControllers": "",
 "PlayerControllersState": "",
 "PlayerSkin": "",
+"PuppetPlayer": "",
 "RigidBodySkillInstance": "",
 "Run": "",
 "Shot": "",
@@ -189,8 +213,8 @@ config/icon="res://icon.png"
 [autoload]
 
 Save="*res://singletons/Save.gd"
-Mouse="*res://singletons/Mouse.gd"
 Network="*res://singletons/Network.gd"
+Mouse="*res://singletons/Mouse.gd"
 
 [debug]
 

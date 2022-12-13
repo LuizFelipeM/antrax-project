@@ -36,7 +36,7 @@ func _camera_mouse_spring() -> Vector3:
 	var player_camera_gap: = Vector3(gap_between_player_camera, 0, 0)
 	var camera_position: = isometric_camera.player.global_transform.origin + player_camera_gap
 	
-	camera_position = (camera_position + Mouse.global_position) / 2
+	camera_position = (camera_position + Mouse.get_global_position()) / 2
 	camera_position.y = isometric_camera.global_transform.origin.y
 
 	var gap: = VectorHelper.vec2_to_vec3(max_camera_distance)

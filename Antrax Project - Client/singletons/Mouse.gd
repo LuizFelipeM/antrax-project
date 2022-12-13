@@ -4,13 +4,17 @@ var _viewport: Viewport
 var _camera: Camera
 var _ray_length: = 100
 
-var global_position: Vector3 setget , _get_global_position
 
 func _ready() -> void:
+	load_camera_and_viewport()
+
+
+func load_camera_and_viewport() -> void:
 	_viewport = get_viewport()
 	_camera = _viewport.get_camera()
 
-func _get_global_position() -> Vector3:
+
+func get_global_position() -> Vector3:
 	var mouse_pos: = _viewport.get_mouse_position()
 	var from: = _camera.project_ray_origin(mouse_pos)
 	var to: = from + _camera.project_ray_normal(mouse_pos) * _ray_length

@@ -22,7 +22,7 @@ func get_all_players() -> String:
 
 
 func start_match() -> String:
-	if Network.ready_players < Network.players.size():
+	if Network.ready_players.size() < Network.players.size():
 		return "[Command] Players not ready"
 	
 	Network.start_match()

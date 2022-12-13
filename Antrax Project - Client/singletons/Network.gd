@@ -44,7 +44,7 @@ func _on_connection_failed() -> void:
 
 
 func _on_server_disconnected() -> void:
-	print("Server disconnected")
+	get_tree().quit()
 
 
 func _on_connected_to_server() -> void:
@@ -66,7 +66,7 @@ func update_own_info(data: = {}) -> void:
 
 
 func start_game() -> void:
-	rpc_id(NetworkedMultiplayerENet.TARGET_PEER_SERVER, "start_game")
+	rpc_id(NetworkedMultiplayerENet.TARGET_PEER_SERVER, "start_game", own_player_id)
 
 
 sync func update_players_info() -> void:

@@ -8,7 +8,7 @@ var port: = 3234
 var max_players: = 6
 
 var players: = {}
-var ready_players: = 0
+var ready_players: = []
 
 
 func _ready() -> void:
@@ -36,6 +36,8 @@ func _on_player_disconnected(id: int) -> void:
 func disconnect_player(id: int) -> void:
 	network.disconnect_peer(id)
 	players.erase(id)
+	if ready_players.has(id):
+		ready_players.erase(id)
 	update_players_in_client()
 
 
@@ -49,9 +51,9 @@ remote func send_player_info(id: int, data: Dictionary) -> void:
 	update_players_in_client()
 
 
-remote func start_game() -> void:
-	ready_players += 1
-	if ready_players > 1 and ready_players >= players.size():
+remote func start_game(id: int) -> void:
+	ready_players.push_back(id)
+	if ready_players.size() > 1 and ready_players.size() >= players.size():
 		start_match()
 
 
