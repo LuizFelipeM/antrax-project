@@ -5,6 +5,7 @@ onready var output_box: = $"%Output"
 onready var input_box: = $"%Input"
 onready var command_handler: = $CommandHandler
 onready var command_history: = $CommandHistory
+onready var map_view: = $MapView
 
 
 func _ready() -> void:
@@ -77,3 +78,7 @@ func check_type(string: String, type: int) -> bool:
 	if type == TYPE_BOOL:
 		return (string == "true" or string == "false")
 	return false
+
+
+func _on_ViewMapButton_pressed() -> void:
+	map_view.popup()

@@ -6,8 +6,6 @@ export var move_speed: = 10.0
 export var gravity = -100.0
 export var jump_impulse = 25
 
-onready var player: = owner # KinematicEntity cyclic reference error in GDscript 1.0
-
 var slow: = 0.0 setget set_slow
 var velocity: = Vector3.ZERO
 var looking_at: = Vector3.ZERO

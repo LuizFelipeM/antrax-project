@@ -1,8 +1,6 @@
 extends Control
 
 
-var main: = preload("res://src/Main/Main.tscn")
-
 onready var player_name: = $PanelContainer/CenterContainer/VBoxContainer/GridContainer/NameInput
 onready var selected_IP: = $PanelContainer/CenterContainer/VBoxContainer/GridContainer/IPInput
 onready var selected_port: = $PanelContainer/CenterContainer/VBoxContainer/GridContainer/PortInput
@@ -33,6 +31,4 @@ func _on_NameInput_text_changed(new_text: String) -> void:
 
 
 func _on_match_started() -> void:
-	var instance: = main.instance()
-	get_tree().get_root().add_child(instance)
 	NodeHelper.safe_queue_free(self)

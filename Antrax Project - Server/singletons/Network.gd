@@ -1,7 +1,7 @@
 extends Node
 
 
-var main: = preload("res://src/Main/Main.tscn")
+signal match_started()
 
 var network: = NetworkedMultiplayerENet.new()
 var port: = 3234
@@ -29,12 +29,15 @@ func _on_player_connected(id: int) -> void:
 
 func _on_player_disconnected(id: int) -> void:
 	Console.println(str("[Network] Player ", id, " disconnected"))
-	players.erase(id)
-	update_players_in_client()
+	erase_player_and_update_client(id)
 
 
 func disconnect_player(id: int) -> void:
 	network.disconnect_peer(id)
+	erase_player_and_update_client(id)
+
+
+func erase_player_and_update_client(id: int) -> void:
 	players.erase(id)
 	if ready_players.has(id):
 		ready_players.erase(id)
@@ -61,8 +64,6 @@ func start_match() -> void:
 	Console.println(str("[Network] Starting match"))
 	
 	rpc("start_match")
-	
-	var instance: = main.instance()
-	get_tree().get_root().add_child(instance)
+	emit_signal("match_started")
 	
 	Console.println(str("[Network] Match started"))

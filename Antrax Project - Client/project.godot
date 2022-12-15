@@ -207,7 +207,7 @@ _global_script_class_icons={
 [application]
 
 config/name="Antrax Project - Client"
-run/main_scene="res://src/Lobby/Lobby.tscn"
+run/main_scene="res://src/Main/Main.tscn"
 config/icon="res://icon.png"
 
 [autoload]
