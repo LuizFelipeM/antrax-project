@@ -34,6 +34,11 @@ _global_script_classes=[ {
 "language": "GDScript",
 "path": "res://src/IsometricCamera/States/CameraState.gd"
 }, {
+"base": "Node",
+"class": "CommonBasePlayer",
+"language": "GDScript",
+"path": "res://src/KinematicEntities/Common/CommonBasePlayer.gd"
+}, {
 "base": "BaseSkill",
 "class": "Defuse",
 "language": "GDScript",
@@ -64,7 +69,7 @@ _global_script_classes=[ {
 "language": "GDScript",
 "path": "res://src/PlayerControllers/States/Move.gd"
 }, {
-"base": "Node",
+"base": "CommonBasePlayer",
 "class": "Movement",
 "language": "GDScript",
 "path": "res://src/KinematicEntities/Common/Movement.gd"
@@ -93,6 +98,11 @@ _global_script_classes=[ {
 "class": "PlayerSkin",
 "language": "GDScript",
 "path": "res://src/PlayerSkins/PlayerSkin.gd"
+}, {
+"base": "CommonBasePlayer",
+"class": "PlayerStatus",
+"language": "GDScript",
+"path": "res://src/KinematicEntities/Common/PlayerStatus.gd"
 }, {
 "base": "KinematicEntity",
 "class": "PuppetPlayer",
@@ -128,6 +138,11 @@ _global_script_classes=[ {
 "class": "SkillWrapper",
 "language": "GDScript",
 "path": "res://generics/Skills/SkillWrapper/SkillWrapper.gd"
+}, {
+"base": "CommonBasePlayer",
+"class": "Skills",
+"language": "GDScript",
+"path": "res://src/KinematicEntities/Common/Skills.gd"
 }, {
 "base": "Spatial",
 "class": "SpatialSkillInstance",
@@ -175,6 +190,7 @@ _global_script_class_icons={
 "BaseBuff": "",
 "BaseSkill": "",
 "CameraState": "",
+"CommonBasePlayer": "",
 "Defuse": "",
 "Deploy": "",
 "EntityBody": "",
@@ -187,6 +203,7 @@ _global_script_class_icons={
 "PlayerControllers": "",
 "PlayerControllersState": "",
 "PlayerSkin": "",
+"PlayerStatus": "",
 "PuppetPlayer": "",
 "RigidBodySkillInstance": "",
 "Run": "",
@@ -194,6 +211,7 @@ _global_script_class_icons={
 "SkillHandler": "",
 "SkillManager": "",
 "SkillWrapper": "",
+"Skills": "",
 "SpatialSkillInstance": "",
 "State": "",
 "StateMachine": "",

@@ -18,8 +18,24 @@ func _process(delta: float) -> void:
 		_cast_manager.set_current_value(_cast_manager.max_value - _cast_timer.time_left)
 
 
+func set_max_health(value: float) -> void:
+	_health_manager.set_max_value(value)
+
+
+func set_health(value: float) -> void:
+	_health_manager.set_current_value(value)
+
+
 func change_health(value: float) -> void:
 	_health_manager.update_current(value)
+
+
+func set_max_energy(value: float) -> void:
+	_energy_manager.set_max_value(value)
+
+
+func set_energy(value: float) -> void:
+	_energy_manager.set_current_value(value)
 
 
 func change_energy(value: float) -> void:

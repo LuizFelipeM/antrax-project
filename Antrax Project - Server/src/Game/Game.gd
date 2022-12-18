@@ -13,6 +13,7 @@ remote func spawn_players(id: int) -> void:
 	var team: int = Network.players[id].playerTeam
 	
 	player.name = str(id)
+	player.id = id
 	players.add_child(player)
 	player.add_to_group(str("team_", team))
 	player.global_transform = team_1_spawn.global_transform if team == 1 else team_2_spawn.global_transform

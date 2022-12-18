@@ -1,8 +1,10 @@
-[gd_scene load_steps=11 format=2]
+[gd_scene load_steps=13 format=2]
 
+[ext_resource path="res://src/KinematicEntities/Player/Skills.gd" type="Script" id=1]
 [ext_resource path="res://src/IsometricCamera/IsometricCamera.tscn" type="PackedScene" id=2]
 [ext_resource path="res://assets/fonts/TitleFont.tres" type="DynamicFont" id=3]
 [ext_resource path="res://assets/3d/materials/basic_blue.tres" type="Material" id=4]
+[ext_resource path="res://src/KinematicEntities/Player/PlayerStatus.gd" type="Script" id=5]
 [ext_resource path="res://src/PlayerSkins/Fighter/Fighter.tscn" type="PackedScene" id=6]
 [ext_resource path="res://src/Status/Status.tscn" type="PackedScene" id=7]
 [ext_resource path="res://src/KinematicEntities/Player/Player.gd" type="Script" id=8]
@@ -61,8 +63,14 @@ transform = Transform( 1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, -0.7
 mesh = SubResource( 2 )
 material = ExtResource( 4 )
 
+[node name="PlayerStatus" type="Node" parent="."]
+script = ExtResource( 5 )
+
 [node name="Movement" type="Node" parent="."]
 script = ExtResource( 14 )
+
+[node name="Skills" type="Node" parent="."]
+script = ExtResource( 1 )
 
 [connection signal="body_entered" from="VisibilityRange" to="." method="_on_VisibilityRange_body_entered"]
 [connection signal="body_exited" from="VisibilityRange" to="." method="_on_VisibilityRange_body_exited"]

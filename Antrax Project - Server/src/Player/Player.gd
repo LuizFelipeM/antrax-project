@@ -1,4 +1,10 @@
 extends KinematicBody
+class_name Player
+
+
+onready var player_status: = $PlayerStatus
+
+var id: int
 
 
 func _ready() -> void:
@@ -8,3 +14,13 @@ func _ready() -> void:
 func _set_layer() -> void:
 	var team = Teams.PROPS.TEAM_1 if is_in_group(Teams.PROPS.TEAM_1.name) else Teams.PROPS.TEAM_2
 	set_collision_layer_bit(team.collision_layer, true)
+
+
+func hit(health_value: float) -> void:
+	player_status.change_health(health_value)
+	Console.println(str("[Player] Hitted by something - health_value ", health_value))
+
+
+func target_hit(energy_value: float) -> void:
+	player_status.change_energy(energy_value)
+	Console.println(str("[Player] Hitted something - energy_value ", energy_value))
