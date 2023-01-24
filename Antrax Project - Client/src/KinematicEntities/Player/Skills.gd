@@ -14,7 +14,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton or event is InputEventKey:
 		for action in ACTIONS:
 			if event.is_action_pressed(action):
-				rpc_unreliable_id(
+				rpc_id(
 					NetworkedMultiplayerENet.TARGET_PEER_SERVER,
 					"cast",
 					action,

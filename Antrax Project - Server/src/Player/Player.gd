@@ -5,6 +5,7 @@ class_name Player
 onready var player_status: = $PlayerStatus
 
 var id: int
+var character: String
 
 
 func _ready() -> void:

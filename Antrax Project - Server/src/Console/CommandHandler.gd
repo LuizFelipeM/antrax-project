@@ -5,7 +5,8 @@ class_name CommandHandler
 const commands: = {
 	disconnect_player = [TYPE_INT],
 	get_all_players = [],
-	start_match = []
+	start_match = [],
+	reload_skills = []
 }
 
 
@@ -27,3 +28,8 @@ func start_match() -> String:
 	
 	Network.start_match()
 	return str("[Command] Match started")
+
+
+func reload_skills() -> String:
+	Skills.reload_attributes()
+	return str("[Command] Reloaded skill attributes")

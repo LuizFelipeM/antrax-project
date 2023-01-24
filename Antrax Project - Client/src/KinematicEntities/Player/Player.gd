@@ -2,6 +2,7 @@ extends KinematicEntity
 class_name Player
 
 
+onready var test_mesh: = $TestMesh
 onready var camera: IsometricCamera = $IsometricCamera
 onready var player_name: = $Name
 
