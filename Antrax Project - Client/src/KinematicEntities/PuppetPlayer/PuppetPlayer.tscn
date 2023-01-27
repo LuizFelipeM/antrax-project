@@ -29,11 +29,11 @@ transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0 )
 
 [node name="Skin" parent="." instance=ExtResource( 3 )]
 
+[node name="Skills" type="Spatial" parent="."]
+script = ExtResource( 7 )
+
 [node name="Movement" type="Node" parent="."]
 script = ExtResource( 4 )
 
 [node name="PlayerStatus" type="Node" parent="."]
 script = ExtResource( 6 )
-
-[node name="Skills" type="Node" parent="."]
-script = ExtResource( 7 )

@@ -9,6 +9,36 @@
 config_version=4
 
 _global_script_classes=[ {
+"base": "Control",
+"class": "Cell",
+"language": "GDScript",
+"path": "res://addons/gd-sheets/scripts/cell_base.gd"
+}, {
+"base": "Cell",
+"class": "CellData",
+"language": "GDScript",
+"path": "res://addons/gd-sheets/scripts/cell_data.gd"
+}, {
+"base": "CellReference",
+"class": "CellHeader",
+"language": "GDScript",
+"path": "res://addons/gd-sheets/scripts/cell_header.gd"
+}, {
+"base": "CellReference",
+"class": "CellID",
+"language": "GDScript",
+"path": "res://addons/gd-sheets/scripts/cell_id.gd"
+}, {
+"base": "CellReference",
+"class": "CellOrigo",
+"language": "GDScript",
+"path": "res://addons/gd-sheets/scripts/cell_origo.gd"
+}, {
+"base": "Cell",
+"class": "CellReference",
+"language": "GDScript",
+"path": "res://addons/gd-sheets/scripts/cell_reference.gd"
+}, {
 "base": "Node",
 "class": "CommandHandler",
 "language": "GDScript",
@@ -18,6 +48,16 @@ _global_script_classes=[ {
 "class": "CommandHistory",
 "language": "GDScript",
 "path": "res://src/Console/CommandHistory.gd"
+}, {
+"base": "Reference",
+"class": "GDSUtil",
+"language": "GDScript",
+"path": "res://addons/gd-sheets/scripts/utility.gd"
+}, {
+"base": "Reference",
+"class": "GDSheets",
+"language": "GDScript",
+"path": "res://addons/gd-sheets/scripts/GDSheets.gd"
 }, {
 "base": "Node",
 "class": "NodeHelper",
@@ -29,16 +69,54 @@ _global_script_classes=[ {
 "language": "GDScript",
 "path": "res://src/Player/Player.gd"
 }, {
+"base": "Reference",
+"class": "SheetDataHandler",
+"language": "GDScript",
+"path": "res://addons/gd-sheets/scripts/sheet_data_handler.gd"
+}, {
+"base": "Reference",
+"class": "SheetDocumentsHandler",
+"language": "GDScript",
+"path": "res://addons/gd-sheets/scripts/sheet_document_handler.gd"
+}, {
+"base": "Control",
+"class": "SheetGridContainer",
+"language": "GDScript",
+"path": "res://addons/gd-sheets/scripts/grid_area.gd"
+}, {
+"base": "Reference",
+"class": "SheetGridHandler",
+"language": "GDScript",
+"path": "res://addons/gd-sheets/scripts/sheet_grid_handler.gd"
+}, {
+"base": "Resource",
+"class": "SheetsDataDocument",
+"language": "GDScript",
+"path": "res://addons/gd-sheets/data_document.gd"
+}, {
 "base": "Node",
 "class": "Teams",
 "language": "GDScript",
 "path": "res://helpers/Teams.gd"
 } ]
 _global_script_class_icons={
+"Cell": "",
+"CellData": "",
+"CellHeader": "",
+"CellID": "",
+"CellOrigo": "",
+"CellReference": "",
 "CommandHandler": "",
 "CommandHistory": "",
+"GDSUtil": "",
+"GDSheets": "",
 "NodeHelper": "",
 "Player": "",
+"SheetDataHandler": "",
+"SheetDocumentsHandler": "",
+"SheetGridContainer": "",
+"SheetGridHandler": "",
+"SheetsDataDocument": "",
 "Teams": ""
 }
 
@@ -50,13 +128,13 @@ config/icon="res://icon.png"
 
 [autoload]
 
+Skills="*res://singletons/Skills.gd"
 Console="*res://singletons/Console.gd"
 Network="*res://singletons/Network.gd"
-Skills="*res://singletons/Skills.gd"
 
 [editor_plugins]
 
-enabled=PoolStringArray(  )
+enabled=PoolStringArray( "res://addons/gd-sheets/plugin.cfg" )
 
 [gui]
 

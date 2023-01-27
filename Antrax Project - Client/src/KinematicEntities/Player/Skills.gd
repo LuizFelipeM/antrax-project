@@ -18,5 +18,6 @@ func _unhandled_input(event: InputEvent) -> void:
 					NetworkedMultiplayerENet.TARGET_PEER_SERVER,
 					"cast",
 					action,
+					player._skin.cast_point.transform,
 					player._skin.cast_point.global_transform
 				)
