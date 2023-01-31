@@ -3,6 +3,7 @@ class_name Player
 
 
 onready var player_status: = $PlayerStatus
+onready var skills: = $Skills
 
 var id: int
 var character: String

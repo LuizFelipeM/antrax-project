@@ -4,27 +4,27 @@
 
 [resource]
 script = ExtResource( 1 )
-data = [ [ "", "Tank", "Ranged", "Assassin", "Support", "Fighter" ], [ "auto_attack", "", "Bullet" ], [ "skill_1", "", "Punch" ], [ "skill_2", "", "Explosion" ], [ "skill_3" ], [ "skill_4" ], [ "skill_5" ], [ "deploy_defuse" ] ]
+data = [ [ "", "Tank", "Ranged", "Assassin", "Support", "Fighter" ], [ "AutoAttack", "", "Bullet" ], [ "Skill1", "", "Punch" ], [ "Skill2", "", "Explosion" ], [ "Skill3" ], [ "Skill4" ], [ "Skill5" ] ]
 hash_map = {
 "Assassin": {
 },
 "Fighter": {
 },
 "Ranged": {
-"auto_attack": "Bullet",
-"skill_1": "Punch",
-"skill_2": "Explosion"
+"AutoAttack": "Bullet",
+"Skill1": "Punch",
+"Skill2": "Explosion"
 },
 "Support": {
 },
 "Tank": {
-"auto_attack": "",
-"skill_1": "",
-"skill_2": ""
+"AutoAttack": "",
+"Skill1": "",
+"Skill2": ""
 }
 }
-header_sizes = [ null, null, null, null, null, null, null, 117.0, null, null, null ]
+header_sizes = [ null, null, null, null, null, null, null ]
 id_sizes = [ null, 65.0, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ]
-columns = 11
+columns = 7
 rows = 21
 is_dirty = false

@@ -94,6 +94,26 @@ _global_script_classes=[ {
 "language": "GDScript",
 "path": "res://addons/gd-sheets/data_document.gd"
 }, {
+"base": "State",
+"class": "SkillState",
+"language": "GDScript",
+"path": "res://src/Player/Skills/States/SkillState.gd"
+}, {
+"base": "StateMachine",
+"class": "SkillsStateMachine",
+"language": "GDScript",
+"path": "res://src/Player/Skills/SkillsStateMachine.gd"
+}, {
+"base": "Node",
+"class": "State",
+"language": "GDScript",
+"path": "res://src/Player/Skills/States/Common/State.gd"
+}, {
+"base": "Node",
+"class": "StateMachine",
+"language": "GDScript",
+"path": "res://src/Player/Skills/States/Common/StateMachine.gd"
+}, {
 "base": "Node",
 "class": "Teams",
 "language": "GDScript",
@@ -117,6 +137,10 @@ _global_script_class_icons={
 "SheetGridContainer": "",
 "SheetGridHandler": "",
 "SheetsDataDocument": "",
+"SkillState": "",
+"SkillsStateMachine": "",
+"State": "",
+"StateMachine": "",
 "Teams": ""
 }
 

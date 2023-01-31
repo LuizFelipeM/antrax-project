@@ -16,8 +16,8 @@ hash_map = {
 "Team": "ENEMY"
 }
 }
-header_sizes = [ null, null, null, null, null, null, null, 124.0, null, null, null ]
+header_sizes = [ null, null, null, null, null, null, null, 124.0 ]
 id_sizes = [ null, 31.0, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ]
-columns = 11
+columns = 8
 rows = 21
 is_dirty = false

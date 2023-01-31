@@ -20,8 +20,8 @@ func get_attributes(skill_name: String) -> Dictionary:
 	return _skills[skill_name]
 
 
-func get_scene(skill_name: String) -> PackedScene:
-	return load(str("res://src/Skills/", skill_name, "/", skill_name, ".tscn")).instance()
+func get_scene(skill_name: String) -> Resource:
+	return load(str("res://src/Skills/", skill_name, "/", skill_name, ".tscn"))
 
 
 func reload_attributes() -> void:

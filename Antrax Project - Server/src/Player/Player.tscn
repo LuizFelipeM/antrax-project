@@ -1,10 +1,15 @@
-[gd_scene load_steps=8 format=2]
+[gd_scene load_steps=13 format=2]
 
 [ext_resource path="res://src/Player/Player.gd" type="Script" id=1]
 [ext_resource path="res://src/Player/Movement.gd" type="Script" id=2]
 [ext_resource path="res://assets/materials/Player.tres" type="Material" id=3]
 [ext_resource path="res://src/Player/Skills/Skills.gd" type="Script" id=4]
 [ext_resource path="res://src/Player/PlayerStatus.gd" type="Script" id=5]
+[ext_resource path="res://src/Player/Skills/States/AutoAttack.gd" type="Script" id=6]
+[ext_resource path="res://src/Player/Skills/States/Cast.gd" type="Script" id=7]
+[ext_resource path="res://src/Player/Skills/States/Execute.gd" type="Script" id=8]
+[ext_resource path="res://src/Player/Skills/SkillsStateMachine.gd" type="Script" id=9]
+[ext_resource path="res://src/Player/Skills/States/SkillState.gd" type="Script" id=10]
 
 [sub_resource type="BoxShape" id=1]
 extents = Vector3( 0.24, 0.24, 0.9 )
@@ -29,14 +34,28 @@ mesh = SubResource( 3 )
 [node name="Skills" type="Spatial" parent="."]
 script = ExtResource( 4 )
 
-[node name="CastStart" type="Node" parent="Skills"]
+[node name="StateMachine" type="Node" parent="Skills"]
+script = ExtResource( 9 )
+initial_state = NodePath("Idle")
 
-[node name="CastEnd" type="Node" parent="Skills"]
+[node name="Idle" type="Node" parent="Skills/StateMachine"]
+script = ExtResource( 10 )
 
-[node name="Execute" type="Node" parent="Skills"]
+[node name="Cancel" type="Node" parent="Skills/StateMachine"]
+
+[node name="AutoAttack" type="Node" parent="Skills/StateMachine"]
+script = ExtResource( 6 )
+
+[node name="Cast" type="Node" parent="Skills/StateMachine/AutoAttack"]
+script = ExtResource( 7 )
+
+[node name="Execute" type="Node" parent="Skills/StateMachine/AutoAttack"]
+script = ExtResource( 8 )
 
 [node name="PlayerStatus" type="Node" parent="."]
 script = ExtResource( 5 )
 
 [node name="Movement" type="Node" parent="."]
 script = ExtResource( 2 )
+
+[connection signal="transitioned" from="Skills/StateMachine" to="Skills" method="_on_StateMachine_transitioned"]
