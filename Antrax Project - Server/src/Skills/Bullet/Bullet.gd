@@ -1,9 +1,6 @@
 extends RigidBody
 
 
-signal cast_started(cast_time)
-signal cast_ended()
-
 var projectile_speed: = 15.0
 var distance: = 20.0
 
@@ -15,7 +12,6 @@ var velocity: = Vector3.ZERO
 
 
 func _ready() -> void:
-	set_physics_process(false)
 	set_as_toplevel(true)
 
 
@@ -24,10 +20,11 @@ func _physics_process(delta: float) -> void:
 	rpc_unreliable("update", transform)
 
 
-func execute(skill_name: String, cast_point: Dictionary, player: KinematicBody) -> void:
-	name = skill_name
+func execute(references: Dictionary, player: KinematicBody) -> void:
 	caster = player
-	_start_cast(cast_point)
+	name = references.skill_name
+	transform = references.transform
+	velocity = -references.global_transform.basis.z
 	_start_duration_timer()
 
 
@@ -37,21 +34,6 @@ func get_attributes() -> Dictionary:
 
 func cancel() -> void:
 	_remove()
-
-
-func _start_cast(cast_point: Dictionary) -> void:
-	var cast_time: float = get_attributes().CastTime
-	emit_signal("cast_started", cast_time)
-	NodeHelper.create_timer(cast_time, self)\
-		.connect("timeout", self, "_on_CastTimer_timeout", [cast_point])
-
-
-func _on_CastTimer_timeout(cast_point: Dictionary) -> void:
-	Console.println(str("[_on_CastTimer_timeout] cast_point = ", cast_point))
-	transform = cast_point.transform
-	velocity = -cast_point.global_transform.basis.z
-	set_physics_process(true)
-	emit_signal("cast_ended")
 
 
 func _start_duration_timer() -> void:
@@ -65,8 +47,9 @@ func _on_DurationTimer_timeout() -> void:
 
 func _on_Bullet_body_entered(body: Node) -> void:
 	if body != null and body is Player and body != caster and _get_team(caster).name != _get_team(body).name:
-		body.hit(-get_attributes().Damage)
-		caster.target_hit(get_attributes().EnergyGain)
+		var attributes: = get_attributes()
+		body.hit(-attributes.Damage)
+		caster.target_hit(attributes.EnergyGain)
 	_remove()
 
 

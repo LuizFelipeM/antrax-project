@@ -13,7 +13,7 @@ onready var _state_machine: = _get_state_machine(self)
 
 # Using the same class, i.e. State, as a type hint causes a memory leak in Godot
 # 3.2.
-var _parent: State = null
+var _parent = null
 
 
 func _ready() -> void:

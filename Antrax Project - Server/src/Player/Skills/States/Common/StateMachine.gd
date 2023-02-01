@@ -35,10 +35,6 @@ func transition_to(target_state_path: String, msg: Dictionary = {}) -> void:
 		return
 	
 	state.exit()
-		
 	state = get_node(target_state_path)
 	state.enter(msg)
-	
 	emit_signal("transitioned", state.name, msg)
-	
-	state.execute()

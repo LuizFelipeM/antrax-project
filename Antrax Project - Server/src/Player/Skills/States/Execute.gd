@@ -5,8 +5,7 @@ var _skill_scene: PackedScene
 var _skill_instance: Node
 var _skill_name_att: String
 
-var _skill_name: String
-var _transition_msg: = {}
+var _references: = {}
 
 
 func enter(msg: = {}) -> void:
@@ -16,29 +15,18 @@ func enter(msg: = {}) -> void:
 	if _skill_name_att.empty():
 		_skill_name_att = _parent.get_attributes().Name
 	
-	if _skill_instance == null:
-		_skill_instance = _skill_scene.instance()
-	
-	_skill_name = str(_skill_name_att, "_", player.name, "_", _skill_instance.get_instance_id())
-	
-	_transition_msg = {
+	_skill_instance = _skill_scene.instance()
+	_references = {
 		name = _skill_name_att,
-		skill_name = _skill_name,
-		transform = msg.transform,
-		global_transform = msg.global_transform
+		skill_name = str(_skill_name_att, "_", player.name, "_", _skill_instance.get_instance_id())
 	}
+	rpc("get_transforms")
 
 
-func execute() -> void:
-	_skill_instance.execute(
-		_skill_name,
-		_transition_msg,
-		player
-	)
-	
+remote func transforms_callback(transform: Transform, global_transform: Transform) -> void:
+	_references.transform = transform
+	_references.global_transform = global_transform
+	_skill_instance.execute(_references, player)	
+	rpc("cast_skill", _references.name, _references.skill_name, transform)
 	player.skills.add_child(_skill_instance)
 	state_machine.transition_to("Idle")
-
-
-func on_transitioned_msg() -> Dictionary:
-	return _transition_msg

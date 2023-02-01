@@ -35,6 +35,41 @@ _global_script_classes=[ {
 "path": "res://src/IsometricCamera/States/CameraState.gd"
 }, {
 "base": "Node",
+"class": "Cast",
+"language": "GDScript",
+"path": "res://src/KinematicEntities/Common/Skill/Cast.gd"
+}, {
+"base": "Control",
+"class": "Cell",
+"language": "GDScript",
+"path": "res://addons/gd-sheets/scripts/cell_base.gd"
+}, {
+"base": "Cell",
+"class": "CellData",
+"language": "GDScript",
+"path": "res://addons/gd-sheets/scripts/cell_data.gd"
+}, {
+"base": "CellReference",
+"class": "CellHeader",
+"language": "GDScript",
+"path": "res://addons/gd-sheets/scripts/cell_header.gd"
+}, {
+"base": "CellReference",
+"class": "CellID",
+"language": "GDScript",
+"path": "res://addons/gd-sheets/scripts/cell_id.gd"
+}, {
+"base": "CellReference",
+"class": "CellOrigo",
+"language": "GDScript",
+"path": "res://addons/gd-sheets/scripts/cell_origo.gd"
+}, {
+"base": "Cell",
+"class": "CellReference",
+"language": "GDScript",
+"path": "res://addons/gd-sheets/scripts/cell_reference.gd"
+}, {
+"base": "Node",
 "class": "CommonBasePlayer",
 "language": "GDScript",
 "path": "res://src/KinematicEntities/Common/CommonBasePlayer.gd"
@@ -53,6 +88,21 @@ _global_script_classes=[ {
 "class": "EntityBody",
 "language": "GDScript",
 "path": "res://generics/EntityBody/EntityBody.gd"
+}, {
+"base": "Node",
+"class": "Execute",
+"language": "GDScript",
+"path": "res://src/KinematicEntities/Common/Skill/Execute.gd"
+}, {
+"base": "Reference",
+"class": "GDSUtil",
+"language": "GDScript",
+"path": "res://addons/gd-sheets/scripts/utility.gd"
+}, {
+"base": "Reference",
+"class": "GDSheets",
+"language": "GDScript",
+"path": "res://addons/gd-sheets/scripts/GDSheets.gd"
 }, {
 "base": "Spatial",
 "class": "IsometricCamera",
@@ -119,6 +169,31 @@ _global_script_classes=[ {
 "language": "GDScript",
 "path": "res://src/PlayerControllers/States/Run.gd"
 }, {
+"base": "Reference",
+"class": "SheetDataHandler",
+"language": "GDScript",
+"path": "res://addons/gd-sheets/scripts/sheet_data_handler.gd"
+}, {
+"base": "Reference",
+"class": "SheetDocumentsHandler",
+"language": "GDScript",
+"path": "res://addons/gd-sheets/scripts/sheet_document_handler.gd"
+}, {
+"base": "Control",
+"class": "SheetGridContainer",
+"language": "GDScript",
+"path": "res://addons/gd-sheets/scripts/grid_area.gd"
+}, {
+"base": "Reference",
+"class": "SheetGridHandler",
+"language": "GDScript",
+"path": "res://addons/gd-sheets/scripts/sheet_grid_handler.gd"
+}, {
+"base": "Resource",
+"class": "SheetsDataDocument",
+"language": "GDScript",
+"path": "res://addons/gd-sheets/data_document.gd"
+}, {
 "base": "BaseSkill",
 "class": "Shot",
 "language": "GDScript",
@@ -138,11 +213,6 @@ _global_script_classes=[ {
 "class": "SkillWrapper",
 "language": "GDScript",
 "path": "res://generics/Skills/SkillWrapper/SkillWrapper.gd"
-}, {
-"base": "Spatial",
-"class": "Skills",
-"language": "GDScript",
-"path": "res://src/KinematicEntities/Common/Skills.gd"
 }, {
 "base": "Spatial",
 "class": "SpatialSkillInstance",
@@ -190,10 +260,20 @@ _global_script_class_icons={
 "BaseBuff": "",
 "BaseSkill": "",
 "CameraState": "",
+"Cast": "",
+"Cell": "",
+"CellData": "",
+"CellHeader": "",
+"CellID": "",
+"CellOrigo": "",
+"CellReference": "",
 "CommonBasePlayer": "",
 "Defuse": "",
 "Deploy": "",
 "EntityBody": "",
+"Execute": "",
+"GDSUtil": "",
+"GDSheets": "",
 "IsometricCamera": "",
 "KinematicEntity": "",
 "Move": "",
@@ -207,11 +287,15 @@ _global_script_class_icons={
 "PuppetPlayer": "",
 "RigidBodySkillInstance": "",
 "Run": "",
+"SheetDataHandler": "",
+"SheetDocumentsHandler": "",
+"SheetGridContainer": "",
+"SheetGridHandler": "",
+"SheetsDataDocument": "",
 "Shot": "",
 "SkillHandler": "",
 "SkillManager": "",
 "SkillWrapper": "",
-"Skills": "",
 "SpatialSkillInstance": "",
 "State": "",
 "StateMachine": "",
@@ -233,6 +317,7 @@ config/icon="res://icon.png"
 Save="*res://singletons/Save.gd"
 Network="*res://singletons/Network.gd"
 Mouse="*res://singletons/Mouse.gd"
+Skills="*res://singletons/Skills.gd"
 
 [debug]
 
@@ -250,7 +335,7 @@ window/stretch/aspect="keep"
 
 [editor_plugins]
 
-enabled=PoolStringArray( "res://addons/multirun/plugin.cfg" )
+enabled=PoolStringArray( "res://addons/gd-sheets/plugin.cfg", "res://addons/multirun/plugin.cfg" )
 
 [global]
 

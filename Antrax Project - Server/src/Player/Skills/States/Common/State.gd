@@ -31,16 +31,8 @@ func enter(msg := {}) -> void:
 	pass
 
 
-func execute() -> void:
-	pass
-
-
 func exit() -> void:
 	pass
-
-
-func on_transitioned_msg() -> Dictionary:
-	return {}
 
 
 func _get_state_machine(node: Node) -> StateMachine:

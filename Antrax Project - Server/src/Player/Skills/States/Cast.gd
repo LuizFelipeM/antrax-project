@@ -4,20 +4,17 @@ extends SkillState
 var cast_timer: Timer
 
 
-func enter(msg := {}) -> void:
-	var a = _parent.get_attributes().CastTime
-	cast_timer = NodeHelper.create_timer(a, self)
+func enter(msg: = {}) -> void:
+	var cast_time = _parent.get_attributes().CastTime
+	cast_timer = NodeHelper.create_timer(cast_time, self)
 	cast_timer.connect("timeout", self, "_on_CastTimer_timeout", [msg])
+	rpc("cast_started", cast_time)
 
 
 func exit() -> void:
 	if cast_timer != null:
 		NodeHelper.safe_queue_free(cast_timer)
 		cast_timer = null
-
-
-func on_transitioned_msg() -> Dictionary:
-	return { cast_time = _parent.get_attributes().CastTime }
 
 
 func _on_CastTimer_timeout(msg: = {}) -> void:

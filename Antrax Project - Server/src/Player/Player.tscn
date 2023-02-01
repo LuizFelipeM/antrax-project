@@ -57,5 +57,3 @@ script = ExtResource( 5 )
 
 [node name="Movement" type="Node" parent="."]
 script = ExtResource( 2 )
-
-[connection signal="transitioned" from="Skills/StateMachine" to="Skills" method="_on_StateMachine_transitioned"]
