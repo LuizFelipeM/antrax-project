@@ -20,7 +20,7 @@ func enter(msg: = {}) -> void:
 		name = _skill_name_att,
 		skill_name = str(_skill_name_att, "_", player.name, "_", _skill_instance.get_instance_id())
 	}
-	rpc("get_transforms")
+	rpc_id(int(player.name), "get_transforms")
 
 
 remote func transforms_callback(transform: Transform, global_transform: Transform) -> void:

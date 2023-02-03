@@ -4,18 +4,18 @@
 
 [resource]
 script = ExtResource( 1 )
-data = [ [ "", "Bullet", "Punch", "Explosion" ], [ "Path", "res://src/KinematicEntities/Skills/Bullet/Bullet.tscn", "res://src/KinematicEntities/Skills/Punch/Punch.tscn" ], [ "Indicator" ] ]
+data = [ [ "", "Bullet", "Punch", "Explosion" ], [ "Path", "res://src/Skills/Bullet/Bullet.tscn", "res://src/Skills/Punch/Punch.tscn" ], [ "Indicator" ] ]
 hash_map = {
 "Bullet": {
-"Path": "res://src/KinematicEntities/Skills/Bullet/Bullet.tscn"
+"Path": "res://src/Skills/Bullet/Bullet.tscn"
 },
 "Explosion": {
 },
 "Punch": {
-"Path": "res://src/KinematicEntities/Skills/Punch/Punch.tscn"
+"Path": "res://src/Skills/Punch/Punch.tscn"
 }
 }
-header_sizes = [ 83.0, 377.0, null ]
+header_sizes = [ 83.0, 242.0, 431.0 ]
 id_sizes = [ null, 69.0, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ]
 columns = 3
 rows = 21

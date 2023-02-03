@@ -4,7 +4,6 @@ class_name Player
 
 onready var camera: IsometricCamera = $IsometricCamera
 onready var player_name: = $Name
-onready var skills: = $Skills
 
 var _visible_entities: = []
 

@@ -1,15 +1,14 @@
-[gd_scene load_steps=15 format=2]
+[gd_scene load_steps=14 format=2]
 
 [ext_resource path="res://src/KinematicEntities/Player/Skills.gd" type="Script" id=1]
 [ext_resource path="res://src/IsometricCamera/IsometricCamera.tscn" type="PackedScene" id=2]
 [ext_resource path="res://assets/fonts/TitleFont.tres" type="DynamicFont" id=3]
 [ext_resource path="res://assets/3d/materials/basic_blue.tres" type="Material" id=4]
-[ext_resource path="res://src/KinematicEntities/Player/PlayerStatus.gd" type="Script" id=5]
+[ext_resource path="res://src/KinematicEntities/Common/PlayerStatus.gd" type="Script" id=5]
 [ext_resource path="res://src/PlayerSkins/Fighter/Fighter.tscn" type="PackedScene" id=6]
 [ext_resource path="res://src/Status/Status.tscn" type="PackedScene" id=7]
 [ext_resource path="res://src/KinematicEntities/Player/Player.gd" type="Script" id=8]
-[ext_resource path="res://src/KinematicEntities/Player/Skills/Cast.gd" type="Script" id=10]
-[ext_resource path="res://src/KinematicEntities/Player/Skills/Execute.gd" type="Script" id=11]
+[ext_resource path="res://src/KinematicEntities/Common/SkillStateMachine/SkillStateMachine.tscn" type="PackedScene" id=9]
 [ext_resource path="res://src/KinematicEntities/Player/Movement.gd" type="Script" id=14]
 
 [sub_resource type="SphereShape" id=3]
@@ -68,15 +67,8 @@ material = ExtResource( 4 )
 [node name="Skills" type="Spatial" parent="."]
 script = ExtResource( 1 )
 
-[node name="StateMachine" type="Node" parent="Skills"]
-
-[node name="AutoAttack" type="Node" parent="Skills/StateMachine"]
-
-[node name="Cast" type="Node" parent="Skills/StateMachine/AutoAttack"]
-script = ExtResource( 10 )
-
-[node name="Execute" type="Node" parent="Skills/StateMachine/AutoAttack"]
-script = ExtResource( 11 )
+[node name="StateMachine" parent="Skills" instance=ExtResource( 9 )]
+player_path = NodePath("../..")
 
 [node name="PlayerStatus" type="Node" parent="."]
 script = ExtResource( 5 )

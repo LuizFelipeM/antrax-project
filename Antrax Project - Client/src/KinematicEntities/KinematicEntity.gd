@@ -4,6 +4,7 @@ class_name KinematicEntity
 
 onready var _status: Status = $Status
 onready var _skin: PlayerSkin = $Skin
+onready var _skills: = $Skills
 onready var _movement: Movement = $Movement
 onready var _collision_mask: = _get_collision_mask()
 
