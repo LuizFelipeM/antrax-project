@@ -4,7 +4,7 @@
 
 [resource]
 script = ExtResource( 1 )
-data = [ [ "", "Bullet", "Punch", "Explosion" ], [ "Name", "Bullet", "Punch", "Explosion" ], [ "Team", "ENEMY", "ENEMY", "ENEMY" ], [ "Charges", "6", "1", "1" ], [ "EnergyGain", "3", "3", "0" ], [ "EnergyCost", "0", "0", "5" ], [ "Damage", "4", "10", "18" ], [ "Heal", "0", "0", "0" ], [ "Shield", "0", "0", "0" ], [ "Buff", "", "", "" ], [ "Debuff", "", "", "Burn" ], [ "CastTime", "0.2", "1", "1" ], [ "CastSlow", "0", "0", "0.3" ], [ "CancelCD", "0.1", "0.1", "1.5" ], [ "CD", "1.3", "0.18", "12" ], [ "CDType", "ALL", "ALL", "ALL" ] ]
+data = [ [ "", "Bullet", "Punch", "Explosion" ], [ "Name", "Bullet", "Punch", "Explosion" ], [ "Team", "ENEMY", "ENEMY", "ENEMY" ], [ "Charges", "6", "1", "1" ], [ "EnergyGain", "3", "3", "0" ], [ "EnergyCost", "0", "0", "5" ], [ "Damage", "4", "10", "18" ], [ "Heal", "0", "0", "0" ], [ "Shield", "0", "0", "0" ], [ "Buff", "", "", "" ], [ "Debuff", "", "", "Burn" ], [ "CastTime", "2", "1", "1" ], [ "CastSlow", "0", "0", "0.3" ], [ "CancelCD", "0.1", "0.1", "1.5" ], [ "CD", "1.3", "0.18", "12" ], [ "CDType", "ALL", "ALL", "ALL" ] ]
 hash_map = {
 "Bullet": {
 "Buff": "",
@@ -12,7 +12,7 @@ hash_map = {
 "CDType": "ALL",
 "CancelCD": 0.1,
 "CastSlow": 0.0,
-"CastTime": 0.2,
+"CastTime": 2.0,
 "Charges": 6.0,
 "Damage": 4.0,
 "Debuff": "",

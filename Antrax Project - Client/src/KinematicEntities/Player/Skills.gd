@@ -2,11 +2,11 @@ extends Spatial
 
 
 const ACTIONS: = [
-	"auto_attack",
-	"skill_1", "skill_2", "skill_3", "skill_4", "skill_5",
-	"deploy_defuse",
-	"cancel",
-	"throw"
+	"AutoAttack",
+	"Skill1", "Skill2", "Skill3", "Skill4", "Skill5",
+	"DeployDefuse",
+	"Cancel",
+	"Throw"
 ]
 
 
