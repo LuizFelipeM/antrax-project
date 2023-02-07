@@ -26,7 +26,7 @@ margin_right = 1024.0
 margin_bottom = 600.0
 
 [node name="DebuggerConsole" type="MarginContainer" parent="Debugger/HBoxContainer"]
-margin_right = 893.0
+margin_right = 875.0
 margin_bottom = 600.0
 size_flags_horizontal = 3
 size_flags_vertical = 3
@@ -34,14 +34,14 @@ size_flags_vertical = 3
 [node name="VBoxContainer" type="VBoxContainer" parent="Debugger/HBoxContainer/DebuggerConsole"]
 margin_left = 16.0
 margin_top = 16.0
-margin_right = 877.0
+margin_right = 859.0
 margin_bottom = 584.0
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
 [node name="Output" type="TextEdit" parent="Debugger/HBoxContainer/DebuggerConsole/VBoxContainer"]
 unique_name_in_owner = true
-margin_right = 861.0
+margin_right = 843.0
 margin_bottom = 300.0
 rect_min_size = Vector2( 0, 300 )
 focus_mode = 0
@@ -51,24 +51,30 @@ syntax_highlighting = true
 [node name="Input" type="LineEdit" parent="Debugger/HBoxContainer/DebuggerConsole/VBoxContainer"]
 unique_name_in_owner = true
 margin_top = 308.0
-margin_right = 861.0
+margin_right = 843.0
 margin_bottom = 339.0
 
 [node name="DebuggerViewer" type="MarginContainer" parent="Debugger/HBoxContainer"]
-margin_left = 901.0
+margin_left = 883.0
 margin_right = 1024.0
 margin_bottom = 600.0
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Debugger/HBoxContainer/DebuggerViewer"]
 margin_left = 16.0
 margin_top = 16.0
-margin_right = 107.0
+margin_right = 125.0
 margin_bottom = 584.0
 
 [node name="ViewMapButton" type="Button" parent="Debugger/HBoxContainer/DebuggerViewer/VBoxContainer"]
-margin_right = 91.0
+margin_right = 109.0
 margin_bottom = 27.0
 text = "View Map"
+
+[node name="StartMatchButton" type="Button" parent="Debugger/HBoxContainer/DebuggerViewer/VBoxContainer"]
+margin_top = 35.0
+margin_right = 109.0
+margin_bottom = 62.0
+text = "Start Match"
 
 [node name="MapView" type="AcceptDialog" parent="."]
 anchor_right = 1.0
@@ -103,3 +109,4 @@ size = 52.9452
 
 [connection signal="text_entered" from="Debugger/HBoxContainer/DebuggerConsole/VBoxContainer/Input" to="." method="_on_Input_text_entered"]
 [connection signal="pressed" from="Debugger/HBoxContainer/DebuggerViewer/VBoxContainer/ViewMapButton" to="." method="_on_ViewMapButton_pressed"]
+[connection signal="pressed" from="Debugger/HBoxContainer/DebuggerViewer/VBoxContainer/StartMatchButton" to="." method="_on_StartMatchButton_pressed"]

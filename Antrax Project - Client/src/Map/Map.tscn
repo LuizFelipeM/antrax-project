@@ -1,10 +1,9 @@
-[gd_scene load_steps=9 format=2]
+[gd_scene load_steps=8 format=2]
 
 [ext_resource path="res://assets/3d/game_environment.tres" type="Environment" id=1]
 [ext_resource path="res://assets/3d/materials/default_prototype.tres" type="Material" id=2]
 [ext_resource path="res://assets/3d/materials/metal_prototype.tres" type="Material" id=3]
 [ext_resource path="res://assets/3d/materials/deploy_area.tres" type="Material" id=4]
-[ext_resource path="res://src/Bombs/MapBomb/MapBomb.tscn" type="PackedScene" id=5]
 
 [sub_resource type="BoxShape" id=6]
 extents = Vector3( 50, 0.5, 50 )
@@ -160,7 +159,3 @@ directional_shadow_bias_split_scale = 0.75
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = ExtResource( 1 )
-
-[node name="MapBomb" parent="." instance=ExtResource( 5 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 18 )
-objective_areas = [ NodePath("../DeployAreas/ObjectiveArea1"), NodePath("../DeployAreas/ObjectiveArea2") ]

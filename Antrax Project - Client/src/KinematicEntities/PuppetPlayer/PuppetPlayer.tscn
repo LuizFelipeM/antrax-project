@@ -6,7 +6,7 @@
 [ext_resource path="res://src/KinematicEntities/PuppetPlayer/Movement.gd" type="Script" id=4]
 [ext_resource path="res://assets/fonts/TitleFont.tres" type="DynamicFont" id=5]
 [ext_resource path="res://src/KinematicEntities/Common/PlayerStatus.gd" type="Script" id=6]
-[ext_resource path="res://src/KinematicEntities/Common/Skills.gd" type="Script" id=7]
+[ext_resource path="res://src/KinematicEntities/Common/SkillStateMachine/SkillStateMachine.tscn" type="PackedScene" id=7]
 
 [sub_resource type="BoxShape" id=1]
 extents = Vector3( 0.24, 0.24, 0.9 )
@@ -29,11 +29,13 @@ transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0 )
 
 [node name="Skin" parent="." instance=ExtResource( 3 )]
 
+[node name="Skills" type="Spatial" parent="."]
+
+[node name="StateMachine" parent="Skills" instance=ExtResource( 7 )]
+player_path = NodePath("../..")
+
 [node name="Movement" type="Node" parent="."]
 script = ExtResource( 4 )
 
 [node name="PlayerStatus" type="Node" parent="."]
 script = ExtResource( 6 )
-
-[node name="Skills" type="Node" parent="."]
-script = ExtResource( 7 )

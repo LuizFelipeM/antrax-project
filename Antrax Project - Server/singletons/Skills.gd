@@ -1,16 +1,8 @@
 extends Node
 
 
-onready var _character_skills: Dictionary = _get_characters_sheet()
-onready var _skills: Dictionary = _get_skills_sheet()
-
-
-func _get_skills_sheet() -> Dictionary:
-	return GDSheets.sheet("Skills")
-
-
-func _get_characters_sheet() -> Dictionary:
-	return GDSheets.sheet("Characters")
+onready var _character_skills: Dictionary = GDSheets.sheet("Characters")
+onready var _skills: Dictionary = GDSheets.sheet("Skills")
 
 
 func get_skills(character: String) -> Dictionary:
@@ -28,13 +20,13 @@ func get_attributes(skill_name: String) -> Dictionary:
 	return _skills[skill_name]
 
 
-func get_scene(skill_name: String) -> PackedScene:
-	return load(str("res://src/Skills/", skill_name, "/", skill_name, ".tscn")).instance()
+func get_scene(skill_name: String) -> Resource:
+	return load(str("res://src/Skills/", skill_name, "/", skill_name, ".tscn"))
 
 
 func reload_attributes() -> void:
-	_skills = _get_skills_sheet()
+	_skills = GDSheets.sheet("Skills")
 
 
 func reload_characters() -> void:
-	_character_skills = _get_characters_sheet()
+	_character_skills = GDSheets.sheet("Characters")

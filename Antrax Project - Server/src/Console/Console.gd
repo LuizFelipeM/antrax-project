@@ -82,3 +82,11 @@ func check_type(string: String, type: int) -> bool:
 
 func _on_ViewMapButton_pressed() -> void:
 	map_view.popup()
+
+
+func _on_StartMatchButton_pressed() -> void:
+	if Network.ready_players.size() < Network.players.size():
+		Console.println("[Console] Players not ready")
+	
+	Network.start_match()
+	Console.println("[Command] Match started")
