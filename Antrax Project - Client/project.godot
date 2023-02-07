@@ -1,0 +1,331 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=4
+
+_global_script_classes=[ {
+"base": "State",
+"class": "CameraState",
+"language": "GDScript",
+"path": "res://src/IsometricCamera/States/CameraState.gd"
+}, {
+"base": "Control",
+"class": "Cell",
+"language": "GDScript",
+"path": "res://addons/gd-sheets/scripts/cell_base.gd"
+}, {
+"base": "Cell",
+"class": "CellData",
+"language": "GDScript",
+"path": "res://addons/gd-sheets/scripts/cell_data.gd"
+}, {
+"base": "CellReference",
+"class": "CellHeader",
+"language": "GDScript",
+"path": "res://addons/gd-sheets/scripts/cell_header.gd"
+}, {
+"base": "CellReference",
+"class": "CellID",
+"language": "GDScript",
+"path": "res://addons/gd-sheets/scripts/cell_id.gd"
+}, {
+"base": "CellReference",
+"class": "CellOrigo",
+"language": "GDScript",
+"path": "res://addons/gd-sheets/scripts/cell_origo.gd"
+}, {
+"base": "Cell",
+"class": "CellReference",
+"language": "GDScript",
+"path": "res://addons/gd-sheets/scripts/cell_reference.gd"
+}, {
+"base": "Node",
+"class": "CommonBasePlayer",
+"language": "GDScript",
+"path": "res://src/KinematicEntities/Common/CommonBasePlayer.gd"
+}, {
+"base": "Reference",
+"class": "GDSUtil",
+"language": "GDScript",
+"path": "res://addons/gd-sheets/scripts/utility.gd"
+}, {
+"base": "Reference",
+"class": "GDSheets",
+"language": "GDScript",
+"path": "res://addons/gd-sheets/scripts/GDSheets.gd"
+}, {
+"base": "Spatial",
+"class": "IsometricCamera",
+"language": "GDScript",
+"path": "res://src/IsometricCamera/IsometricCamera.gd"
+}, {
+"base": "KinematicBody",
+"class": "KinematicEntity",
+"language": "GDScript",
+"path": "res://src/KinematicEntities/KinematicEntity.gd"
+}, {
+"base": "CommonBasePlayer",
+"class": "Movement",
+"language": "GDScript",
+"path": "res://src/KinematicEntities/Common/Movement.gd"
+}, {
+"base": "Node",
+"class": "NodeHelper",
+"language": "GDScript",
+"path": "res://helpers/NodeHelper.gd"
+}, {
+"base": "KinematicEntity",
+"class": "Player",
+"language": "GDScript",
+"path": "res://src/KinematicEntities/Player/Player.gd"
+}, {
+"base": "Spatial",
+"class": "PlayerSkin",
+"language": "GDScript",
+"path": "res://src/PlayerSkins/PlayerSkin.gd"
+}, {
+"base": "CommonBasePlayer",
+"class": "PlayerStatus",
+"language": "GDScript",
+"path": "res://src/KinematicEntities/Common/PlayerStatus.gd"
+}, {
+"base": "KinematicEntity",
+"class": "PuppetPlayer",
+"language": "GDScript",
+"path": "res://src/KinematicEntities/PuppetPlayer/PuppetPlayer.gd"
+}, {
+"base": "Reference",
+"class": "SheetDataHandler",
+"language": "GDScript",
+"path": "res://addons/gd-sheets/scripts/sheet_data_handler.gd"
+}, {
+"base": "Reference",
+"class": "SheetDocumentsHandler",
+"language": "GDScript",
+"path": "res://addons/gd-sheets/scripts/sheet_document_handler.gd"
+}, {
+"base": "Control",
+"class": "SheetGridContainer",
+"language": "GDScript",
+"path": "res://addons/gd-sheets/scripts/grid_area.gd"
+}, {
+"base": "Reference",
+"class": "SheetGridHandler",
+"language": "GDScript",
+"path": "res://addons/gd-sheets/scripts/sheet_grid_handler.gd"
+}, {
+"base": "Resource",
+"class": "SheetsDataDocument",
+"language": "GDScript",
+"path": "res://addons/gd-sheets/data_document.gd"
+}, {
+"base": "Node",
+"class": "State",
+"language": "GDScript",
+"path": "res://generics/StateMachine/State.gd"
+}, {
+"base": "Node",
+"class": "StateMachine",
+"language": "GDScript",
+"path": "res://generics/StateMachine/StateMachine.gd"
+}, {
+"base": "Spatial",
+"class": "Status",
+"language": "GDScript",
+"path": "res://src/Status/Status.gd"
+}, {
+"base": "Spatial",
+"class": "StatusManager",
+"language": "GDScript",
+"path": "res://src/Status/StatusManager/StatusManager.gd"
+}, {
+"base": "Node",
+"class": "Teams",
+"language": "GDScript",
+"path": "res://generics/Teams.gd"
+}, {
+"base": "Node",
+"class": "VectorHelper",
+"language": "GDScript",
+"path": "res://helpers/VectorHelper.gd"
+} ]
+_global_script_class_icons={
+"CameraState": "",
+"Cell": "",
+"CellData": "",
+"CellHeader": "",
+"CellID": "",
+"CellOrigo": "",
+"CellReference": "",
+"CommonBasePlayer": "",
+"GDSUtil": "",
+"GDSheets": "",
+"IsometricCamera": "",
+"KinematicEntity": "",
+"Movement": "",
+"NodeHelper": "",
+"Player": "",
+"PlayerSkin": "",
+"PlayerStatus": "",
+"PuppetPlayer": "",
+"SheetDataHandler": "",
+"SheetDocumentsHandler": "",
+"SheetGridContainer": "",
+"SheetGridHandler": "",
+"SheetsDataDocument": "",
+"State": "",
+"StateMachine": "",
+"Status": "",
+"StatusManager": "",
+"Teams": "",
+"VectorHelper": ""
+}
+
+[application]
+
+config/name="Antrax Project - Client"
+run/main_scene="res://src/Main/Main.tscn"
+config/icon="res://icon.png"
+
+[autoload]
+
+Save="*res://singletons/Save.gd"
+Network="*res://singletons/Network.gd"
+Mouse="*res://singletons/Mouse.gd"
+Skills="*res://singletons/Skills.gd"
+
+[debug]
+
+multiplayer/window_width=1270
+multiplayer/number_of_clients=1
+
+[display]
+
+window/size/width=1280
+window/size/height=720
+window/size/test_width=1280
+window/size/test_height=720
+window/stretch/mode="2d"
+window/stretch/aspect="keep"
+
+[editor_plugins]
+
+enabled=PoolStringArray( "res://addons/gd-sheets/plugin.cfg", "res://addons/multirun/plugin.cfg" )
+
+[global]
+
+scene=false
+
+[gui]
+
+theme/custom="res://assets/themes/Default.theme"
+theme/custom_font="res://assets/fonts/DefaultFont.tres"
+
+[input]
+
+move_front={
+"deadzone": 0.5,
+"events": [ Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":0,"alt":false,"shift":false,"control":false,"meta":false,"command":false,"pressed":false,"scancode":87,"physical_scancode":0,"unicode":0,"echo":false,"script":null)
+ ]
+}
+move_back={
+"deadzone": 0.5,
+"events": [ Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":0,"alt":false,"shift":false,"control":false,"meta":false,"command":false,"pressed":false,"scancode":83,"physical_scancode":0,"unicode":0,"echo":false,"script":null)
+ ]
+}
+move_left={
+"deadzone": 0.5,
+"events": [ Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":0,"alt":false,"shift":false,"control":false,"meta":false,"command":false,"pressed":false,"scancode":65,"physical_scancode":0,"unicode":0,"echo":false,"script":null)
+ ]
+}
+move_right={
+"deadzone": 0.5,
+"events": [ Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":0,"alt":false,"shift":false,"control":false,"meta":false,"command":false,"pressed":false,"scancode":68,"physical_scancode":0,"unicode":0,"echo":false,"script":null)
+ ]
+}
+toggle_mouse_captured={
+"deadzone": 0.5,
+"events": [ Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":0,"alt":false,"shift":false,"control":false,"meta":false,"command":false,"pressed":false,"scancode":16777217,"physical_scancode":0,"unicode":0,"echo":false,"script":null)
+ ]
+}
+toggle_fullscreen={
+"deadzone": 0.5,
+"events": [ Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":0,"alt":false,"shift":false,"control":false,"meta":false,"command":false,"pressed":false,"scancode":16777254,"physical_scancode":0,"unicode":0,"echo":false,"script":null)
+ ]
+}
+AutoAttack={
+"deadzone": 0.5,
+"events": [ Object(InputEventMouseButton,"resource_local_to_scene":false,"resource_name":"","device":0,"alt":false,"shift":false,"control":false,"meta":false,"command":false,"button_mask":0,"position":Vector2( 0, 0 ),"global_position":Vector2( 0, 0 ),"factor":1.0,"button_index":1,"pressed":false,"doubleclick":false,"script":null)
+ ]
+}
+Skill1={
+"deadzone": 0.5,
+"events": [ Object(InputEventMouseButton,"resource_local_to_scene":false,"resource_name":"","device":0,"alt":false,"shift":false,"control":false,"meta":false,"command":false,"button_mask":0,"position":Vector2( 0, 0 ),"global_position":Vector2( 0, 0 ),"factor":1.0,"button_index":2,"pressed":false,"doubleclick":false,"script":null)
+ ]
+}
+Skill2={
+"deadzone": 0.5,
+"events": [ Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":0,"alt":false,"shift":false,"control":false,"meta":false,"command":false,"pressed":false,"scancode":81,"physical_scancode":0,"unicode":0,"echo":false,"script":null)
+ ]
+}
+Skill3={
+"deadzone": 0.5,
+"events": [ Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":0,"alt":false,"shift":false,"control":false,"meta":false,"command":false,"pressed":false,"scancode":69,"physical_scancode":0,"unicode":0,"echo":false,"script":null)
+ ]
+}
+Skill4={
+"deadzone": 0.5,
+"events": [ Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":0,"alt":false,"shift":false,"control":false,"meta":false,"command":false,"pressed":false,"scancode":32,"physical_scancode":0,"unicode":0,"echo":false,"script":null)
+ ]
+}
+Skill5={
+"deadzone": 0.5,
+"events": [ Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":0,"alt":false,"shift":false,"control":false,"meta":false,"command":false,"pressed":false,"scancode":82,"physical_scancode":0,"unicode":0,"echo":false,"script":null)
+ ]
+}
+DeployDefuse={
+"deadzone": 0.5,
+"events": [ Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":0,"alt":false,"shift":false,"control":false,"meta":false,"command":false,"pressed":false,"scancode":70,"physical_scancode":0,"unicode":0,"echo":false,"script":null)
+ ]
+}
+Throw={
+"deadzone": 0.5,
+"events": [ Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":0,"alt":false,"shift":false,"control":false,"meta":false,"command":false,"pressed":false,"scancode":71,"physical_scancode":0,"unicode":0,"echo":false,"script":null)
+ ]
+}
+Cancel={
+"deadzone": 0.5,
+"events": [ Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":0,"alt":false,"shift":false,"control":false,"meta":false,"command":false,"pressed":false,"scancode":67,"physical_scancode":0,"unicode":0,"echo":false,"script":null)
+ ]
+}
+test={
+"deadzone": 0.5,
+"events": [ Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":0,"alt":false,"shift":false,"control":false,"meta":false,"command":false,"pressed":false,"scancode":72,"physical_scancode":0,"unicode":0,"echo":false,"script":null)
+ ]
+}
+
+[layer_names]
+
+3d_render/layer_1="Always Visible"
+3d_render/layer_2="Visible Through"
+3d_physics/layer_1="floor"
+3d_physics/layer_2="non destructible objects"
+3d_physics/layer_3="destructible objects"
+3d_physics/layer_4="team 1"
+3d_physics/layer_5="team 2"
+3d_physics/layer_6="objective objects"
+3d_physics/layer_32="mouse"
+
+[physics]
+
+common/enable_pause_aware_picking=true
+
+[rendering]
+
+quality/filters/anisotropic_filter_level=8
+environment/default_environment="res://default_env.tres"

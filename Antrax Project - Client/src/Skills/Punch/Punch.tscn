@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=2]
+
+[ext_resource path="res://src/Skills/Punch/Punch.gd" type="Script" id=1]
+
+[sub_resource type="SphereMesh" id=2]
+radius = 0.3
+height = 0.6
+
+[node name="Punch" type="Spatial"]
+script = ExtResource( 1 )
+
+[node name="MeshInstance" type="MeshInstance" parent="."]
+mesh = SubResource( 2 )
