@@ -49,14 +49,14 @@ func change_cast(timer: Timer) -> void:
 
 
 func _on_cast_timer_timeout() -> void:
-	_reset_cast()
+	reset_cast()
 
 
 func cast_canceled() -> void:
-	_reset_cast()
+	reset_cast()
 
 
-func _reset_cast() -> void:
+func reset_cast() -> void:
 	_cast_timer = null
 	_cast_manager.reset()
 

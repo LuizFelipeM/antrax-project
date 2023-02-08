@@ -2,7 +2,7 @@ extends Area
 
 
 var caster: Node
-var _duration: = 5.0
+var _duration: = 0.13
 
 
 func execute(references: Dictionary, player: KinematicBody) -> void:

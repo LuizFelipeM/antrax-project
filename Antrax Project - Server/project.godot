@@ -94,6 +94,11 @@ _global_script_classes=[ {
 "language": "GDScript",
 "path": "res://addons/gd-sheets/data_document.gd"
 }, {
+"base": "SkillState",
+"class": "SkillContainer",
+"language": "GDScript",
+"path": "res://src/Player/Skills/SkillContainer/States/SkillContainer.gd"
+}, {
 "base": "State",
 "class": "SkillState",
 "language": "GDScript",
@@ -137,6 +142,7 @@ _global_script_class_icons={
 "SheetGridContainer": "",
 "SheetGridHandler": "",
 "SheetsDataDocument": "",
+"SkillContainer": "",
 "SkillState": "",
 "SkillsStateMachine": "",
 "State": "",

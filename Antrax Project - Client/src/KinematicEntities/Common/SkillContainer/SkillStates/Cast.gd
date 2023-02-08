@@ -12,10 +12,15 @@ sync func cast_started(skill_type: String, cast_time: float) -> void:
 	timer.connect("timeout", self, "_on_CastTimer_timeout")
 	skill_container.player._status.change_cast(timer)
 	
-	if Skills.has(skill_type):
+	if Skills.has_indicator(skill_type):
 		indicator = Skills.get_indicator(skill_type).instance()
 		indicator.transform.origin.y = -skill_container.player._skin.scale.y/2
 		skill_container.player._skills.add_child(indicator)
+
+
+sync func cast_ended() -> void:
+	skill_container.player._status.reset_cast()
+	_on_CastTimer_timeout()
 
 
 func _on_CastTimer_timeout() -> void:
