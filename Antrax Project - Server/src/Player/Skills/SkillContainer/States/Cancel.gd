@@ -6,6 +6,6 @@ func _ready() -> void:
 	state_machine.connect("transitioned", self, "_on_StateMachine_transitioned")
 
 
-func _on_StateMachine_transitioned(state_name: String, state_msg: = {}) -> void:
-	if state_name == name:
+func _on_StateMachine_transitioned(state_path: String, state_msg: = {}) -> void:
+	if name in state_path:
 		state_machine.transition_to("Idle")

@@ -2,7 +2,7 @@ extends Node
 class_name StateMachine
 
 
-signal transitioned(state_name, state_msg)
+signal transitioned(state_path, state_msg)
 
 export var initial_state: NodePath
 
@@ -37,4 +37,4 @@ func transition_to(target_state_path: String, msg: Dictionary = {}) -> void:
 	state.exit()
 	state = get_node(target_state_path)
 	state.enter(msg)
-	emit_signal("transitioned", state.name, msg)
+	emit_signal("transitioned", target_state_path, msg)

@@ -18,11 +18,11 @@ func _set_layer() -> void:
 	set_collision_layer_bit(team.collision_layer, true)
 
 
-func hit(health_value: float) -> void:
+func change_health(health_value: float) -> void:
 	player_status.change_health(health_value)
-	Console.println(str("[Player] Hitted by something - health_value ", health_value))
+	Console.println(str("[Player] change_health - health_value ", health_value))
 
 
-func target_hit(energy_value: float) -> void:
+func change_energy(energy_value: float) -> void:
 	player_status.change_energy(energy_value)
-	Console.println(str("[Player] Hitted something - energy_value ", energy_value))
+	Console.println(str("[Player] change_energy - energy_value ", energy_value))

@@ -1,11 +1,13 @@
 extends RigidBody
 
 
-var projectile_speed: = 15.0
-var distance: = 20.0
+const AFFECT_ENEMY_LIST: = [Teams.ENEMY, Teams.BOTH]
+const AFFECT_ALLY_LIST: = [Teams.ALLY, Teams.BOTH]
+const PROJECTILE_SPEED: = 15.0
+const DISTANCE: = 20.0
 
 # V = S/t
-var _duration: = projectile_speed/distance
+const DURATION: = PROJECTILE_SPEED/DISTANCE
 
 var caster: Node
 var velocity: = Vector3.ZERO
@@ -16,7 +18,7 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	transform.origin += velocity * projectile_speed * delta
+	transform.origin += velocity * PROJECTILE_SPEED * delta
 	rpc_unreliable("update", transform)
 
 
@@ -37,7 +39,7 @@ func cancel() -> void:
 
 
 func _start_duration_timer() -> void:
-	NodeHelper.create_timer(_duration, self)\
+	NodeHelper.create_timer(DURATION, self)\
 		.connect("timeout", self, "_on_DurationTimer_timeout")
 
 
@@ -46,10 +48,28 @@ func _on_DurationTimer_timeout() -> void:
 
 
 func _on_Bullet_body_entered(body: Node) -> void:
-	if body != null and body is Player and body != caster and _get_team(caster).name != _get_team(body).name:
-		var attributes: = get_attributes()
-		body.hit(-attributes.Damage)
-		caster.target_hit(attributes.EnergyGain)
+	var attributes: = get_attributes()
+	var gain_energy: = false
+	
+	if body != null and body is Player:
+		if (
+			Teams[attributes.Team] in AFFECT_ENEMY_LIST and
+			body != caster and
+			_get_team(caster).name != _get_team(body).name
+		):
+			gain_energy = true
+			body.change_health(-attributes.Damage)
+		
+		if (
+			Teams[attributes.Team] in AFFECT_ALLY_LIST and
+			_get_team(caster).name == _get_team(body).name
+		):
+			gain_energy = true
+			body.change_health(attributes.Heal)
+	
+	if gain_energy:
+		caster.change_energy(attributes.EnergyGain)
+	
 	_remove()
 
 

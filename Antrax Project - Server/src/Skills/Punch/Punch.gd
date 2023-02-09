@@ -1,8 +1,11 @@
 extends Area
 
 
+const AFFECT_ENEMY_LIST: = [Teams.ENEMY, Teams.BOTH]
+const AFFECT_ALLY_LIST: = [Teams.ALLY, Teams.BOTH]
+const DURATION: = 0.13
+
 var caster: Node
-var _duration: = 0.13
 
 
 func execute(references: Dictionary, player: KinematicBody) -> void:
@@ -21,7 +24,7 @@ func cancel() -> void:
 
 
 func _start_duration_timer() -> void:
-	NodeHelper.create_timer(_duration, self)\
+	NodeHelper.create_timer(DURATION, self)\
 		.connect("timeout", self, '_on_DurationTimer_timeout')
 
 
@@ -30,9 +33,27 @@ func _on_DurationTimer_timeout() -> void:
 
 
 func _on_Punch_body_entered(body: Node) -> void:
-	if body != null and body is Player and body != caster and _get_team(caster).name != _get_team(body).name:
-		body.hit(-get_attributes().Damage)
-		caster.target_hit(get_attributes().EnergyGain)
+	var attributes: = get_attributes()
+	var gain_energy: = false
+	
+	if body != null and body is Player:
+		if (
+			Teams[attributes.Team] in AFFECT_ENEMY_LIST and
+			body != caster and
+			_get_team(caster).name != _get_team(body).name
+		):
+			gain_energy = true
+			body.change_health(-attributes.Damage)
+		
+		if (
+			Teams[attributes.Team] in AFFECT_ALLY_LIST and
+			_get_team(caster).name == _get_team(body).name
+		):
+			gain_energy = true
+			body.change_health(attributes.Heal)
+	
+	if gain_energy:
+		caster.change_energy(attributes.EnergyGain)
 
 
 func _get_team(body: Node) -> Dictionary:
