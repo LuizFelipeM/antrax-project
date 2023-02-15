@@ -4,10 +4,11 @@
 
 [resource]
 script = ExtResource( 1 )
-data = [ [ "", "Bullet", "Punch", "Explosion" ], [ "Name", "Bullet", "Punch", "Explosion" ], [ "Team", "ENEMY", "BOTH", "ENEMY" ], [ "Charges", "6", "1", "1" ], [ "EnergyGain", "3", "3", "0" ], [ "EnergyCost", "0", "0", "5" ], [ "Damage", "5", "10", "18" ], [ "Heal", "0", "5", "0" ], [ "Shield", "0", "0", "0" ], [ "Buff", "", "", "" ], [ "Debuff", "", "", "Burn" ], [ "CastTime", "0.12", "0.12", "1" ], [ "CastSlow", "0", "0", "0.5" ], [ "CancelCD", "0.12", "0.12", "1.5" ], [ "CD", "1.3", "0.15", "12" ], [ "CDType", "ALL", "ALL", "ALL" ] ]
+data = [ [ "", "Bullet", "Punch", "Explosion" ], [ "Name", "Bullet", "Punch", "Explosion" ], [ "Team", "ENEMY", "BOTH", "ENEMY" ], [ "Charges", "6", "1", "1" ], [ "EnergyGain", "3", "3", "0" ], [ "EnergyCost", "0", "0", "5" ], [ "Damage", "5", "10", "18" ], [ "Heal", "0", "5", "0" ], [ "Buff", "Burn", "Shield", "Burn" ], [ "BuffType", "ENEMY", "ALLY", "ENEMY" ], [ "CastTime", "0.12", "0.12", "1" ], [ "CastSlow", "0", "0", "0.5" ], [ "CancelCD", "0.12", "0.12", "1.5" ], [ "CD", "1.3", "0.15", "12" ], [ "CDType", "ALL", "ALL", "ALL" ] ]
 hash_map = {
 "Bullet": {
-"Buff": "",
+"Buff": "Burn",
+"BuffType": "ENEMY",
 "CD": 1.3,
 "CDType": "ALL",
 "CancelCD": 0.12,
@@ -15,16 +16,15 @@ hash_map = {
 "CastTime": 0.12,
 "Charges": 6.0,
 "Damage": 5.0,
-"Debuff": "",
 "EnergyCost": 0.0,
 "EnergyGain": 3.0,
 "Heal": 0.0,
 "Name": "Bullet",
-"Shield": 0.0,
 "Team": "ENEMY"
 },
 "Explosion": {
-"Buff": "",
+"Buff": "Burn",
+"BuffType": "ENEMY",
 "CD": 12.0,
 "CDType": "ALL",
 "CancelCD": 1.5,
@@ -32,16 +32,15 @@ hash_map = {
 "CastTime": 1.0,
 "Charges": 1.0,
 "Damage": 18.0,
-"Debuff": "Burn",
 "EnergyCost": 5.0,
 "EnergyGain": 0.0,
 "Heal": 0.0,
 "Name": "Explosion",
-"Shield": 0.0,
 "Team": "ENEMY"
 },
 "Punch": {
-"Buff": "",
+"Buff": "Shield",
+"BuffType": "ALLY",
 "CD": 0.15,
 "CDType": "ALL",
 "CancelCD": 0.12,
@@ -49,17 +48,15 @@ hash_map = {
 "CastTime": 0.12,
 "Charges": 1.0,
 "Damage": 10.0,
-"Debuff": "",
 "EnergyCost": 0.0,
 "EnergyGain": 3.0,
 "Heal": 5.0,
 "Name": "Punch",
-"Shield": 0.0,
 "Team": "BOTH"
 }
 }
-header_sizes = [ 92.0, null, null, null, 93.0, 94.0, null, null, null, null, null, null, null, 116.0, null, null ]
+header_sizes = [ 92.0, null, null, null, 93.0, 94.0, null, null, 86.0, null, null, null, 116.0, null, null ]
 id_sizes = [ null, 65.0, null, 30.0, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ]
-columns = 16
+columns = 15
 rows = 20
 is_dirty = false

@@ -9,6 +9,11 @@
 config_version=4
 
 _global_script_classes=[ {
+"base": "Node",
+"class": "BuffHandler",
+"language": "GDScript",
+"path": "res://src/Buffs/BuffHandler.gd"
+}, {
 "base": "Control",
 "class": "Cell",
 "language": "GDScript",
@@ -97,7 +102,12 @@ _global_script_classes=[ {
 "base": "SkillState",
 "class": "SkillContainer",
 "language": "GDScript",
-"path": "res://src/Player/Skills/SkillContainer/States/SkillContainer.gd"
+"path": "res://src/Player/Skills/SkillContainer/SkillContainer.gd"
+}, {
+"base": "Node",
+"class": "SkillHandler",
+"language": "GDScript",
+"path": "res://src/Player/Skills/SkillHandler.gd"
 }, {
 "base": "State",
 "class": "SkillState",
@@ -123,8 +133,14 @@ _global_script_classes=[ {
 "class": "Teams",
 "language": "GDScript",
 "path": "res://helpers/Teams.gd"
+}, {
+"base": "Node",
+"class": "Uuid",
+"language": "GDScript",
+"path": "res://helpers/Uuid.gd"
 } ]
 _global_script_class_icons={
+"BuffHandler": "",
 "Cell": "",
 "CellData": "",
 "CellHeader": "",
@@ -143,11 +159,13 @@ _global_script_class_icons={
 "SheetGridHandler": "",
 "SheetsDataDocument": "",
 "SkillContainer": "",
+"SkillHandler": "",
 "SkillState": "",
 "SkillsStateMachine": "",
 "State": "",
 "StateMachine": "",
-"Teams": ""
+"Teams": "",
+"Uuid": ""
 }
 
 [application]
@@ -158,6 +176,8 @@ config/icon="res://icon.png"
 
 [autoload]
 
+Characters="*res://singletons/Characters.gd"
+Buffs="*res://singletons/Buffs.gd"
 Skills="*res://singletons/Skills.gd"
 Console="*res://singletons/Console.gd"
 Network="*res://singletons/Network.gd"
@@ -183,6 +203,7 @@ theme/custom_font="res://assets/fonts/DefaultFont.tres"
 
 [physics]
 
+common/physics_fps=20
 common/enable_pause_aware_picking=true
 
 [rendering]

@@ -1,0 +1,28 @@
+[gd_resource type="Resource" load_steps=2 format=2]
+
+[ext_resource path="res://addons/gd-sheets/data_document.gd" type="Script" id=1]
+
+[resource]
+script = ExtResource( 1 )
+data = [ [ "", "Burn", "Shield" ], [ "Name", "Burn", "Shield" ], [ "Team", "ENEMY", "ALLY" ], [ "Value", "2", "10" ], [ "Duration", "5", "10" ], [ "Type", "P_SECOND", "INSTANTLY" ] ]
+hash_map = {
+"Burn": {
+"Duration": 5.0,
+"Name": "Burn",
+"Team": "ENEMY",
+"Type": "P_SECOND",
+"Value": 2.0
+},
+"Shield": {
+"Duration": 10.0,
+"Name": "Shield",
+"Team": "ALLY",
+"Type": "INSTANTLY",
+"Value": 10.0
+}
+}
+header_sizes = [ null, null, null, null, null, 124.0 ]
+id_sizes = [ null, 79.0, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ]
+columns = 6
+rows = 21
+is_dirty = false

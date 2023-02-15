@@ -10,23 +10,19 @@ var cd_type: int
 var cd_time: float
 var cancel_cd_time: float
 var charges: int
+var skill_scene: Resource
+var skill_attributes: Dictionary
 
 
 func _ready() -> void:
 	yield(state_machine, "ready")
 	state_machine.connect("transitioned", self, "_on_StateMachine_transitioned")
-	charges = get_attributes().Charges
-	cd_type = CD_TYPE[get_attributes().CDType]
-	cd_time = get_attributes().CD
-	cancel_cd_time = get_attributes().CancelCD
-
-
-func get_scene() -> Resource:
-	return Skills.get_scene(state_machine.player_skills[name])
-
-
-func get_attributes() -> Dictionary:
-	return Skills.get_attributes(state_machine.player_skills[name])
+	skill_scene = Skills.get_scene(state_machine.player_skills[name])
+	skill_attributes = Skills.get_attributes(state_machine.player_skills[name])
+	charges = skill_attributes.Charges
+	cd_type = CD_TYPE[skill_attributes.CDType]
+	cd_time = skill_attributes.CD
+	cancel_cd_time = skill_attributes.CancelCD
 
 
 func enter(msg: = {}) -> void:
@@ -69,7 +65,7 @@ func _on_CooldownTimer_timeout(type: int) -> void:
 		CD_TYPE.SINGLE:
 			charges += 1
 		CD_TYPE.ALL:
-			charges = get_attributes().Charges
+			charges = skill_attributes.Charges
 	
 	if cd_timer != null:
 		cd_timer = null
