@@ -5,6 +5,7 @@ class_name Player
 onready var player_status: = $PlayerStatus
 onready var skills: = $Skills
 onready var buffs: = $Buffs
+onready var movement: = $Movement
 
 var id: int
 var character: String

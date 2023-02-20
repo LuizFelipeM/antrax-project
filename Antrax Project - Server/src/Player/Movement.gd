@@ -10,18 +10,22 @@ var velocity: = Vector3.ZERO
 
 
 remote func update(state: Dictionary) -> void:
-	velocity = calculate_velocity(velocity, state.M)
+	GameState.set_state(player, state)
+
+
+func process(move_direction: Vector3, rotation_degrees: Vector3) -> Vector3:
+	velocity = calculate_velocity(velocity, move_direction)
 	velocity = player.move_and_slide(velocity, Vector3.UP)
-	player.rotation_degrees = state.R
-	
+	player.rotation_degrees = rotation_degrees
+	return player.global_transform.origin
 
 
 func calculate_velocity(velocity_current: Vector3, move_direction: Vector3) -> Vector3:
-		var velocity_new: = velocity_current
+	var velocity_new: = velocity_current
 
-		velocity_new = move_direction * move_speed
+	velocity_new = move_direction * move_speed
 #		if velocity_new.length() > max_speed:
 #			velocity_new = velocity_new.normalized() * max_speed
-#		velocity_new.y = velocity_current.y + gravity * delta
+	velocity_new.y = velocity_current.y + gravity # * delta
 
-		return velocity_new
+	return velocity_new

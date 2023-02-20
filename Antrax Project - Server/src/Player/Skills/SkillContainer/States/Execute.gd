@@ -6,7 +6,7 @@ var _skill_handler: SkillHandler
 
 func enter(msg: = {}) -> void:
 	_skill_handler = SkillHandler.new(player, _parent.skill_scene, _parent.skill_attributes)
-	rpc_id(int(player.name), "get_transforms")
+	rpc_id(player.id, "get_transforms")
 
 
 remote func transforms_callback(transform: Transform, global_transform: Transform) -> void:

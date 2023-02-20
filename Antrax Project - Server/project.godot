@@ -181,6 +181,7 @@ Buffs="*res://singletons/Buffs.gd"
 Skills="*res://singletons/Skills.gd"
 Console="*res://singletons/Console.gd"
 Network="*res://singletons/Network.gd"
+GameState="*res://singletons/GameState.gd"
 
 [editor_plugins]
 
