@@ -14,11 +14,12 @@ var _direction: = Vector3.ZERO
 
 func _ready() -> void:
 	set_as_toplevel(true)
+	GameState.set_state(self, {})
 
 
-func _physics_process(delta: float) -> void:
+func physics_process(delta: float, state: = {}) -> Vector3:
 	transform.origin += _direction * PROJECTILE_SPEED * delta
-	rpc_unreliable("update", transform)
+	return transform.origin
 
 
 func execute(references: Dictionary) -> void:

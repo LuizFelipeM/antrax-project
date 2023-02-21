@@ -38,3 +38,8 @@ func change_energy(energy_value: float) -> void:
 
 func add_buff(buff: Node) -> void:
 	buffs.add_child(buff)
+
+
+func remove() -> void:
+	rpc("remove")
+	NodeHelper.safe_queue_free(self)

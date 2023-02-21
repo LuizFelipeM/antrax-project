@@ -4,16 +4,16 @@ extends Node
 const INTERPOLATION_OFFSET: = 50
 
 ##	Dictionary type: {
-##	[player id]: {
-##		T: ClientTimestamp (int),
-##		R: RotationDegrees (Vector3)
-##		M: Movement (Vector3)
-##	}
-## }
+##	!Need to implement the generic GameState using the path instead of player id!
+##		[player id]: {
+##			T: ClientTimestamp (int),
+##			R: RotationDegrees (Vector3)
+##			M: Movement (Vector3)
+##		}
+## 	}
 var _states: = {}
-## Array of states
+## Array of states for skill rewind
 var _states_buffer: = []
-var _players: = {}
 
 
 func _ready() -> void:
@@ -26,12 +26,11 @@ func _physics_process(delta: float) -> void:
 	var update_states: = {
 		T = OS.get_system_time_msecs()
 	}
-	for id in _states.keys():
-		var state: Dictionary = get_state(id)
-		update_states[id] = {
-			T = state.T,
-			M = _players[id].movement.process(state.M, state.R)
-		}
+	for path in _states.keys():
+		var node: = get_node_or_null(path)
+		if node != null:
+			var state: Dictionary = get_state(path)
+			update_states[path] = node.physics_process(delta, state)
 	_states_buffer.append(_states.duplicate(true))
 	while _states_buffer.size() > 3:
 		_states_buffer.remove(0)
@@ -44,19 +43,17 @@ func _on_match_started() -> void:
 
 func _on_player_disconnected(id: int) -> void:
 	_states.erase(id)
-	_players.erase(id)
 
 
-func has_state(id: int) -> bool:
-	return _states.has(id)
+func has_state(node_path: String) -> bool:
+	return _states.has(node_path)
 
 
-func set_state(player: KinematicBody, state: Dictionary) -> void:
-	if not has_state(player.id) or get_state(player.id).T < state.T:
-		_states[player.id] = state
-		if not _players.has(player.id):
-			_players[player.id] = player
+func set_state(node: Node, state: Dictionary) -> void:
+	var path: = str(node.get_path())
+	if not has_state(path) or get_state(path).T < state.T:
+		_states[path] = state
 
 
-func get_state(id: int) -> Dictionary:
-	return _states[id]
+func get_state(node_path: String) -> Dictionary:
+	return _states[node_path]

@@ -6,17 +6,14 @@ const INTERPOLATION_OFFSET: = 50
 ##	Array format = [most_past_state, past_state, rencent_future_state, ...any_other_future_states)
 ##	Array of Dictionary type: {
 ##		T: ServerTimestamp (int),
-##		[player id]: {
-##			T: ClientTimestamp (int),
-##			M: Movement (Vector3)
-##		}
+##		[node path]: Movement (Vector3)
 ##	}
 var _states_buffer: = []
 var _last_state_timestamp: = 0
 
 
 sync func update(states: Dictionary) -> void:
-	if _last_state_timestamp < states.T:
+	if _last_state_timestamp < states.T and states.keys().size() > 1:
 		_last_state_timestamp = states.T
 		_states_buffer.append(states)
 
@@ -28,8 +25,8 @@ func _physics_process(delta: float) -> void:
 			_states_buffer.remove(0)
 		
 		var factor: = 0.0
-		var can_interpolate: bool = _states_buffer.size() > 2
-		var can_extrapolate: bool = render_time > _states_buffer[1].T
+		var can_interpolate: bool = _check_states(1, 2) and _states_buffer.size() > 2
+		var can_extrapolate: bool =  _check_states(0, 1) and render_time > _states_buffer[1].T
 		
 		if can_interpolate:
 			factor = _calculate_interpolation_factor(render_time)
@@ -42,11 +39,12 @@ func _physics_process(delta: float) -> void:
 
 func _update_movement(is_interpolation: bool, factor: float) -> void:
 	for key in _states_buffer[1].keys():
-		if str(key) == "T" or not _states_buffer[1].has(key):
+		if key == "T" or not _states_buffer[1].has(key):
 			continue
-		if $"/root/Main/Game/Players".has_node(str(key)):
+		var node: = get_node_or_null(key)
+		if node != null:
 			var position: = _interpolate(key, factor) if is_interpolation else _extrapolate(key, factor)
-			get_node("/root/Main/Game/Players/" + str(key)).movement.update(position)
+			node.update(position)
 
 
 func _calculate_interpolation_factor(render_time: int) -> float:
@@ -57,12 +55,29 @@ func _calculate_extrapolation_factor(render_time: int) -> float:
 	return float(render_time - _states_buffer[0].T) / float(_states_buffer[1].T - _states_buffer[0].T) - 1.0
 
 
-func _interpolate(key: int, factor: float) -> Vector3:
-	var new_position: Vector3 = lerp(_states_buffer[1][key].M, _states_buffer[2][key].M, factor)
+func _interpolate(key: String, factor: float) -> Vector3:
+	var new_position: Vector3 = lerp(_states_buffer[1][key], _states_buffer[2][key], factor)
 	return new_position
 
 
-func _extrapolate(key: int, factor: float) -> Vector3:
-	var delta: Vector3 = (_states_buffer[1][key].M - _states_buffer[0][key].M)
-	var new_position: Vector3 = _states_buffer[1][key].M + (delta * factor)
+func _extrapolate(key: String, factor: float) -> Vector3:
+	var delta: Vector3 = (_states_buffer[1][key] - _states_buffer[0][key])
+	var new_position: Vector3 = _states_buffer[1][key] + (delta * factor)
 	return new_position
+
+
+func _check_states(first_state_index: int, second_state_index: int) -> bool:
+	if _states_buffer.size() < (first_state_index+1) or _states_buffer.size() < (second_state_index+1):
+		return false
+	
+	var first_keys: Array = _states_buffer[first_state_index].keys()
+	var second_keys: Array = _states_buffer[second_state_index].keys()
+	
+	if first_keys.size() != second_keys.size():
+		return false
+	
+	for key in first_keys:
+		if not second_keys.has(key):
+			return false
+	
+	return true

@@ -10,8 +10,11 @@ func execute(name: String, transform: Transform) -> void:
 	self.name = name
 
 
-sync func update(transform: Transform) -> void:
-	self.transform = transform
+#sync func update(transform: Transform) -> void:
+#	self.transform = transform
+
+func update(origin: Vector3) -> void:
+	transform.origin = origin
 
 
 sync func remove() -> void:

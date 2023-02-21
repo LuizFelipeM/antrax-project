@@ -30,3 +30,7 @@ puppetsync func handle_health_change(value: float) -> void:
 
 puppetsync func handle_energy_change(value: float) -> void:
 	_status.change_energy(value)
+
+
+sync func remove() -> void:
+	NodeHelper.safe_queue_free(self)

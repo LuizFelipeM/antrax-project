@@ -8,6 +8,10 @@ onready var team_2_spawn: Position3D = $Map/Team2Spawn
 onready var players: = $Players
 
 
+func _ready() -> void:
+	Network.connect("player_disconnected", self, "_on_player_disconnected")
+
+
 #remote func spawn_players(id: int, character: String) -> void:
 remote func spawn_players(id: int) -> void:
 	var player: = PLAYER.instance()
@@ -21,3 +25,8 @@ remote func spawn_players(id: int) -> void:
 	player.add_to_group(str("team_", team))
 	player.global_transform = team_1_spawn.global_transform if team == 1 else team_2_spawn.global_transform
 	rpc("spawn_players", id, player.global_transform)
+
+
+func _on_player_disconnected(id: int) -> void:
+	var player: = players.get_node(str(id))
+	player.remove()
