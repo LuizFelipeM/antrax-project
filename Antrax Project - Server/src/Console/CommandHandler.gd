@@ -6,7 +6,10 @@ const commands: = {
 	disconnect_player = [TYPE_INT],
 	get_all_players = [],
 	start_match = [],
-	reload_skills = []
+	reload_skills = [],
+	round_win = [TYPE_INT],
+	reset_rounds = [],
+	change_min_max_rounds = [TYPE_INT, TYPE_INT]
 }
 
 
@@ -27,9 +30,32 @@ func start_match() -> String:
 		return "[Command] Players not ready"
 	
 	Network.start_match()
-	return str("[Command] Match started")
+	return "[Command] Match started"
 
 
 func reload_skills() -> String:
 	Skills.reload_attributes()
-	return str("[Command] Reloaded skill attributes")
+	return "[Command] Reloaded skill attributes"
+
+
+func round_win(team: int) -> String:
+	if team < 1 and team > 2:
+		return "[Command] Invalid team"
+	
+	GameState.round_win(team)
+	return str(
+		"[Command] Success current rounds won Team 1 = ",
+		GameState.rounds_won[1],
+		" | Team 2 = ",
+		GameState.rounds_won[2]
+	)
+
+
+func reset_rounds() -> String:
+	GameState.reset_rounds()
+	return "[Command] Rounds has been reseted"
+
+
+func change_min_max_rounds(min_rounds: int, max_rounds: int) -> String:
+	GameState.change_min_max_rounds(min_rounds, max_rounds)
+	return "[Command] Min/Max rounds changed"

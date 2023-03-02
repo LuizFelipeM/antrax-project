@@ -39,10 +39,10 @@ func _toggle_entities_visibility() -> void:
 	for entity in _visible_entities:
 		var space_state: = get_world().get_direct_space_state()
 		var ray_intersection: = space_state.intersect_ray(
-			self.global_transform.origin,
+			global_transform.origin,
 			entity.global_transform.origin,
 			[self],
-			_collision_mask
+			8
 		)
 		
 		if (

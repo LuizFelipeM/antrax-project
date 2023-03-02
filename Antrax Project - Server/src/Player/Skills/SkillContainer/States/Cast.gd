@@ -5,7 +5,7 @@ var cast_timer: SceneTreeTimer
 
 
 func enter(msg: = {}) -> void:
-	var energy_cost = _parent.skill_attributes.EnergyCost
+	var energy_cost: int = _parent.skill_attributes.EnergyCost
 	
 	if energy_cost <= player.player_status.energy:
 		start_cast(msg)
@@ -16,13 +16,16 @@ func enter(msg: = {}) -> void:
 
 
 func start_cast(msg: Dictionary) -> void:
-	var cast_time = _parent.skill_attributes.CastTime
+	var slow: float = _parent.skill_attributes.CastSlow
+	state_machine.player.movement.slow = slow
+	var cast_time: float = _parent.skill_attributes.CastTime
 	rpc("cast_started", _parent.skill_attributes.Name, cast_time)
 	cast_timer = get_tree().create_timer(cast_time)
 	cast_timer.connect("timeout", self, "_on_CastTimer_timeout", [msg])
 
 
 func exit() -> void:
+	state_machine.player.movement.slow = 0
 	rpc("cast_ended")
 	if cast_timer != null:
 		cast_timer.disconnect("timeout", self, "_on_CastTimer_timeout")

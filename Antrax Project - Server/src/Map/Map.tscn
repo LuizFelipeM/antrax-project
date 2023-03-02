@@ -10,6 +10,9 @@ extents = Vector3( 5, 1, 5 )
 
 [node name="Map" type="Spatial"]
 
+[node name="ObjectiveStart" type="Position3D" parent="."]
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 23, 2, 0 )
+
 [node name="Team1Spawn" type="Position3D" parent="."]
 transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 21, 2, 0 )
 

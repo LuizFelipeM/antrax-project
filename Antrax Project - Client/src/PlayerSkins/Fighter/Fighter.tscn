@@ -1,6 +1,13 @@
-[gd_scene load_steps=4 format=2]
+[gd_scene load_steps=6 format=2]
 
 [ext_resource path="res://src/PlayerSkins/Fighter/Fighter.gd" type="Script" id=1]
+
+[sub_resource type="SpatialMaterial" id=4]
+albedo_color = Color( 0, 1, 0.803922, 1 )
+
+[sub_resource type="CubeMesh" id=3]
+material = SubResource( 4 )
+size = Vector3( 0.125, 0.125, 0.25 )
 
 [sub_resource type="CapsuleMesh" id=1]
 radius = 0.25
@@ -13,6 +20,9 @@ script = ExtResource( 1 )
 
 [node name="CastPoint" type="Position3D" parent="."]
 transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.349545, -0.469695 )
+
+[node name="MeshInstance" type="MeshInstance" parent="CastPoint"]
+mesh = SubResource( 3 )
 
 [node name="HoldPoint" type="Spatial" parent="."]
 transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0.404307, -0.0808163, 0 )

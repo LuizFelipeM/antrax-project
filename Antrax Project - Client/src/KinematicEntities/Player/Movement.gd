@@ -20,7 +20,7 @@ func _physics_process(delta: float) -> void:
 		{
 			T = OS.get_system_time_msecs(),
 			M = move_direction,
-			R = player.rotation_degrees
+			R = player.global_transform.basis.get_rotation_quat() # corrigir
 		}
 	)
 

@@ -4,10 +4,10 @@ extends Node
 onready var skill_container: = owner
 
 
-sync func cast_skill(skill_type: String, skill_name: String, origin: Transform) -> void:
+sync func cast_skill(skill_type: String, skill_name: String, origin_transform: Transform) -> void:
 	if Skills.has(skill_type):
 		var instance: Spatial = Skills.get_scene(skill_type).instance()
-		instance.execute(skill_name, origin)
+		instance.execute(skill_name, origin_transform)
 		skill_container.player._skills.add_child(instance)
 
 

@@ -6,9 +6,12 @@ onready var player_status: = $PlayerStatus
 onready var skills: = $Skills
 onready var buffs: = $Buffs
 onready var movement: = $Movement
+onready var input_object_states: = ObjectStates.new(self)
 
 var id: int
 var character: String
+# The output object states send for clients
+var object_states: ObjectStates
 
 
 func _ready() -> void:

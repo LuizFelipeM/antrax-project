@@ -1,16 +1,18 @@
-extends Node
+extends Object
 class_name SkillHandler
 
 
 const AFFECT_ENEMY_LIST: = [Teams.ENEMY, Teams.BOTH]
 const AFFECT_ALLY_LIST: = [Teams.ALLY, Teams.BOTH]
 
-var _caster: Player # Validar
+var _objects_states_handler: ObjectStatesHandler
+var _caster: Player
 var _skill: CollisionObject
 var _attributes: Dictionary
 
 
-func _init(caster: Player, scene: Resource, attributes: Dictionary) -> void:
+func _init(objects_states_handler: ObjectStatesHandler, caster: Player, scene: Resource, attributes: Dictionary) -> void:
+	_objects_states_handler = objects_states_handler
 	_caster = caster
 	_skill = scene.instance()
 	_attributes = attributes
@@ -19,9 +21,12 @@ func _init(caster: Player, scene: Resource, attributes: Dictionary) -> void:
 func execute(references: Dictionary) -> String:
 	var skill_name = Uuid.v4()
 	
+	references.caster = _caster
 	references.skill_name = skill_name
+	references.object_states = _objects_states_handler.generate(_skill)
 	_skill.execute(references)
-	_skill.connect("body_entered", self, "_on_Skill_body_entered")
+	if _skill is CollisionObject:
+		_skill.connect("body_entered", self, "_on_Skill_body_entered")
 	_caster.skills.add_child(_skill)
 	_start_duration_timer()
 	
@@ -29,7 +34,8 @@ func execute(references: Dictionary) -> String:
 
 
 func _start_duration_timer() -> void:
-	_caster.get_tree().create_timer(_skill.DURATION).connect("timeout", _skill, "remove")
+	_caster.get_tree().create_timer(_skill.DURATION)\
+		.connect("timeout", _skill, "_on_DurationTimer_timeout")
 
 
 func _on_Skill_body_entered(target: Node) -> void:
@@ -55,31 +61,27 @@ func _can_apply_damage(target: Node) -> bool:
 	return (
 		Teams[_attributes.Team] in AFFECT_ENEMY_LIST and
 		target != _caster and
-		_get_team(_caster).name != _get_team(target).name
+		Teams.get_team(_caster).name != Teams.get_team(target).name
 	)
 
 
 func _can_apply_heal(target: Node) -> bool:
 	return (
 		Teams[_attributes.Team] in AFFECT_ALLY_LIST and
-		_get_team(_caster).name == _get_team(target).name
+		Teams.get_team(_caster).name == Teams.get_team(target).name
 	)
 
 
 func _can_apply_buff(target: Node) -> bool:
-	if _attributes.Buff == null:
+	if str(_attributes.Buff).empty():
 		return false
 	
 	match Teams[_attributes.BuffType]:
 		Teams.BOTH:
 			return true
 		Teams.ALLY:
-			return _get_team(_caster).name == _get_team(target).name
+			return Teams.get_team(_caster).name == Teams.get_team(target).name
 		Teams.ENEMY:
-			return _get_team(_caster).name != _get_team(target).name
+			return Teams.get_team(_caster).name != Teams.get_team(target).name
 	
 	return false
-
-
-func _get_team(target: Node) -> Dictionary:
-	return Teams.PROPS.TEAM_1 if target.is_in_group(Teams.PROPS.TEAM_1.name) else Teams.PROPS.TEAM_2

@@ -49,6 +49,11 @@ _global_script_classes=[ {
 "language": "GDScript",
 "path": "res://src/KinematicEntities/Common/CommonBasePlayer.gd"
 }, {
+"base": "Spatial",
+"class": "CommonBasePlayerSkills",
+"language": "GDScript",
+"path": "res://src/KinematicEntities/Common/CommonBasePlayerSkills.gd"
+}, {
 "base": "Reference",
 "class": "GDSUtil",
 "language": "GDScript",
@@ -78,6 +83,11 @@ _global_script_classes=[ {
 "class": "NodeHelper",
 "language": "GDScript",
 "path": "res://helpers/NodeHelper.gd"
+}, {
+"base": "Object",
+"class": "ObjectsStatesHandler",
+"language": "GDScript",
+"path": "res://src/ObjectStates/ObjectsStatesHandler.gd"
 }, {
 "base": "KinematicEntity",
 "class": "Player",
@@ -163,12 +173,14 @@ _global_script_class_icons={
 "CellOrigo": "",
 "CellReference": "",
 "CommonBasePlayer": "",
+"CommonBasePlayerSkills": "",
 "GDSUtil": "",
 "GDSheets": "",
 "IsometricCamera": "",
 "KinematicEntity": "",
 "Movement": "",
 "NodeHelper": "",
+"ObjectsStatesHandler": "",
 "Player": "",
 "PlayerSkin": "",
 "PlayerStatus": "",
@@ -317,8 +329,7 @@ test={
 3d_physics/layer_1="floor"
 3d_physics/layer_2="non destructible objects"
 3d_physics/layer_3="destructible objects"
-3d_physics/layer_4="team 1"
-3d_physics/layer_5="team 2"
+3d_physics/layer_4="players"
 3d_physics/layer_6="objective objects"
 3d_physics/layer_32="mouse"
 

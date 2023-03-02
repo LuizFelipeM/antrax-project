@@ -4,10 +4,12 @@ class_name SkillContainer
 
 enum CD_TYPE { ALL, SINGLE }
 
+export var can_cast: = true
+
 var is_casting: = false
 var cd_timer: SceneTreeTimer
 var cd_type: int
-var cd_time: float
+var cd_time: float # Must implement a CD reset cost using energy for some skills
 var cancel_cd_time: float
 var charges: int
 var skill_scene: Resource
@@ -17,6 +19,14 @@ var skill_attributes: Dictionary
 func _ready() -> void:
 	yield(state_machine, "ready")
 	state_machine.connect("transitioned", self, "_on_StateMachine_transitioned")
+	if state_machine.player_skills.has(name):
+		set_skill_and_attributes()
+	else:
+		can_cast = false
+
+
+func set_skill_and_attributes() -> void:
+	can_cast = true
 	skill_scene = Skills.get_scene(state_machine.player_skills[name])
 	skill_attributes = Skills.get_attributes(state_machine.player_skills[name])
 	charges = skill_attributes.Charges
@@ -26,7 +36,7 @@ func _ready() -> void:
 
 
 func enter(msg: = {}) -> void:
-	if charges > 0:
+	if charges > 0 and can_cast:
 		state_machine.transition_to(str(name, "/Cast"), msg)
 	else:
 		state_machine.transition_to("Idle")

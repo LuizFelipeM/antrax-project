@@ -7,7 +7,9 @@ onready var _skills: Dictionary = GDSheets.sheet("Skills")
 
 
 func get_attributes(skill_name: String) -> Dictionary:
-	return _skills[skill_name]
+	if _skills.has(skill_name):
+		return _skills[skill_name]
+	return {}
 
 
 func get_scene(skill_name: String) -> Resource:

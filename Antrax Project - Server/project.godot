@@ -69,6 +69,16 @@ _global_script_classes=[ {
 "language": "GDScript",
 "path": "res://helpers/NodeHelper.gd"
 }, {
+"base": "Object",
+"class": "ObjectStates",
+"language": "GDScript",
+"path": "res://src/ObjectStates/ObjectStates.gd"
+}, {
+"base": "Object",
+"class": "ObjectStatesHandler",
+"language": "GDScript",
+"path": "res://src/ObjectStates/ObjectsStatesHandler.gd"
+}, {
 "base": "KinematicBody",
 "class": "Player",
 "language": "GDScript",
@@ -104,7 +114,7 @@ _global_script_classes=[ {
 "language": "GDScript",
 "path": "res://src/Player/Skills/SkillContainer/SkillContainer.gd"
 }, {
-"base": "Node",
+"base": "Object",
 "class": "SkillHandler",
 "language": "GDScript",
 "path": "res://src/Player/Skills/SkillHandler.gd"
@@ -129,7 +139,7 @@ _global_script_classes=[ {
 "language": "GDScript",
 "path": "res://src/Player/Common/StateMachine.gd"
 }, {
-"base": "Node",
+"base": "Object",
 "class": "Teams",
 "language": "GDScript",
 "path": "res://helpers/Teams.gd"
@@ -152,6 +162,8 @@ _global_script_class_icons={
 "GDSUtil": "",
 "GDSheets": "",
 "NodeHelper": "",
+"ObjectStates": "",
+"ObjectStatesHandler": "",
 "Player": "",
 "SheetDataHandler": "",
 "SheetDocumentsHandler": "",

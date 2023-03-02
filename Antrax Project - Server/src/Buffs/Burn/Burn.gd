@@ -9,5 +9,5 @@ func execute(target: Player) -> void:
 
 
 func remove() -> void:
-#	rpc("remove")
+#	rpc("remove") Fix later when having visual effect on clients
 	NodeHelper.safe_queue_free(self)

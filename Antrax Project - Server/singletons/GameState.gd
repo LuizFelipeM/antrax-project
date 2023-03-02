@@ -1,59 +1,50 @@
 extends Node
 
 
-const INTERPOLATION_OFFSET: = 50
+signal round_restarted()
 
-##	Dictionary type: {
-##	!Need to implement the generic GameState using the path instead of player id!
-##		[player id]: {
-##			T: ClientTimestamp (int),
-##			R: RotationDegrees (Vector3)
-##			M: Movement (Vector3)
-##		}
-## 	}
-var _states: = {}
-## Array of states for skill rewind
-var _states_buffer: = []
+var max_rounds: = 5
+var min_rounds_to_win_a_match: = 3
+var rounds_won: = { 1: 0, 2: 0 }
 
 
-func _ready() -> void:
-	set_physics_process(false)
-	Network.connect("match_started", self, "_on_match_started")
-	Network.connect("player_disconnected", self, "_on_player_disconnected")
+func change_min_max_rounds(min_rounds: int, max_rounds: int) -> void:
+	if max_rounds > 0:
+		self.max_rounds = max_rounds
+	if min_rounds > 0:
+		min_rounds_to_win_a_match = min_rounds
 
 
-func _physics_process(delta: float) -> void:
-	var update_states: = {
-		T = OS.get_system_time_msecs()
-	}
-	for path in _states.keys():
-		var node: = get_node_or_null(path)
-		if node != null:
-			var state: Dictionary = get_state(path)
-			update_states[path] = node.physics_process(delta, state)
-	_states_buffer.append(_states.duplicate(true))
-	while _states_buffer.size() > 3:
-		_states_buffer.remove(0)
-	rpc_unreliable("update", update_states)
+func round_win(team: int) -> void:
+	if team == 1 or team == 2:
+		rounds_won[team] += 1
+	
+	var winner: = get_winner_team()
+	if winner != 0:
+		end_match(winner)
+	
+	rset("rounds_won", rounds_won)
+	emit_signal("round_restarted")
 
 
-func _on_match_started() -> void:
-	set_physics_process(true)
+func reset_rounds() -> void:
+	rounds_won = { 1: 0, 2: 0 }
+	rset("rounds_won", rounds_won)
 
 
-func _on_player_disconnected(id: int) -> void:
-	_states.erase(id)
+func restart_round() -> void:
+	emit_signal("round_restarted")
 
 
-func has_state(node_path: String) -> bool:
-	return _states.has(node_path)
+func get_winner_team() -> int:
+	var winner_team: int = 0
+	for team in rounds_won.keys():
+		if rounds_won[team] > min_rounds_to_win_a_match:
+			winner_team = team
+			break
+	return winner_team
 
 
-func set_state(node: Node, state: Dictionary) -> void:
-	var path: = str(node.get_path())
-	if not has_state(path) or get_state(path).T < state.T:
-		_states[path] = state
-
-
-func get_state(node_path: String) -> Dictionary:
-	return _states[node_path]
+func end_match(winner: int) -> void:
+#	Implement the win/lose call to both teams
+	pass

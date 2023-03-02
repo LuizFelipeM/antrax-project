@@ -3,15 +3,13 @@ extends Area
 
 const DURATION: = 0.13
 
-var caster: Node
-
 
 func execute(references: Dictionary) -> void:
 	name = references.skill_name
 	transform = references.transform
 
 
-func cancel() -> void:
+func _on_DurationTimer_timeout() -> void:
 	remove()
 
 
