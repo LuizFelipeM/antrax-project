@@ -6,12 +6,12 @@ func _ready() -> void:
 
 
 func execute(name: String, transform: Transform) -> void:
-	self.transform = transform
 	self.name = name
-
-
-sync func update(transform: Transform) -> void:
 	self.transform = transform
+
+
+func update(origin: Vector3) -> void:
+	transform.origin = origin
 
 
 sync func remove() -> void:

@@ -1,65 +1,18 @@
 extends Area
 
 
-const AFFECT_ENEMY_LIST: = [Teams.ENEMY, Teams.BOTH]
-const AFFECT_ALLY_LIST: = [Teams.ALLY, Teams.BOTH]
 const DURATION: = 0.13
 
-var caster: Node
 
-
-func execute(references: Dictionary, player: KinematicBody) -> void:
-	caster = player
+func execute(references: Dictionary) -> void:
 	name = references.skill_name
 	transform = references.transform
-	_start_duration_timer()
-
-
-func get_attributes() -> Dictionary:
-	return Skills.get_attributes("Punch")
-
-
-func cancel() -> void:
-	_remove()
-
-
-func _start_duration_timer() -> void:
-	NodeHelper.create_timer(DURATION, self)\
-		.connect("timeout", self, '_on_DurationTimer_timeout')
 
 
 func _on_DurationTimer_timeout() -> void:
-	_remove()
+	remove()
 
 
-func _on_Punch_body_entered(body: Node) -> void:
-	var attributes: = get_attributes()
-	var gain_energy: = false
-	
-	if body != null and body is Player:
-		if (
-			Teams[attributes.Team] in AFFECT_ENEMY_LIST and
-			body != caster and
-			_get_team(caster).name != _get_team(body).name
-		):
-			gain_energy = true
-			body.change_health(-attributes.Damage)
-		
-		if (
-			Teams[attributes.Team] in AFFECT_ALLY_LIST and
-			_get_team(caster).name == _get_team(body).name
-		):
-			gain_energy = true
-			body.change_health(attributes.Heal)
-	
-	if gain_energy:
-		caster.change_energy(attributes.EnergyGain)
-
-
-func _get_team(body: Node) -> Dictionary:
-	return Teams.PROPS.TEAM_1 if body.is_in_group(Teams.PROPS.TEAM_1.name) else Teams.PROPS.TEAM_2
-
-
-func _remove() -> void:
+func remove() -> void:
 	rpc("remove")
 	NodeHelper.safe_queue_free(self)

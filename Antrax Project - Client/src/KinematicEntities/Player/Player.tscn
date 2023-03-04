@@ -21,14 +21,14 @@ extents = Vector3( 0.24, 0.24, 0.9 )
 size = Vector3( 0.2, 0.2, 0.001 )
 
 [node name="Player" type="KinematicBody"]
-collision_layer = 0
-collision_mask = 31
+collision_layer = 8
+collision_mask = 15
 script = ExtResource( 8 )
 
 [node name="Name" type="Label3D" parent="."]
 transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0 )
 billboard = 1
-text = "Test"
+text = "Player Name"
 font = ExtResource( 3 )
 
 [node name="VisibilityRange" type="Area" parent="."]

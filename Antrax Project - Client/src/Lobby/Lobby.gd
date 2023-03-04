@@ -10,6 +10,8 @@ onready var waiting_room: = $WaitingRoom
 func _ready() -> void:
 	Network.connect("successfuly_connected_to_server", self, "_on_successfuly_connected_to_server")
 	Network.connect("match_started", self, "_on_match_started")
+	GameState.connect("match_ended", self, "_on_match_ended")
+	
 	player_name.text = Save.data.playerName
 	selected_IP.text = Network.selected_IP
 	selected_port.text = str(Network.selected_port)
@@ -31,4 +33,10 @@ func _on_NameInput_text_changed(new_text: String) -> void:
 
 
 func _on_match_started() -> void:
-	NodeHelper.safe_queue_free(self)
+	hide()
+	waiting_room.hide()
+
+
+func _on_match_ended() -> void:
+	show()
+	waiting_room.popup()

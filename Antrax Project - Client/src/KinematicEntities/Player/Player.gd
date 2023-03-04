@@ -39,10 +39,10 @@ func _toggle_entities_visibility() -> void:
 	for entity in _visible_entities:
 		var space_state: = get_world().get_direct_space_state()
 		var ray_intersection: = space_state.intersect_ray(
-			self.global_transform.origin,
+			global_transform.origin,
 			entity.global_transform.origin,
 			[self],
-			_collision_mask
+			8
 		)
 		
 		if (
@@ -76,26 +76,3 @@ func _on_VisibilityRange_body_exited(body: Node) -> void:
 	if body is KinematicBody and body != self:
 		_visible_entities.erase(body)
 		_visiblity(body, false)
-
-
-func _on_SkillManager_cast_canceled() -> void:
-	_movement.slow = 0
-	# XISTO Fix this call
-	_status.cast_canceled()
-
-
-func _on_cast_started(cast_timer: Timer, slow: float) -> void:
-	_status.change_cast(cast_timer)
-	_movement.slow = slow
-
-
-func _on_cast_ended() -> void:
-	_movement.slow = 0
-
-
-func interrupt() -> void:
-	_movement.slow = 1
-
-
-func resume() -> void:
-	_movement.slow = 0

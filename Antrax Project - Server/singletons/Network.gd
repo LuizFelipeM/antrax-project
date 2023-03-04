@@ -1,6 +1,8 @@
 extends Node
 
 
+signal player_connected(id)
+signal player_disconnected(id)
 signal match_started()
 
 var network: = NetworkedMultiplayerENet.new()
@@ -25,11 +27,13 @@ func start_server() -> void:
 
 func _on_player_connected(id: int) -> void:
 	Console.println(str("[Network] Player ", id, " connected"))
+	emit_signal("player_connected", id)
 
 
 func _on_player_disconnected(id: int) -> void:
 	Console.println(str("[Network] Player ", id, " disconnected"))
 	erase_player_and_update_client(id)
+	emit_signal("player_disconnected", id)
 
 
 func disconnect_player(id: int) -> void:

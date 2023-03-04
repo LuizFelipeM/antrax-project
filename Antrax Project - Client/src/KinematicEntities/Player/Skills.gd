@@ -1,4 +1,4 @@
-extends Spatial
+extends CommonBasePlayerSkills
 
 
 const ACTIONS: = [

@@ -2,5 +2,5 @@ extends CommonBasePlayer
 class_name Movement
 
 
-sync func update(transform: Transform) -> void:
-	pass
+func update(origin: Vector3) -> void:
+	player.global_transform.origin = origin

@@ -9,6 +9,11 @@
 config_version=4
 
 _global_script_classes=[ {
+"base": "Node",
+"class": "BuffHandler",
+"language": "GDScript",
+"path": "res://src/Buffs/BuffHandler.gd"
+}, {
 "base": "Control",
 "class": "Cell",
 "language": "GDScript",
@@ -64,6 +69,16 @@ _global_script_classes=[ {
 "language": "GDScript",
 "path": "res://helpers/NodeHelper.gd"
 }, {
+"base": "Object",
+"class": "ObjectStates",
+"language": "GDScript",
+"path": "res://src/ObjectStates/ObjectStates.gd"
+}, {
+"base": "Object",
+"class": "ObjectStatesHandler",
+"language": "GDScript",
+"path": "res://src/ObjectStates/ObjectsStatesHandler.gd"
+}, {
 "base": "KinematicBody",
 "class": "Player",
 "language": "GDScript",
@@ -97,7 +112,12 @@ _global_script_classes=[ {
 "base": "SkillState",
 "class": "SkillContainer",
 "language": "GDScript",
-"path": "res://src/Player/Skills/SkillContainer/States/SkillContainer.gd"
+"path": "res://src/Player/Skills/SkillContainer/SkillContainer.gd"
+}, {
+"base": "Object",
+"class": "SkillHandler",
+"language": "GDScript",
+"path": "res://src/Player/Skills/SkillHandler.gd"
 }, {
 "base": "State",
 "class": "SkillState",
@@ -119,12 +139,18 @@ _global_script_classes=[ {
 "language": "GDScript",
 "path": "res://src/Player/Common/StateMachine.gd"
 }, {
-"base": "Node",
+"base": "Object",
 "class": "Teams",
 "language": "GDScript",
 "path": "res://helpers/Teams.gd"
+}, {
+"base": "Node",
+"class": "Uuid",
+"language": "GDScript",
+"path": "res://helpers/Uuid.gd"
 } ]
 _global_script_class_icons={
+"BuffHandler": "",
 "Cell": "",
 "CellData": "",
 "CellHeader": "",
@@ -136,6 +162,8 @@ _global_script_class_icons={
 "GDSUtil": "",
 "GDSheets": "",
 "NodeHelper": "",
+"ObjectStates": "",
+"ObjectStatesHandler": "",
 "Player": "",
 "SheetDataHandler": "",
 "SheetDocumentsHandler": "",
@@ -143,11 +171,13 @@ _global_script_class_icons={
 "SheetGridHandler": "",
 "SheetsDataDocument": "",
 "SkillContainer": "",
+"SkillHandler": "",
 "SkillState": "",
 "SkillsStateMachine": "",
 "State": "",
 "StateMachine": "",
-"Teams": ""
+"Teams": "",
+"Uuid": ""
 }
 
 [application]
@@ -158,9 +188,12 @@ config/icon="res://icon.png"
 
 [autoload]
 
+Characters="*res://singletons/Characters.gd"
+Buffs="*res://singletons/Buffs.gd"
 Skills="*res://singletons/Skills.gd"
 Console="*res://singletons/Console.gd"
 Network="*res://singletons/Network.gd"
+GameState="*res://singletons/GameState.gd"
 
 [editor_plugins]
 
@@ -183,6 +216,7 @@ theme/custom_font="res://assets/fonts/DefaultFont.tres"
 
 [physics]
 
+common/physics_fps=30
 common/enable_pause_aware_picking=true
 
 [rendering]

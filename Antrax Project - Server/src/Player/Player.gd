@@ -4,9 +4,14 @@ class_name Player
 
 onready var player_status: = $PlayerStatus
 onready var skills: = $Skills
+onready var buffs: = $Buffs
+onready var movement: = $Movement
+onready var input_object_states: = ObjectStates.new(self)
 
 var id: int
 var character: String
+# The output object states send for clients
+var object_states: ObjectStates
 
 
 func _ready() -> void:
@@ -18,11 +23,26 @@ func _set_layer() -> void:
 	set_collision_layer_bit(team.collision_layer, true)
 
 
-func change_health(health_value: float) -> void:
-	player_status.change_health(health_value)
-	Console.println(str("[Player] change_health - health_value ", health_value))
+func deal_damage(value: float) -> void:
+	if value > 0:
+		var health_calc: float = buffs.on_damage_received(value)
+		player_status.change_health(-health_calc)
+
+
+func heal(value: float) -> void:
+	if value > 0:
+		var health_calc: float = buffs.on_damage_received(value)
+		player_status.change_health(health_calc)
 
 
 func change_energy(energy_value: float) -> void:
 	player_status.change_energy(energy_value)
-	Console.println(str("[Player] change_energy - energy_value ", energy_value))
+
+
+func add_buff(buff: Node) -> void:
+	buffs.add_child(buff)
+
+
+func remove() -> void:
+	rpc("remove")
+	NodeHelper.safe_queue_free(self)
