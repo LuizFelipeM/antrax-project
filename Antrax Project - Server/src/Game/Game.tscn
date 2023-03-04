@@ -10,8 +10,8 @@ script = ExtResource( 4 )
 
 [node name="Players" type="Node" parent="."]
 script = ExtResource( 3 )
-team_1_spawn_path = NodePath("../Map/Team1Spawn")
-team_2_spawn_path = NodePath("../Map/Team2Spawn")
+team_1_spawn_path = NodePath("../Map/Team1Spawn/SpawnPoint")
+team_2_spawn_path = NodePath("../Map/Team2Spawn/SpawnPoint")
 
 [node name="Bomb" parent="." instance=ExtResource( 1 )]
 

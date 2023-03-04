@@ -13,7 +13,7 @@ onready var objects_states_handler: = ObjectStatesHandler.new(self)
 
 func _ready() -> void:
 	Network.connect("player_disconnected", self, "_on_player_disconnected")
-	GameState.connect("round_restarted", self, "_on_round_started")
+	GameState.connect("round_ended", self, "_on_round_ended")
 
 
 func _physics_process(delta: float) -> void:
@@ -44,7 +44,7 @@ func _on_player_disconnected(id: int) -> void:
 	get_node(str(id)).remove()
 
 
-func _on_round_started() -> void:
+func _on_round_ended() -> void:
 	for player in get_children():
 		set_player_team_position(player)
 

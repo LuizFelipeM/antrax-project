@@ -7,9 +7,11 @@ const commands: = {
 	get_all_players = [],
 	start_match = [],
 	reload_skills = [],
-	round_win = [TYPE_INT],
+	end_round = [TYPE_INT],
 	reset_rounds = [],
-	change_min_max_rounds = [TYPE_INT, TYPE_INT]
+	start_round = [],
+	change_min_max_rounds = [TYPE_INT, TYPE_INT],
+	set_round_duration = [TYPE_REAL]
 }
 
 
@@ -38,11 +40,11 @@ func reload_skills() -> String:
 	return "[Command] Reloaded skill attributes"
 
 
-func round_win(team: int) -> String:
-	if team < 1 and team > 2:
+func end_round(winner_team: int) -> String:
+	if winner_team < 1 and winner_team > 2:
 		return "[Command] Invalid team"
 	
-	GameState.round_win(team)
+	GameState.end_round(winner_team)
 	return str(
 		"[Command] Success current rounds won Team 1 = ",
 		GameState.rounds_won[1],
@@ -56,6 +58,16 @@ func reset_rounds() -> String:
 	return "[Command] Rounds has been reseted"
 
 
+func start_round() -> String:
+	GameState.start_round()
+	return "[Command] Round started"
+
+
 func change_min_max_rounds(min_rounds: int, max_rounds: int) -> String:
 	GameState.change_min_max_rounds(min_rounds, max_rounds)
 	return "[Command] Min/Max rounds changed"
+
+
+func set_round_duration(time_in_minutes: float) -> String:
+	GameState.set_round_duration(time_in_minutes)
+	return "[Command] Round duration set"
