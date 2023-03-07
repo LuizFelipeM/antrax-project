@@ -14,7 +14,7 @@ func get_data() -> Dictionary:
 	var file: = File.new()
 	
 	if not file.file_exists(SAVEGAME_PATH):
-		data = { playerName = "Undefined", playerTeam = 1 }
+		data = { playerName = "Undefined", team = 1 }
 		save_game()
 	
 	file.open(SAVEGAME_PATH, File.READ)

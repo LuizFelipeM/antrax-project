@@ -211,6 +211,7 @@ Network="*res://singletons/Network.gd"
 Mouse="*res://singletons/Mouse.gd"
 Skills="*res://singletons/Skills.gd"
 GameState="*res://singletons/GameState.gd"
+Characters="*res://singletons/Characters.gd"
 
 [debug]
 

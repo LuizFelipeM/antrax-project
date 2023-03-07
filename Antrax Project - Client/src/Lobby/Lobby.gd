@@ -9,7 +9,7 @@ onready var waiting_room: = $WaitingRoom
 
 func _ready() -> void:
 	Network.connect("successfuly_connected_to_server", self, "_on_successfuly_connected_to_server")
-	Network.connect("match_started", self, "_on_match_started")
+	GameState.connect("match_started", self, "_on_match_started")
 	GameState.connect("match_ended", self, "_on_match_ended")
 	
 	player_name.text = Save.data.playerName

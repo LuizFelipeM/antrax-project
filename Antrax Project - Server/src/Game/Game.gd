@@ -6,7 +6,7 @@ onready var objective_start: Position3D = $Map/ObjectiveStart
 
 
 func _ready() -> void:
-	Network.connect("match_started", self, "_on_round_started")
+	GameState.connect("match_started", self, "_on_round_started")
 	GameState.connect("round_started", self, "_on_round_started")
 
 

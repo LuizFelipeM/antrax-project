@@ -8,18 +8,41 @@ onready var states_handler: = ObjectsStatesHandler.new()
 
 
 func _ready() -> void:
-	rpc_id(NetworkedMultiplayerENet.TARGET_PEER_SERVER, "spawn_players", Network.own_player_id)
+	GameState.connect("match_ended", self, "_on_match_ended")
+#	GameState.connect("match_started", self, "_on_match_started")
 
 
-sync func spawn_players(id: int, transform: Transform) -> void:
-	var player: KinematicEntity = (PLAYER if id == Network.own_player_id else PUPPET_PLAYER).instance()
-	var team: int = Network.players[id].playerTeam
-	
-	player.name = str(id)
-	add_child(player)
-	player.set_network_master(id)
-	player.add_to_group(str("team_", team))
-	player.global_transform = transform
+#func _on_match_started() -> void:
+#	rpc_id(NetworkedMultiplayerENet.TARGET_PEER_SERVER, "spawn_players", Network.own_player_id)
+
+
+#sync func spawn_players(id: int, transform: Transform) -> void:
+#	var player: KinematicEntity = (PLAYER if id == Network.own_player_id else PUPPET_PLAYER).instance()
+#	var team: int = Network.players[id].playerTeam
+#
+#	player.name = str(id)
+#	add_child(player)
+#	player.set_network_master(id)
+#	player.add_to_group(str("team_", team))
+#	player.global_transform = transform
+
+
+sync func spawn_players(players_initial_transform: Dictionary) -> void:
+	for id in GameState.players.keys():
+		var player_data: Dictionary = GameState.players[id]
+		var player: KinematicEntity = (PLAYER if id == Network.own_player_id else PUPPET_PLAYER).instance()
+		var team: int = player_data.team
+
+		player.name = str(id)
+		add_child(player)
+		player.set_network_master(id)
+		player.add_to_group(str("team_", team))
+		player.global_transform = players_initial_transform[id]
+
+
+func _on_match_ended() -> void:
+	for player in get_children():
+		NodeHelper.safe_queue_free(player)
 
 
 sync func update(states: Dictionary) -> void:

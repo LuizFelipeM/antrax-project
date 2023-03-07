@@ -92,6 +92,16 @@ text = "Iniciar"
 [node name="WaitingRoom" parent="." instance=ExtResource( 2 )]
 visible = false
 
+[node name="VBoxContainer" parent="WaitingRoom/PanelContainer/CenterContainer" index="0"]
+margin_top = 329.0
+margin_bottom = 391.0
+
+[node name="PlayersList" parent="WaitingRoom/PanelContainer/CenterContainer/VBoxContainer/Teams/Team1" index="1"]
+items = [ "Player 1", null, false, "Player 2", null, false, "Player 3", null, false ]
+
+[node name="PlayersList" parent="WaitingRoom/PanelContainer/CenterContainer/VBoxContainer/Teams/Team2" index="1"]
+items = [ "Player 1", null, false, "Player 2", null, false, "Player 3", null, false ]
+
 [connection signal="text_changed" from="PanelContainer/CenterContainer/VBoxContainer/GridContainer/NameInput" to="." method="_on_NameInput_text_changed"]
 [connection signal="pressed" from="PanelContainer/CenterContainer/VBoxContainer/Join" to="." method="_on_Join_pressed"]
 

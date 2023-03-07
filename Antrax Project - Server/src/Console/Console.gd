@@ -85,8 +85,8 @@ func _on_ViewMapButton_pressed() -> void:
 
 
 func _on_StartMatchButton_pressed() -> void:
-	if Network.ready_players.size() < Network.players.size():
+	if GameState.ready_players.size() == 0:
 		Console.println("[Console] Players not ready")
 	
-	Network.start_match()
+	GameState.start_match()
 	Console.println("[Command] Match started")

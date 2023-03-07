@@ -13,6 +13,8 @@ onready var objects_states_handler: = ObjectStatesHandler.new(self)
 
 func _ready() -> void:
 	Network.connect("player_disconnected", self, "_on_player_disconnected")
+	GameState.connect("match_started", self, "_on_match_started")
+	GameState.connect("match_ended", self, "_on_match_ended")
 	GameState.connect("round_ended", self, "_on_round_ended")
 
 
@@ -25,7 +27,7 @@ func _physics_process(delta: float) -> void:
 #remote func spawn_players(id: int, character: String) -> void:
 remote func spawn_players(id: int) -> void:
 	var player: Player = PLAYER.instance()
-	var team: int = Network.players[id].playerTeam
+	var team: int = Network.players[id].team
 	
 	player.name = str(id)
 	player.id = id
@@ -41,7 +43,35 @@ remote func spawn_players(id: int) -> void:
 
 
 func _on_player_disconnected(id: int) -> void:
-	get_node(str(id)).remove()
+	var node: = get_node_or_null(str(id))
+	if node != null:
+		node.remove()
+
+
+func _on_match_started() -> void:
+	var players_initial_transform: = {}
+	for id in GameState.players.keys():
+		var player_data: Dictionary = GameState.players[id]
+		var player: Player = PLAYER.instance()
+		var team: int = player_data.team
+		
+		player.name = str(id)
+		player.id = id
+		player.character = player_data.character
+		player.object_states = objects_states_handler.generate(player)
+		add_child(player)
+		player.add_to_group(str("team_", team))
+		player.skills.state_machine.player_skills.DeployDefuse = "Deploy" if team == 1 else "Defuse"
+		player.skills.state_machine.get_node("DeployDefuse").set_skill_and_attributes()
+		set_player_team_position(player)
+		players_initial_transform[id] = player.global_transform
+	rpc("spawn_players", players_initial_transform)
+
+
+func _on_match_ended() -> void:
+	for player in get_children():
+		if player is Player:
+			player.remove()
 
 
 func _on_round_ended() -> void:

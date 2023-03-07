@@ -1,0 +1,24 @@
+[gd_resource type="Resource" load_steps=2 format=2]
+
+[ext_resource path="res://addons/gd-sheets/data_document.gd" type="Script" id=1]
+
+[resource]
+script = ExtResource( 1 )
+data = [ [ "", "Tank", "Ranged", "Assassin", "Support", "Fighter" ] ]
+hash_map = {
+"Assassin": {
+},
+"Fighter": {
+},
+"Ranged": {
+},
+"Support": {
+},
+"Tank": {
+}
+}
+header_sizes = [ null, null ]
+id_sizes = [ null, 69.0, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ]
+columns = 2
+rows = 21
+is_dirty = false

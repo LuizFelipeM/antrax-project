@@ -14,7 +14,7 @@ func _ready() -> void:
 
 
 func _set_player_name() -> void:
-	player_name.text = Network.players[int(name)].playerName
+	player_name.text = Network.players[int(name)].name
 
 
 func _set_layer() -> void:

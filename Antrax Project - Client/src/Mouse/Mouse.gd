@@ -9,11 +9,21 @@ onready var custom_cursor_streamtex: StreamTexture = load(custom_cursor_image)
 
 var custom_cursor: = ImageTexture.new()
 
-# Called when the node enters the scene tree for the first time.
+
 func _ready() -> void:
+	GameState.connect("match_started", self, "_on_match_started")
+	GameState.connect("match_ended", self, "_on_match_ended")
+
+
+func _on_match_started() -> void:
 	set_custom_cursor()
-	set_mouse_mode()
+#	set_mouse_mode()
 	reset_mouse_position()
+
+
+func _on_match_ended() -> void:
+	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+	Input.set_custom_mouse_cursor(null)
 
 
 func _input(event: InputEvent) -> void:
@@ -38,9 +48,11 @@ func set_custom_cursor() -> void:
 	
 	Input.set_custom_mouse_cursor(custom_cursor, 0, custom_cursor_size/2)
 
+
 func set_mouse_mode() -> void:
 	if Input.get_mouse_mode() != MOUSE_MODE:
 		Input.set_mouse_mode(MOUSE_MODE)
+
 
 func toggle_mouse_mode() -> void:
 	if Input.get_mouse_mode() == MOUSE_MODE:

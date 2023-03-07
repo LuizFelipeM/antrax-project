@@ -33,9 +33,6 @@ margin_bottom = 163.0
 [node name="TeamLabel" parent="PanelContainer/CenterContainer/VBoxContainer/Teams/Team1/HBoxContainer" index="0"]
 text = "Atacantes"
 
-[node name="PlayersList" parent="PanelContainer/CenterContainer/VBoxContainer/Teams/Team1" index="1"]
-items = [ "Player 1", null, false, "Player 2", null, false, "Player 3", null, false ]
-
 [node name="Team2" parent="PanelContainer/CenterContainer/VBoxContainer/Teams" instance=ExtResource( 1 )]
 margin_left = 208.0
 margin_right = 408.0
@@ -44,15 +41,23 @@ margin_bottom = 163.0
 [node name="TeamLabel" parent="PanelContainer/CenterContainer/VBoxContainer/Teams/Team2/HBoxContainer" index="0"]
 text = "Defensores"
 
-[node name="PlayersList" parent="PanelContainer/CenterContainer/VBoxContainer/Teams/Team2" index="1"]
-items = [ "Player 1", null, false, "Player 2", null, false, "Player 3", null, false ]
-
 [node name="Buttons" type="HBoxContainer" parent="PanelContainer/CenterContainer/VBoxContainer"]
 margin_top = 171.0
 margin_right = 408.0
 margin_bottom = 194.0
 
+[node name="SelectCharacterButton" type="OptionButton" parent="PanelContainer/CenterContainer/VBoxContainer/Buttons"]
+unique_name_in_owner = true
+margin_right = 210.0
+margin_bottom = 23.0
+rect_min_size = Vector2( 210, 23 )
+text = "Ranged"
+items = [ "Tank", null, false, 0, null, "Ranged", null, false, 1, null, "Assassin", null, false, 2, null, "Support", null, false, 3, null, "Fighter", null, false, 4, null ]
+selected = 1
+
 [node name="ReadyButton" type="Button" parent="PanelContainer/CenterContainer/VBoxContainer/Buttons"]
+unique_name_in_owner = true
+margin_left = 218.0
 margin_right = 408.0
 margin_bottom = 23.0
 size_flags_horizontal = 3
@@ -61,7 +66,8 @@ text = "Pronto"
 
 [connection signal="pressed" from="PanelContainer/CenterContainer/VBoxContainer/Teams/Team1/HBoxContainer/EnterButton" to="." method="_on_Team1EnterButton_pressed"]
 [connection signal="pressed" from="PanelContainer/CenterContainer/VBoxContainer/Teams/Team2/HBoxContainer/EnterButton" to="." method="_on_Team2EnterButton_pressed"]
-[connection signal="pressed" from="PanelContainer/CenterContainer/VBoxContainer/Buttons/ReadyButton" to="." method="_on_ReadyButton_pressed"]
+[connection signal="item_selected" from="PanelContainer/CenterContainer/VBoxContainer/Buttons/SelectCharacterButton" to="." method="_on_SelectCharacterButton_item_selected"]
+[connection signal="toggled" from="PanelContainer/CenterContainer/VBoxContainer/Buttons/ReadyButton" to="." method="_on_ReadyButton_toggled"]
 
 [editable path="PanelContainer/CenterContainer/VBoxContainer/Teams/Team1"]
 [editable path="PanelContainer/CenterContainer/VBoxContainer/Teams/Team2"]
