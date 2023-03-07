@@ -17,3 +17,5 @@ script = ExtResource( 2 )
 [node name="Skill4" parent="." instance=ExtResource( 1 )]
 
 [node name="Skill5" parent="." instance=ExtResource( 1 )]
+
+[node name="DeployDefuse" parent="." instance=ExtResource( 1 )]

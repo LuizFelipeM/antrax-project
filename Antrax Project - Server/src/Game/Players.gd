@@ -24,24 +24,6 @@ func _physics_process(delta: float) -> void:
 		rpc_unreliable("update", states)
 
 
-#remote func spawn_players(id: int, character: String) -> void:
-remote func spawn_players(id: int) -> void:
-	var player: Player = PLAYER.instance()
-	var team: int = Network.players[id].team
-	
-	player.name = str(id)
-	player.id = id
-#	player.character = character
-	player.character = "Ranged"
-	player.object_states = objects_states_handler.generate(player)
-	add_child(player)
-	player.add_to_group(str("team_", team))
-	player.skills.state_machine.player_skills.DeployDefuse = "Deploy" if team == 1 else "Defuse"
-	player.skills.state_machine.get_node("DeployDefuse").set_skill_and_attributes()
-	set_player_team_position(player)
-	rpc("spawn_players", id, player.global_transform)
-
-
 func _on_player_disconnected(id: int) -> void:
 	var node: = get_node_or_null(str(id))
 	if node != null:
@@ -62,7 +44,7 @@ func _on_match_started() -> void:
 		add_child(player)
 		player.add_to_group(str("team_", team))
 		player.skills.state_machine.player_skills.DeployDefuse = "Deploy" if team == 1 else "Defuse"
-		player.skills.state_machine.get_node("DeployDefuse").set_skill_and_attributes()
+		player.skills.state_machine.deploy_defuse.set_skill_and_attributes(false)
 		set_player_team_position(player)
 		players_initial_transform[id] = player.global_transform
 	rpc("spawn_players", players_initial_transform)

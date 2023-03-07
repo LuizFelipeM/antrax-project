@@ -9,22 +9,6 @@ onready var states_handler: = ObjectsStatesHandler.new()
 
 func _ready() -> void:
 	GameState.connect("match_ended", self, "_on_match_ended")
-#	GameState.connect("match_started", self, "_on_match_started")
-
-
-#func _on_match_started() -> void:
-#	rpc_id(NetworkedMultiplayerENet.TARGET_PEER_SERVER, "spawn_players", Network.own_player_id)
-
-
-#sync func spawn_players(id: int, transform: Transform) -> void:
-#	var player: KinematicEntity = (PLAYER if id == Network.own_player_id else PUPPET_PLAYER).instance()
-#	var team: int = Network.players[id].playerTeam
-#
-#	player.name = str(id)
-#	add_child(player)
-#	player.set_network_master(id)
-#	player.add_to_group(str("team_", team))
-#	player.global_transform = transform
 
 
 sync func spawn_players(players_initial_transform: Dictionary) -> void:

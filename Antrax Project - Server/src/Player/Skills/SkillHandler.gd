@@ -7,7 +7,7 @@ const AFFECT_ALLY_LIST: = [Teams.ALLY, Teams.BOTH]
 
 var _objects_states_handler: ObjectStatesHandler
 var _caster: Player
-var _skill: CollisionObject
+var _skill: Spatial
 var _attributes: Dictionary
 
 
@@ -34,8 +34,11 @@ func execute(references: Dictionary) -> String:
 
 
 func _start_duration_timer() -> void:
-	_caster.get_tree().create_timer(_skill.DURATION)\
-		.connect("timeout", _skill, "_on_DurationTimer_timeout")
+	if _skill.DURATION > 0:
+		_caster.get_tree().create_timer(_skill.DURATION)\
+			.connect("timeout", _skill, "_on_DurationTimer_timeout")
+	else:
+		_skill._on_DurationTimer_timeout()
 
 
 func _on_Skill_body_entered(target: Node) -> void:

@@ -25,8 +25,8 @@ func _ready() -> void:
 		can_cast = false
 
 
-func set_skill_and_attributes() -> void:
-	can_cast = true
+func set_skill_and_attributes(can_cast_skill: = true) -> void:
+	can_cast = can_cast_skill
 	skill_scene = Skills.get_scene(state_machine.player_skills[name])
 	skill_attributes = Skills.get_attributes(state_machine.player_skills[name])
 	charges = skill_attributes.Charges

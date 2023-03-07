@@ -1,7 +1,6 @@
 extends Node
 
 
-onready var bomb: = $Bomb
 onready var objective_start: Position3D = $Map/ObjectiveStart
 
 
@@ -11,4 +10,6 @@ func _ready() -> void:
 
 
 func _on_round_started() -> void:
-	bomb.global_transform = objective_start.global_transform
+	var bomb: = get_node_or_null("Bomb")
+	if bomb != null:
+		bomb.global_transform = objective_start.global_transform
