@@ -43,24 +43,38 @@ remote func load_stats() -> void:
 
 
 #func change_health(value: int, skill_type: int) -> void:
-# Curves that can be used for armor/skill armor calculation:
-#	f(x) = 2 - (150/(150 - x)) (only if x >= 0 and x <= 150)
-#	f(x) = 35/(35 + x)
 func change_health(command: ChangeHealthCommand) -> void:
 	if not command.can_execute(): return
 	
 	var value_updated: = command.value
 	if command.type == ChangeHealthCommand.TYPE.DAMAGE:
-		var used_armor: = armor.value if command.skill_type == Skills.TYPE.BASIC_ATTACK else skill_armor.value
-		var damage_multiplier: = 35.0 / (35.0 + float(used_armor))
-		var effective_damage: = float(value_updated) * damage_multiplier
-		value_updated = -int(round(effective_damage))
+		value_updated = _calculate_damage(command)
 	
 	health.value += value_updated
 
 
 func change_energy(value: int) -> void:
 	energy.value += value
+
+
+# Curves that can be used for armor/skill armor calculation:
+#	f(x) = 2 - (150/(150 - x)) (only if x >= 0 and x <= 150)
+#	f(x) = 35/(35 + x)
+func _calculate_damage(command: ChangeHealthCommand) -> int:
+	var used_armor: = 0.0
+	var used_pen: = 0.0
+	
+	if command.skill_type == Skills.TYPE.BASIC_ATTACK:
+		used_armor = armor.value
+		used_pen = command.ba_pen
+	else:
+		used_armor = skill_armor.value
+		used_pen = command.skill_pen
+	
+	var effective_armor: = used_armor - used_pen
+	var damage_multiplier: = 35.0 / (35.0 + float(effective_armor))
+	var effective_damage: = float(command.value) * damage_multiplier
+	return -int(round(effective_damage))
 
 
 func _on_Stat_value_changed(value: int, stat_name: String) -> void:
