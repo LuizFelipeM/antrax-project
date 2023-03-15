@@ -4,7 +4,7 @@
 [ext_resource path="res://src/IsometricCamera/IsometricCamera.tscn" type="PackedScene" id=2]
 [ext_resource path="res://assets/fonts/TitleFont.tres" type="DynamicFont" id=3]
 [ext_resource path="res://assets/3d/materials/basic_blue.tres" type="Material" id=4]
-[ext_resource path="res://src/KinematicEntities/Common/PlayerStatus.gd" type="Script" id=5]
+[ext_resource path="res://src/KinematicEntities/Common/Stats.gd" type="Script" id=5]
 [ext_resource path="res://src/PlayerSkins/Fighter/Fighter.tscn" type="PackedScene" id=6]
 [ext_resource path="res://src/Status/Status.tscn" type="PackedScene" id=7]
 [ext_resource path="res://src/KinematicEntities/Player/Player.gd" type="Script" id=8]
@@ -70,7 +70,7 @@ script = ExtResource( 1 )
 [node name="StateMachine" parent="Skills" instance=ExtResource( 9 )]
 player_path = NodePath("../..")
 
-[node name="PlayerStatus" type="Node" parent="."]
+[node name="Stats" type="Node" parent="."]
 script = ExtResource( 5 )
 
 [node name="Movement" type="Node" parent="."]

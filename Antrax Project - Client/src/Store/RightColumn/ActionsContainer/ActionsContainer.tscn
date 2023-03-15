@@ -1,0 +1,46 @@
+[gd_scene format=2]
+
+[node name="ActionsContainer" type="VBoxContainer"]
+margin_top = 497.0
+margin_right = 450.0
+margin_bottom = 576.0
+size_flags_horizontal = 3
+alignment = 1
+
+[node name="CurrentGold" type="HBoxContainer" parent="."]
+margin_right = 450.0
+margin_bottom = 21.0
+
+[node name="Label" type="Label" parent="CurrentGold"]
+margin_right = 78.0
+margin_bottom = 21.0
+text = "Curent G:"
+
+[node name="Value" type="Label" parent="CurrentGold"]
+margin_left = 86.0
+margin_right = 97.0
+margin_bottom = 21.0
+text = "0"
+
+[node name="Buttons" type="HBoxContainer" parent="."]
+margin_top = 29.0
+margin_right = 450.0
+margin_bottom = 79.0
+
+[node name="UndoButton" type="Button" parent="Buttons"]
+margin_right = 221.0
+margin_bottom = 50.0
+rect_min_size = Vector2( 0, 50 )
+size_flags_horizontal = 3
+size_flags_vertical = 4
+text = "Desfazer"
+icon_align = 1
+
+[node name="BuyAndSellButton" type="Button" parent="Buttons"]
+margin_left = 229.0
+margin_right = 450.0
+margin_bottom = 50.0
+rect_min_size = Vector2( 0, 50 )
+size_flags_horizontal = 3
+size_flags_vertical = 4
+text = "Comprar"

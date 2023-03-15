@@ -1,6 +1,6 @@
 [gd_scene load_steps=5 format=2]
 
-[ext_resource path="res://src/Map/Bomb/Bomb.tscn" type="PackedScene" id=1]
+[ext_resource path="res://src/Bombs/WorldBomb/Bomb.tscn" type="PackedScene" id=1]
 [ext_resource path="res://src/Map/Map.tscn" type="PackedScene" id=2]
 [ext_resource path="res://src/Game/Players.gd" type="Script" id=3]
 [ext_resource path="res://src/Game/Game.gd" type="Script" id=4]
@@ -14,8 +14,10 @@ team_1_spawn_path = NodePath("../Map/Team1Spawn/SpawnPoint")
 team_2_spawn_path = NodePath("../Map/Team2Spawn/SpawnPoint")
 
 [node name="Bomb" parent="." instance=ExtResource( 1 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 23, 3, 0 )
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 23, 2, 0 )
 
 [node name="Map" parent="." instance=ExtResource( 2 )]
+
+[node name="Store" type="Node" parent="."]
 
 [editable path="Map"]

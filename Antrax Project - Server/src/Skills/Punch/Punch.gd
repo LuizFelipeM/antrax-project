@@ -4,9 +4,9 @@ extends Area
 const DURATION: = 0.13
 
 
-func execute(references: Dictionary) -> void:
-	name = references.skill_name
-	transform = references.transform
+func execute(command: ExecuteSkillCommand) -> void:
+	name = command.skill_name
+	transform = command.transform
 
 
 func _on_DurationTimer_timeout() -> void:

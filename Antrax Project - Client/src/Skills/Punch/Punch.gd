@@ -1,9 +1,9 @@
 extends Spatial
 
 
-func execute(name: String, transform: Transform) -> void:
-	self.name = name
-	self.transform = transform
+func execute(command: ExecuteSkillCommand) -> void:
+	self.name = command.name
+	self.transform = command.transform
 
 
 sync func remove() -> void:

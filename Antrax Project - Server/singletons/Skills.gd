@@ -1,6 +1,8 @@
 extends Node
 
 
+enum TYPE { BASIC_ATTACK, SKILL }
+
 signal attributes_reloaded()
 
 onready var _skills: Dictionary = GDSheets.sheet("Skills")

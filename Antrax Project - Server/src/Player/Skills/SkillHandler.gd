@@ -9,22 +9,31 @@ var _objects_states_handler: ObjectStatesHandler
 var _caster: Player
 var _skill: Spatial
 var _attributes: Dictionary
+var _skill_type: int
 
 
-func _init(objects_states_handler: ObjectStatesHandler, caster: Player, scene: Resource, attributes: Dictionary) -> void:
+func _init(
+	objects_states_handler: ObjectStatesHandler,
+	caster: Player,
+	scene: Resource,
+	attributes: Dictionary,
+	skill_type: int
+) -> void:
 	_objects_states_handler = objects_states_handler
 	_caster = caster
 	_skill = scene.instance()
 	_attributes = attributes
+	_skill_type = skill_type
 
 
-func execute(references: Dictionary) -> String:
+func execute(command: ExecuteSkillCommand) -> String:
 	var skill_name = Uuid.v4()
 	
-	references.caster = _caster
-	references.skill_name = skill_name
-	references.object_states = _objects_states_handler.generate(_skill)
-	_skill.execute(references)
+	command.caster = _caster
+	command.skill_name = skill_name
+	command.object_states = _objects_states_handler.generate(_skill)
+	
+	_skill.execute(command)
 	if _skill is CollisionObject:
 		_skill.connect("body_entered", self, "_on_Skill_body_entered")
 	_caster.skills.add_child(_skill)
@@ -47,11 +56,27 @@ func _on_Skill_body_entered(target: Node) -> void:
 	if target != null and target is Player:
 		if _can_apply_damage(target):
 			gain_energy = true
-			target.deal_damage(_attributes.Damage)
+#			target.take_damage(_attributes.Damage, _skill_type)
+			target.change_health(
+				ChangeHealthCommand.new(
+					ChangeHealthCommand.TYPE.DAMAGE,
+					_skill_type,
+					_attributes.Damage,
+					_caster.stats.ba_pen.value,
+					_caster.stats.skill_pen.value
+				)
+			)
 		
 		if _can_apply_heal(target):
 			gain_energy = true
-			target.heal(_attributes.Heal)
+#			target.heal(_attributes.Heal)
+			target.change_health(
+				ChangeHealthCommand.new(
+					ChangeHealthCommand.TYPE.HEAL,
+					_skill_type,
+					_attributes.Heal
+				)
+			)
 		
 		if _can_apply_buff(target):
 			BuffHandler.new(target, _attributes.Buff)

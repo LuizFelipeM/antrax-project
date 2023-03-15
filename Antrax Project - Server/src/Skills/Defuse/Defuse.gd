@@ -1,15 +1,15 @@
 extends Spatial
 
 
-const BOMB: = preload("res://src/Map/Bomb/Bomb.tscn")
+const BOMB: = preload("res://src/Bombs/WorldBomb/Bomb.tscn")
 const DURATION: = 0
 
 var caster: Player
 
 
-func execute(references: Dictionary) -> void:
-	name = references.skill_name
-	caster = references.caster
+func execute(command: ExecuteSkillCommand) -> void:
+	name = command.skill_name
+	caster = command.caster
 
 
 func _on_DurationTimer_timeout() -> void:
@@ -17,14 +17,11 @@ func _on_DurationTimer_timeout() -> void:
 	remove()
 
 
-func remove() -> void:
-#	rpc("remove")
-	NodeHelper.safe_queue_free(self)
-
-
 func win_round() -> void:
-	var instance: RigidBody = BOMB.instance()
-	var game: = get_node("/root/Main/Game")
-	instance.global_transform = game.objective_start.global_transform
-	game.add_child(instance)
+	get_tree().get_root().get_node("Main/Game").spawn_bomb()
 	GameState.end_round(2)
+
+
+func remove() -> void:
+	rpc("remove")
+	NodeHelper.safe_queue_free(self)

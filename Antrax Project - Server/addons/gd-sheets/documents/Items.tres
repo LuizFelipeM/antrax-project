@@ -1,0 +1,65 @@
+[gd_resource type="Resource" load_steps=2 format=2]
+
+[ext_resource path="res://addons/gd-sheets/data_document.gd" type="Script" id=1]
+
+[resource]
+script = ExtResource( 1 )
+data = [ [ "", "bork", "btsw", "malm", "sans" ], [ "Name", "Blade of the Ruined King", "Blood Thirsty Sword", "Malmortious", "Sanguine Sword" ], [ "Health", "0", "0", "25", "10" ], [ "MoveSpeed", "0", "0", "5", "0" ], [ "BASpeed", "0.1", "0", "0", "0.05" ], [ "BADamage", "4", "5", "5", "6" ], [ "SkillDamage", "0", "5", "0", "2" ], [ "BAPen", "5", "0", "0", "0" ], [ "SkillPen", "0", "5", "0", "0" ], [ "Armor", "0", "0", "0", "0" ], [ "SkillArmor", "0", "0", "0", "0" ], [ "Buff", "", "", "" ] ]
+hash_map = {
+"bork": {
+"ABDamage": 4.0,
+"ABPen": 5.0,
+"ABSpeed": 0.1,
+"Armor": 0.0,
+"Buff": "",
+"Health": 0.0,
+"MoveSpeed": 0.0,
+"Name": "Blade of the Ruined King",
+"SkillArmor": 0.0,
+"SkillDamage": 0.0,
+"SkillPen": 0.0
+},
+"btsw": {
+"ABDamage": 5.0,
+"ABPen": 0.0,
+"ABSpeed": 0.0,
+"Armor": 0.0,
+"Buff": "",
+"Health": 0.0,
+"MoveSpeed": 0.0,
+"Name": "Blood Thirsty Sword",
+"SkillArmor": 0.0,
+"SkillDamage": 5.0,
+"SkillPen": 5.0
+},
+"malm": {
+"ABDamage": 5.0,
+"ABPen": 0.0,
+"ABSpeed": 0.0,
+"Armor": 0.0,
+"Buff": "",
+"Health": 25.0,
+"MoveSpeed": 5.0,
+"Name": "Malmortious",
+"SkillArmor": 0.0,
+"SkillDamage": 0.0,
+"SkillPen": 0.0
+},
+"sans": {
+"ABDamage": 6.0,
+"ABPen": 0.0,
+"ABSpeed": 0.05,
+"Armor": 0.0,
+"Health": 10.0,
+"MoveSpeed": 0.0,
+"Name": "Sanguine Sword",
+"SkillArmor": 0.0,
+"SkillDamage": 2.0,
+"SkillPen": 0.0
+}
+}
+header_sizes = [ null, null, null, null, null, null, null, null, null, null, null, 124.0 ]
+id_sizes = [ null, 77.0, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ]
+columns = 12
+rows = 21
+is_dirty = true

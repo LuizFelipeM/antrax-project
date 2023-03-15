@@ -1,6 +1,7 @@
 extends Spatial
 
 
+onready var player: Player = owner
 onready var state_machine: SkillsStateMachine = $StateMachine
 onready var objects_states_handler: = ObjectStatesHandler.new(self)
 
@@ -16,5 +17,9 @@ func _physics_process(delta: float) -> void:
 
 
 remote func cast(action: String) -> void:
-	if action == "Cancel" or state_machine.state.name == "Idle":
+	if action == "Throw":
+		var bomb: RigidBody = player.hold_point.get_node_or_null("Bomb")
+		if bomb != null:
+			bomb.throw(-global_transform.basis.z)
+	elif action == "Cancel" or state_machine.state.name == "Idle":
 		state_machine.transition_to(action)

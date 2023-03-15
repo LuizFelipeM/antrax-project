@@ -2,10 +2,11 @@ extends KinematicBody
 class_name Player
 
 
-onready var player_status: = $PlayerStatus
+onready var stats: = $Stats
 onready var skills: = $Skills
 onready var buffs: = $Buffs
 onready var movement: = $Movement
+onready var hold_point: = $Skin/HoldPoint
 onready var input_object_states: = ObjectStates.new(self)
 
 var id: int
@@ -23,20 +24,24 @@ func _set_layer() -> void:
 	set_collision_layer_bit(team.collision_layer, true)
 
 
-func deal_damage(value: float) -> void:
+func change_health(command: ChangeHealthCommand) -> void:
+	stats.change_health(command)
+
+
+#func take_damage(value: int, skill_type: int) -> void:
+#	if value > 0:
+#		var health_calc: int = buffs.on_damage_received(value)
+#		stats.change_health(-health_calc, skill_type)
+
+
+func heal(value: int) -> void:
 	if value > 0:
-		var health_calc: float = buffs.on_damage_received(value)
-		player_status.change_health(-health_calc)
+		var health_calc: int = buffs.on_damage_received(value)
+		stats.change_health(health_calc)
 
 
-func heal(value: float) -> void:
-	if value > 0:
-		var health_calc: float = buffs.on_damage_received(value)
-		player_status.change_health(health_calc)
-
-
-func change_energy(energy_value: float) -> void:
-	player_status.change_energy(energy_value)
+func change_energy(energy_value: int) -> void:
+	stats.change_energy(energy_value)
 
 
 func add_buff(buff: Node) -> void:

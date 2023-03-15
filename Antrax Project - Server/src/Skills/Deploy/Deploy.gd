@@ -1,7 +1,6 @@
 extends Spatial
 
 
-const BOMB: = preload("res://src/Map/Bomb/Bomb.tscn")
 const DURATION: = 45.0
 
 var caster: Player
@@ -12,11 +11,11 @@ func _ready() -> void:
 	set_as_toplevel(true)
 
 
-func execute(references: Dictionary) -> void:
-	name = references.skill_name
-	caster = references.caster
+func execute(command: ExecuteSkillCommand) -> void:
+	name = command.skill_name
+	caster = command.caster
 	caster.skills.state_machine.deploy_defuse.can_cast = false
-	NodeHelper.safe_queue_free(caster.get_node("Bomb"))
+	caster.hold_point.get_node("Bomb").remove()
 
 
 func _on_DurationTimer_timeout() -> void:
@@ -43,14 +42,11 @@ func toggle_skill(body: Player) -> void:
 	deploy_defuse_skill.can_cast = not deploy_defuse_skill.can_cast
 
 
-func remove() -> void:
-#	rpc("remove")
-	NodeHelper.safe_queue_free(self)
-
-
 func win_round() -> void:
-	var instance: RigidBody = BOMB.instance()
-	var game: = get_node("/root/Main/Game")
-	instance.global_transform = game.objective_start.global_transform
-	game.add_child(instance)
+	get_tree().get_root().get_node("Main/Game").spawn_bomb()
 	GameState.end_round(1)
+
+
+func remove() -> void:
+	rpc("remove")
+	NodeHelper.safe_queue_free(self)

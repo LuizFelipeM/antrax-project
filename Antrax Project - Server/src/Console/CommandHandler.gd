@@ -11,7 +11,8 @@ const commands: = {
 	reset_rounds = [],
 	start_round = [],
 	change_min_max_rounds = [TYPE_INT, TYPE_INT],
-	set_round_duration = [TYPE_REAL]
+	set_round_duration = [TYPE_REAL],
+	change_player_stat = [TYPE_INT, TYPE_STRING, TYPE_INT]
 }
 
 
@@ -71,3 +72,13 @@ func change_min_max_rounds(min_rounds: int, max_rounds: int) -> String:
 func set_round_duration(time_in_minutes: float) -> String:
 	GameState.set_round_duration(time_in_minutes)
 	return "[Command] Round duration set"
+
+
+func change_player_stat(id: int, stat_name: String, value: int) -> String:
+	var players: = get_tree().get_root().get_node("Main/Game/Players")
+	
+	if not players.has_node(str(id)):
+		return str("[Command] Can't find the player with id ", id)
+	
+	players.get_node(str(id)).stats.get(stat_name).value = value
+	return "[Command] Stat updated"

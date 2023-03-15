@@ -5,9 +5,9 @@ func _ready() -> void:
 	set_as_toplevel(true)
 
 
-func execute(name: String, transform: Transform) -> void:
-	self.name = name
-	self.transform = transform
+func execute(command: ExecuteSkillCommand) -> void:
+	self.name = command.name
+	self.transform = command.transform
 
 
 func update(origin: Vector3) -> void:

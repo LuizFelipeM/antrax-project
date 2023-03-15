@@ -16,6 +16,7 @@ script = ExtResource( 3 )
 script = ExtResource( 2 )
 
 [node name="AutoAttack" parent="." instance=ExtResource( 1 )]
+skill_type = 0
 
 [node name="Skill1" parent="." instance=ExtResource( 1 )]
 

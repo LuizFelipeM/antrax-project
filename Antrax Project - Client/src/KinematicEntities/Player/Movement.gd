@@ -11,7 +11,7 @@ func _physics_process(delta: float) -> void:
 	var mouse_coordinates: = Mouse.get_global_position()
 	mouse_coordinates.y = player.global_transform.origin.y
 
-	player._skin.move_direction = mouse_coordinates
+	player.skin.move_direction = mouse_coordinates
 	player.look_at(mouse_coordinates, Vector3.UP)
 	
 	rpc_unreliable_id(

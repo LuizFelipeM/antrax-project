@@ -4,6 +4,7 @@ class_name SkillContainer
 
 enum CD_TYPE { ALL, SINGLE }
 
+export(Skills.TYPE) var skill_type: = Skills.TYPE.SKILL
 export var can_cast: = true
 
 var is_casting: = false
