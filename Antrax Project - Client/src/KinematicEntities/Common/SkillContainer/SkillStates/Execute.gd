@@ -13,9 +13,12 @@ sync func cast_skill(skill_type: String, skill_name: String, origin_transform: T
 
 
 sync func get_transforms() -> void:
+	var mouse_coordinates: = Mouse.get_global_position()
+	mouse_coordinates.y = skill_container.player.global_transform.origin.y
 	rpc_id(
 		NetworkedMultiplayerENet.TARGET_PEER_SERVER,
 		"transforms_callback",
 		skill_container.player.skin.cast_point.transform,
-		skill_container.player.skin.cast_point.global_transform
+		skill_container.player.skin.cast_point.global_transform,
+		mouse_coordinates
 	)

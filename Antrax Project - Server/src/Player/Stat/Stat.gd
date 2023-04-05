@@ -15,9 +15,6 @@ var value: int setget set_value
 var max_value: int setget set_max_value
 var min_value: int
 
-## An Array of Buffs/Debuffs of StatBuff type
-var buffs: = []
-
 
 func _init(min_value: int, value: = 0, max_value: int = 999999) -> void:
 	_initial_min_value = min_value
@@ -41,18 +38,9 @@ func set_max_value(new_max_value: int) -> void:
 
 
 func set_value(new_value: int) -> void:
-	new_value = clamp(new_value, min_value, max_value)
+	new_value = clamp_value(new_value)
 	
 	if new_value == value: return
-	
-	for buff in buffs:
-		new_value = clamp(
-			buff.execute(
-				ExecuteStatBuffCommand.new(new_value, value, min_value, max_value)
-			),
-			min_value,
-			max_value
-		)
 	value = new_value
 	
 	if value == min_value:
@@ -61,6 +49,10 @@ func set_value(new_value: int) -> void:
 		emit_signal("full")
 	
 	emit_signal("value_changed", value)
+
+
+func clamp_value(value: int) -> float:
+	return clamp(value, min_value, max_value)
 
 
 func reset() -> void:
@@ -81,7 +73,3 @@ func to_dictionary() -> Dictionary:
 		max_value = max_value,
 		value = value
 	}
-
-
-func add_buff(buff: StatBuff) -> void:
-	buffs.append(buff)

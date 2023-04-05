@@ -21,6 +21,7 @@ sync func stats_callback(stats_dictionary: Dictionary) -> void:
 
 sync func set_stat(value: int, stat_name: String) -> void:
 	stats[stat_name].value = value
+	print(stat_name, " = ", value)
 	if stat_name == "health":
 #		create_indicator(value)
 		player.status.set_health(value)

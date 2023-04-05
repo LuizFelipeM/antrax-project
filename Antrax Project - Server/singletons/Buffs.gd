@@ -1,15 +1,14 @@
 extends Node
 
 
-enum { P_SECOND, INSTANTLY }
-
 signal attributes_reloaded()
 
 onready var _buffs: Dictionary = GDSheets.sheet("Buffs")
 
 
-func get_buff(buff_name: String) -> Dictionary:
-	return _buffs[buff_name]
+func get_buff(id: String) -> Buff:
+	if not _buffs.has(id): return null
+	return Buff.new(id, _buffs[id])
 
 
 func get_scene(buff_name: String) -> Resource:

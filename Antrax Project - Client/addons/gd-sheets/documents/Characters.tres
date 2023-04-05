@@ -17,7 +17,7 @@ hash_map = {
 "Tank": {
 }
 }
-header_sizes = [ null, null ]
+header_sizes = [ null, 157.0 ]
 id_sizes = [ null, 69.0, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ]
 columns = 2
 rows = 21

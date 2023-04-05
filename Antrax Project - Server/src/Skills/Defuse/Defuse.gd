@@ -7,9 +7,9 @@ const DURATION: = 0
 var caster: Player
 
 
-func execute(command: ExecuteSkillCommand) -> void:
-	name = command.skill_name
-	caster = command.caster
+func execute(dto: ExecuteSkillDto) -> void:
+	name = dto.skill_name
+	caster = dto.caster
 
 
 func _on_DurationTimer_timeout() -> void:

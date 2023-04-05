@@ -1,13 +1,10 @@
 extends Node
 
 
-onready var player: KinematicBody = owner
-#onready var move_speed: float = Characters.get_attributes(player.character).MoveSpeed
+onready var player: Player = owner
 
-#var max_speed: = 12.0
 var gravity: = -100.0
 var velocity: = Vector3.ZERO
-#var slow: = 0.0 # Fix later with the buff/debuff system rework
 
 
 remote func update(states: Dictionary) -> void:
@@ -30,11 +27,12 @@ func _physics_process(delta: float) -> void:
 
 func calculate_velocity(delta: float, current_velocity: Vector3, move_direction: Vector3) -> Vector3:
 	var new_velocity: = current_velocity
-
-#	new_velocity = move_direction * move_speed * (1 - slow)
-	new_velocity = move_direction * player.stats.move_speed.value
-#		if velocity_new.length() > max_speed:
-#			velocity_new = velocity_new.normalized() * max_speed
+	
+	var items_move_speed: = 0
+	for item in player.inventory.items:
+		items_move_speed += item.move_speed
+	
+	new_velocity = move_direction * (player.stats.move_speed + items_move_speed)
 	new_velocity.y = current_velocity.y + gravity * delta
 
 	return new_velocity

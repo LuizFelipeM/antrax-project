@@ -1,9 +1,8 @@
 [gd_scene format=2]
 
 [node name="ActionsContainer" type="VBoxContainer"]
-margin_top = 497.0
 margin_right = 450.0
-margin_bottom = 576.0
+margin_bottom = 79.0
 size_flags_horizontal = 3
 alignment = 1
 
@@ -37,6 +36,7 @@ text = "Desfazer"
 icon_align = 1
 
 [node name="BuyAndSellButton" type="Button" parent="Buttons"]
+unique_name_in_owner = true
 margin_left = 229.0
 margin_right = 450.0
 margin_bottom = 50.0

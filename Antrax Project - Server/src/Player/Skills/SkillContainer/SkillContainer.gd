@@ -2,19 +2,14 @@ extends SkillState
 class_name SkillContainer
 
 
-enum CD_TYPE { ALL, SINGLE }
-
-export(Skills.TYPE) var skill_type: = Skills.TYPE.SKILL
+export(SkillType.TYPE) var skill_type: = SkillType.SKILL
 export var can_cast: = true
 
 var is_casting: = false
 var cd_timer: SceneTreeTimer
-var cd_type: int
-var cd_time: float # Must implement a CD reset cost using energy for some skills
-var cancel_cd_time: float
 var charges: int
 var skill_scene: Resource
-var skill_attributes: Dictionary
+var skill: Skill
 
 
 func _ready() -> void:
@@ -29,15 +24,15 @@ func _ready() -> void:
 func set_skill_and_attributes(can_cast_skill: = true) -> void:
 	can_cast = can_cast_skill
 	skill_scene = Skills.get_scene(state_machine.player_skills[name])
-	skill_attributes = Skills.get_attributes(state_machine.player_skills[name])
-	charges = skill_attributes.Charges
-	cd_type = CD_TYPE[skill_attributes.CDType]
-	cd_time = skill_attributes.CD
-	cancel_cd_time = skill_attributes.CancelCD
+	skill = Skills.get_skill(state_machine.player_skills[name])
+	charges = skill.charges
 
 
 func enter(msg: = {}) -> void:
-	if charges > 0 and can_cast:
+	if can_cast and (skill.can_use_energy_cost_cd(player.stats.energy) or charges > 0):
+		if charges == 0:
+			player.change_energy(-skill.energy_cost_cd)
+			energy_cd_reset()
 		state_machine.transition_to(str(name, "/Cast"), msg)
 	else:
 		state_machine.transition_to("Idle")
@@ -52,31 +47,43 @@ func _on_StateMachine_transitioned(state_path: String, state_msg: = {}) -> void:
 			is_casting = true
 		execute_path:
 			is_casting = false
-			start_cooldown(cd_type, cd_time)
+			start_cooldown(skill.type_cd, skill.cd)
 		"Cancel":
 			if is_casting:
 				is_casting = false
-				start_cooldown(CD_TYPE.SINGLE, cancel_cd_time)
+				start_cooldown(CdType.SINGLE, skill.cancel_cd)
 
 
 func start_cooldown(type: int, time_sec: float) -> void:
 	charges -= 1
 	
-	var timer = get_tree().create_timer(time_sec)
+	# Needs improvement, maybe changes to ba_speed works well
+	var timer = get_tree()\
+		.create_timer(time_sec * (1 - MathHelper.increasing_return(
+			player.stats.ba_speed if is_basic_attack() else player.stats.cd_reduction
+		)))
 	timer.connect("timeout", self, "_on_CooldownTimer_timeout", [type])
 	
-	if type == CD_TYPE.ALL:
+	if type == CdType.ALL:
 		if cd_timer != null:
 			cd_timer.disconnect("timeout", self, "_on_CooldownTimer_timeout")
 		cd_timer = timer
 
 
+func energy_cd_reset() -> void:
+	_on_CooldownTimer_timeout(skill.energy_type_cd)
+
+
+func is_basic_attack() -> bool:
+	return skill_type == SkillType.BASIC_ATTACK
+
+
 func _on_CooldownTimer_timeout(type: int) -> void:
 	match type:
-		CD_TYPE.SINGLE:
+		CdType.SINGLE:
 			charges += 1
-		CD_TYPE.ALL:
-			charges = skill_attributes.Charges
+		CdType.ALL:
+			charges = skill.charges
 	
 	if cd_timer != null:
 		cd_timer = null

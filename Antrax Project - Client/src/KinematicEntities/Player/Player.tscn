@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=2]
+[gd_scene load_steps=15 format=2]
 
 [ext_resource path="res://src/KinematicEntities/Player/Skills.gd" type="Script" id=1]
 [ext_resource path="res://src/IsometricCamera/IsometricCamera.tscn" type="PackedScene" id=2]
@@ -9,6 +9,7 @@
 [ext_resource path="res://src/Status/Status.tscn" type="PackedScene" id=7]
 [ext_resource path="res://src/KinematicEntities/Player/Player.gd" type="Script" id=8]
 [ext_resource path="res://src/KinematicEntities/Common/SkillStateMachine/SkillStateMachine.tscn" type="PackedScene" id=9]
+[ext_resource path="res://src/KinematicEntities/Common/Inventory.gd" type="Script" id=10]
 [ext_resource path="res://src/KinematicEntities/Player/Movement.gd" type="Script" id=14]
 
 [sub_resource type="SphereShape" id=3]
@@ -69,6 +70,9 @@ script = ExtResource( 1 )
 
 [node name="StateMachine" parent="Skills" instance=ExtResource( 9 )]
 player_path = NodePath("../..")
+
+[node name="Inventory" type="Node" parent="."]
+script = ExtResource( 10 )
 
 [node name="Stats" type="Node" parent="."]
 script = ExtResource( 5 )

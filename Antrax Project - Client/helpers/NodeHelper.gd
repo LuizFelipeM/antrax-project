@@ -14,3 +14,13 @@ static func create_timer(time: float, body: Node) -> Timer:
 	timer.wait_time = time
 	body.add_child(timer)
 	return timer
+
+
+static func safe_connect(node: Node, signal_name: String, target: Object, method: String, binds: = []) -> void:
+	if not node.is_connected(signal_name, target, method):
+		node.connect(signal_name, target, method, binds)
+
+
+static func safe_disconnect(node: Node, signal_name: String, target: Object, method: String) -> void:
+	if node.is_connected(signal_name, target, method):
+		node.disconnect(signal_name, target, method)

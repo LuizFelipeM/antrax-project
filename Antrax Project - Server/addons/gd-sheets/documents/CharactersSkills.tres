@@ -4,7 +4,7 @@
 
 [resource]
 script = ExtResource( 1 )
-data = [ [ "", "Tank", "Ranged", "Assassin", "Support", "Fighter" ], [ "AutoAttack", "", "Bullet" ], [ "Skill1", "", "Punch" ], [ "Skill2", "", "Punch" ], [ "Skill3", "", "Bullet" ], [ "Skill4", "", "Bullet" ], [ "Skill5", "", "Bullet" ] ]
+data = [ [ "", "Tank", "Ranged", "Assassin", "Support", "Fighter" ], [ "AutoAttack", "", "Bullet" ], [ "Skill1", "", "Punch" ], [ "Skill2", "", "Punch" ], [ "Skill3", "", "Bullet" ], [ "Skill4", "", "Shield" ], [ "Skill5", "", "Bullet" ] ]
 hash_map = {
 "Assassin": {
 },
@@ -27,4 +27,4 @@ header_sizes = [ null, null, null, null, null, null, null ]
 id_sizes = [ null, 65.0, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ]
 columns = 7
 rows = 21
-is_dirty = false
+is_dirty = true

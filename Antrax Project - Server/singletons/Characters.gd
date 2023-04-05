@@ -7,8 +7,9 @@ onready var _character_attributes: Dictionary = GDSheets.sheet("Characters")
 onready var _character_skills: Dictionary = GDSheets.sheet("CharactersSkills")
 
 
-func get_attributes(character: String) -> Dictionary:
-	return _character_attributes[character]
+func get_character(character_id: String) -> Character:
+	if not _character_attributes.has(character_id): return null
+	return Character.new(character_id, _character_attributes[character_id])
 
 
 func get_skills(character: String) -> Dictionary:

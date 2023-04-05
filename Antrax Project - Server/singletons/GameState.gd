@@ -68,7 +68,6 @@ func start_preparation_round() -> void:
 
 func start_round() -> void:
 	Console.println(str("[GameState] Round ", rounds_won[1] + rounds_won[2], "/", max_rounds, " started"))
-	## Using self to get the seconds conversion of round_duration
 	get_tree().create_timer(convert_to_secs(round_duration))\
 		.connect("timeout", self, "_on_RoundTimer_timeout")
 	rpc("start_round", convert_to_secs(round_duration))

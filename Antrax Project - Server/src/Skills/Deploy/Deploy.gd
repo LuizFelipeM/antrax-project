@@ -11,9 +11,9 @@ func _ready() -> void:
 	set_as_toplevel(true)
 
 
-func execute(command: ExecuteSkillCommand) -> void:
-	name = command.skill_name
-	caster = command.caster
+func execute(dto: ExecuteSkillDto) -> void:
+	name = dto.skill_name
+	caster = dto.caster
 	caster.skills.state_machine.deploy_defuse.can_cast = false
 	caster.hold_point.get_node("Bomb").remove()
 

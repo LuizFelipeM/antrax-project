@@ -76,9 +76,13 @@ func set_round_duration(time_in_minutes: float) -> String:
 
 func change_player_stat(id: int, stat_name: String, value: int) -> String:
 	var players: = get_tree().get_root().get_node("Main/Game/Players")
+	var player: = players.get_node_or_null(str(id))
 	
-	if not players.has_node(str(id)):
+	if player == null:
 		return str("[Command] Can't find the player with id ", id)
 	
-	players.get_node(str(id)).stats.get(stat_name).value = value
+	if not stat_name in player._stats:
+		return str("[Command] Can't find the stat with name ", stat_name)
+	
+	player._stats.get(stat_name).value = value
 	return "[Command] Stat updated"

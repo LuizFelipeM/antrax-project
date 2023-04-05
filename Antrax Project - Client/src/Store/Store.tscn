@@ -7,7 +7,6 @@
 [ext_resource path="res://src/Store/Store.gd" type="Script" id=5]
 
 [node name="Store" type="Popup"]
-visible = true
 anchor_right = 1.0
 anchor_bottom = 1.0
 script = ExtResource( 5 )
@@ -78,3 +77,12 @@ margin_right = 450.0
 margin_bottom = 489.0
 
 [node name="ActionsContainer" parent="AspectRatioContainer/MarginContainer/PanelContainer/MarginContainer/HBoxContainer/RightColumn" instance=ExtResource( 3 )]
+margin_top = 497.0
+margin_bottom = 576.0
+
+[connection signal="item_selected" from="AspectRatioContainer/MarginContainer/PanelContainer/MarginContainer/HBoxContainer/LeftColumn/ItemsToBuyContainer" to="." method="_on_ItemsToBuyContainer_item_selected"]
+[connection signal="item_selected" from="AspectRatioContainer/MarginContainer/PanelContainer/MarginContainer/HBoxContainer/LeftColumn/InventoryContainer" to="." method="_on_InventoryContainer_item_selected"]
+[connection signal="pressed" from="AspectRatioContainer/MarginContainer/PanelContainer/MarginContainer/HBoxContainer/RightColumn/ActionsContainer/Buttons/UndoButton" to="." method="_on_UndoButton_pressed"]
+[connection signal="pressed" from="AspectRatioContainer/MarginContainer/PanelContainer/MarginContainer/HBoxContainer/RightColumn/ActionsContainer/Buttons/BuyAndSellButton" to="." method="_on_BuyAndSellButton_pressed"]
+
+[editable path="AspectRatioContainer/MarginContainer/PanelContainer/MarginContainer/HBoxContainer/RightColumn/ActionsContainer"]

@@ -10,8 +10,6 @@ var max_players: = 6
 
 ## Array of player ids
 var connected_players: = []
-#var players: = {}
-#var ready_players: = []
 
 
 func _ready() -> void:
@@ -40,20 +38,3 @@ func _on_player_disconnected(id: int) -> void:
 
 func disconnect_player(id: int) -> void:
 	network.disconnect_peer(id)
-
-
-#func erase_player_and_update_client(id: int) -> void:
-#	players.erase(id)
-#	if ready_players.has(id):
-#		ready_players.erase(id)
-#	update_players_in_client()
-
-
-#remote func send_player_info(id: int, data: Dictionary) -> void:
-#	players[id] = data
-#	update_players_in_client()
-
-
-#func update_players_in_client() -> void:
-#	rset("players", players)
-#	rpc("update_players_info")

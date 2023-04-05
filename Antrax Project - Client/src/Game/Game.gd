@@ -15,7 +15,7 @@ func _ready() -> void:
 
 func _on_match_started() -> void:
 	for child in get_children():
-		if child.has_method("show") and not child.visible:
+		if child.has_method("show") and not child.visible and not child is Popup:
 			child.show()
 
 

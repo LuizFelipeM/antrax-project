@@ -9,10 +9,25 @@
 config_version=4
 
 _global_script_classes=[ {
+"base": "Object",
+"class": "Buff",
+"language": "GDScript",
+"path": "res://generics/Buff.gd"
+}, {
 "base": "Node",
 "class": "BuffHandler",
 "language": "GDScript",
 "path": "res://src/Buffs/BuffHandler.gd"
+}, {
+"base": "Object",
+"class": "BuffType",
+"language": "GDScript",
+"path": "res://generics/Enums/BuffType.gd"
+}, {
+"base": "Object",
+"class": "CdType",
+"language": "GDScript",
+"path": "res://generics/Enums/CdType.gd"
 }, {
 "base": "Control",
 "class": "Cell",
@@ -47,7 +62,12 @@ _global_script_classes=[ {
 "base": "Object",
 "class": "ChangeHealthCommand",
 "language": "GDScript",
-"path": "res://src/Commands/ChangeHealthCommand.gd"
+"path": "res://src/Commands/Health/ChangeHealthCommand.gd"
+}, {
+"base": "Object",
+"class": "Character",
+"language": "GDScript",
+"path": "res://generics/Character.gd"
 }, {
 "base": "Node",
 "class": "CommandHandler",
@@ -59,10 +79,20 @@ _global_script_classes=[ {
 "language": "GDScript",
 "path": "res://src/Console/CommandHistory.gd"
 }, {
-"base": "Object",
-"class": "ExecuteSkillCommand",
+"base": "ChangeHealthCommand",
+"class": "DamageCommand",
 "language": "GDScript",
-"path": "res://src/Commands/ExecuteSkillCommand.gd"
+"path": "res://src/Commands/Health/DamageCommand.gd"
+}, {
+"base": "Object",
+"class": "ExecuteBuffDto",
+"language": "GDScript",
+"path": "res://src/Dtos/ExecuteBuffDto.gd"
+}, {
+"base": "Object",
+"class": "ExecuteSkillDto",
+"language": "GDScript",
+"path": "res://src/Dtos/ExecuteSkillDto.gd"
 }, {
 "base": "Object",
 "class": "ExecuteStatBuffCommand",
@@ -79,7 +109,47 @@ _global_script_classes=[ {
 "language": "GDScript",
 "path": "res://addons/gd-sheets/scripts/GDSheets.gd"
 }, {
-"base": "Node",
+"base": "ChangeHealthCommand",
+"class": "HealCommand",
+"language": "GDScript",
+"path": "res://src/Commands/Health/HealCommand.gd"
+}, {
+"base": "Object",
+"class": "InventoryChangeCommand",
+"language": "GDScript",
+"path": "res://src/Commands/Inventory/InventoryChangeCommand.gd"
+}, {
+"base": "InventoryChangeCommand",
+"class": "InventoryUndoCommand",
+"language": "GDScript",
+"path": "res://src/Commands/Inventory/InventoryUndoCommand.gd"
+}, {
+"base": "Object",
+"class": "Item",
+"language": "GDScript",
+"path": "res://generics/Item.gd"
+}, {
+"base": "ItemCommand",
+"class": "ItemBuyCommand",
+"language": "GDScript",
+"path": "res://src/Commands/Item/ItemBuyCommand.gd"
+}, {
+"base": "InventoryChangeCommand",
+"class": "ItemCommand",
+"language": "GDScript",
+"path": "res://src/Commands/Item/ItemCommand.gd"
+}, {
+"base": "ItemCommand",
+"class": "ItemSellCommand",
+"language": "GDScript",
+"path": "res://src/Commands/Item/ItemSellCommand.gd"
+}, {
+"base": "Object",
+"class": "MathHelper",
+"language": "GDScript",
+"path": "res://helpers/MathHelper.gd"
+}, {
+"base": "Object",
 "class": "NodeHelper",
 "language": "GDScript",
 "path": "res://helpers/NodeHelper.gd"
@@ -124,6 +194,11 @@ _global_script_classes=[ {
 "language": "GDScript",
 "path": "res://addons/gd-sheets/data_document.gd"
 }, {
+"base": "Object",
+"class": "Skill",
+"language": "GDScript",
+"path": "res://generics/Skill.gd"
+}, {
 "base": "SkillState",
 "class": "SkillContainer",
 "language": "GDScript",
@@ -139,6 +214,11 @@ _global_script_classes=[ {
 "language": "GDScript",
 "path": "res://src/Player/Skills/SkillContainer/States/SkillState.gd"
 }, {
+"base": "Object",
+"class": "SkillType",
+"language": "GDScript",
+"path": "res://generics/Enums/SkillType.gd"
+}, {
 "base": "StateMachine",
 "class": "SkillsStateMachine",
 "language": "GDScript",
@@ -149,10 +229,20 @@ _global_script_classes=[ {
 "language": "GDScript",
 "path": "res://src/Player/Stat/Stat.gd"
 }, {
-"base": "Node",
-"class": "StatBuff",
+"base": "Object",
+"class": "StatBuilder",
 "language": "GDScript",
-"path": "res://src/Buffs/StatBuff.gd"
+"path": "res://src/Player/Stat/StatBuilder.gd"
+}, {
+"base": "Node",
+"class": "StatModification",
+"language": "GDScript",
+"path": "res://src/Buffs/StatModification.gd"
+}, {
+"base": "Object",
+"class": "StatModificationValueType",
+"language": "GDScript",
+"path": "res://generics/Enums/StatModificationValueType.gd"
 }, {
 "base": "Node",
 "class": "State",
@@ -165,17 +255,25 @@ _global_script_classes=[ {
 "path": "res://generics/StateMachine/StateMachine.gd"
 }, {
 "base": "Object",
+"class": "StatsHelper",
+"language": "GDScript",
+"path": "res://helpers/StatsHelper.gd"
+}, {
+"base": "Object",
 "class": "Teams",
 "language": "GDScript",
 "path": "res://helpers/Teams.gd"
 }, {
-"base": "Node",
+"base": "Object",
 "class": "Uuid",
 "language": "GDScript",
 "path": "res://helpers/Uuid.gd"
 } ]
 _global_script_class_icons={
+"Buff": "",
 "BuffHandler": "",
+"BuffType": "",
+"CdType": "",
 "Cell": "",
 "CellData": "",
 "CellHeader": "",
@@ -183,12 +281,23 @@ _global_script_class_icons={
 "CellOrigo": "",
 "CellReference": "",
 "ChangeHealthCommand": "",
+"Character": "",
 "CommandHandler": "",
 "CommandHistory": "",
-"ExecuteSkillCommand": "",
+"DamageCommand": "",
+"ExecuteBuffDto": "",
+"ExecuteSkillDto": "",
 "ExecuteStatBuffCommand": "",
 "GDSUtil": "",
 "GDSheets": "",
+"HealCommand": "",
+"InventoryChangeCommand": "",
+"InventoryUndoCommand": "",
+"Item": "",
+"ItemBuyCommand": "",
+"ItemCommand": "",
+"ItemSellCommand": "",
+"MathHelper": "",
 "NodeHelper": "",
 "ObjectStates": "",
 "ObjectStatesHandler": "",
@@ -198,14 +307,19 @@ _global_script_class_icons={
 "SheetGridContainer": "",
 "SheetGridHandler": "",
 "SheetsDataDocument": "",
+"Skill": "",
 "SkillContainer": "",
 "SkillHandler": "",
 "SkillState": "",
+"SkillType": "",
 "SkillsStateMachine": "",
 "Stat": "",
-"StatBuff": "",
+"StatBuilder": "",
+"StatModification": "",
+"StatModificationValueType": "",
 "State": "",
 "StateMachine": "",
+"StatsHelper": "",
 "Teams": "",
 "Uuid": ""
 }
@@ -218,12 +332,13 @@ config/icon="res://icon.png"
 
 [autoload]
 
-Characters="*res://singletons/Characters.gd"
-Buffs="*res://singletons/Buffs.gd"
-Skills="*res://singletons/Skills.gd"
 Console="*res://singletons/Console.gd"
 Network="*res://singletons/Network.gd"
 GameState="*res://singletons/GameState.gd"
+Buffs="*res://singletons/Buffs.gd"
+Items="*res://singletons/Items.gd"
+Characters="*res://singletons/Characters.gd"
+Skills="*res://singletons/Skills.gd"
 
 [editor_plugins]
 

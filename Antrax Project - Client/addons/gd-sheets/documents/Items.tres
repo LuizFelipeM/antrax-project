@@ -1,0 +1,30 @@
+[gd_resource type="Resource" load_steps=2 format=2]
+
+[ext_resource path="res://addons/gd-sheets/data_document.gd" type="Script" id=1]
+
+[resource]
+script = ExtResource( 1 )
+data = [ [ "", "1", "2", "3", "4", "" ], [ "Name", "Blade of the Ruined King", "Blood Thirsty Sword", "Malmortious", "Sanguine Sword", "" ], [ "Image", "res://assets/2d/icons/items/borksword.png", "res://assets/2d/icons/items/btsword.png", "res://assets/2d/icons/items/malmortious.png", "res://assets/2d/icons/items/sanguinesword.png" ] ]
+hash_map = {
+"1": {
+"Image": "res://assets/2d/icons/items/borksword.png",
+"Name": "Blade of the Ruined King"
+},
+"2": {
+"Image": "res://assets/2d/icons/items/btsword.png",
+"Name": "Blood Thirsty Sword"
+},
+"3": {
+"Image": "res://assets/2d/icons/items/malmortious.png",
+"Name": "Malmortious"
+},
+"4": {
+"Image": "res://assets/2d/icons/items/sanguinesword.png",
+"Name": "Sanguine Sword"
+}
+}
+header_sizes = [ null, 191.0, 243.0 ]
+id_sizes = [ null, 69.0, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ]
+columns = 3
+rows = 21
+is_dirty = false

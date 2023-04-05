@@ -2,21 +2,28 @@ extends KinematicBody
 class_name Player
 
 
-onready var stats: = $Stats
 onready var skills: = $Skills
 onready var buffs: = $Buffs
 onready var movement: = $Movement
 onready var hold_point: = $Skin/HoldPoint
 onready var input_object_states: = ObjectStates.new(self)
+onready var inventory: = $Inventory
+onready var _stats: = $Stats
 
 var id: int
 var character: String
-# The output object states send for clients
+## The output object states send for clients
 var object_states: ObjectStates
+## The total stats sum for interface
+var stats: = {}
 
 
 func _ready() -> void:
+	_stats.connect("stat_value_changed", self, "_on_stat_value_changed")
+	inventory.connect("items_changed", self, "_on_items_changed")
+	buffs.connect("stat_buffs_changed", self, "_on_stat_buffs_changed")
 	_set_layer()
+	_claculate_stats()
 
 
 func _set_layer() -> void:
@@ -24,28 +31,54 @@ func _set_layer() -> void:
 	set_collision_layer_bit(team.collision_layer, true)
 
 
-func change_health(command: ChangeHealthCommand) -> void:
-	stats.change_health(command)
+func _claculate_stats() -> void:
+	for stat_name in _stats.stat_builder.created_stat_names:
+		_calculate_stat(stat_name)
 
 
-#func take_damage(value: int, skill_type: int) -> void:
-#	if value > 0:
-#		var health_calc: int = buffs.on_damage_received(value)
-#		stats.change_health(-health_calc, skill_type)
+func _calculate_stat(stat_name: String) -> void:
+	stats[stat_name] = _stats.get(stat_name).value
+	for item in inventory.items:
+		if not stat_name in item: continue
+		stats[stat_name] += item.get(stat_name)
+	for buff in buffs.stat_buffs:
+		if not stat_name == buff.stat: continue
+		stats[stat_name] = buff.get_calculated_value(stats[stat_name])
 
 
-func heal(value: int) -> void:
-	if value > 0:
-		var health_calc: int = buffs.on_damage_received(value)
-		stats.change_health(health_calc)
+func _on_stat_buffs_changed() -> void:
+	_claculate_stats()
 
 
-func change_energy(energy_value: int) -> void:
-	stats.change_energy(energy_value)
+func _on_items_changed() -> void:
+	_claculate_stats()
 
 
-func add_buff(buff: Node) -> void:
-	buffs.add_child(buff)
+func _on_stat_value_changed(_value: int, stat_name: String) -> void:
+	_calculate_stat(stat_name)
+
+
+func change_shield(value: int) -> void:
+	_stats.change_health(value)
+
+
+func change_health(value: int) -> void:
+	_stats.change_health(value)
+
+
+func change_energy(value: int) -> void:
+	_stats.change_energy(value)
+
+
+func change_gold(value: int) -> void:
+	_stats.change_gold(value)
+
+
+func calculate_damage(damage: int, pen: int, armor: int) -> int:
+	var effective_armor: = armor - pen
+	var damage_multiplier: = MathHelper.diminishing_return(float(effective_armor))
+	var effective_damage: = float(damage) * damage_multiplier
+	return int(round(effective_damage))
 
 
 func remove() -> void:
