@@ -2,7 +2,7 @@ extends Spatial
 
 
 func execute(command: ExecuteSkillCommand) -> void:
-	self.name = command.name
+	self.global_transform = command.global_transform
 	self.transform = command.transform
 
 

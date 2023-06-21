@@ -12,6 +12,7 @@ onready var _stats: = $Stats
 
 var id: int
 var character: String
+var team: int
 ## The output object states send for clients
 var object_states: ObjectStates
 ## The total stats sum for interface
@@ -27,8 +28,8 @@ func _ready() -> void:
 
 
 func _set_layer() -> void:
-	var team = Teams.PROPS.TEAM_1 if is_in_group(Teams.PROPS.TEAM_1.name) else Teams.PROPS.TEAM_2
-	set_collision_layer_bit(team.collision_layer, true)
+	var team_props = Teams.PROPS.TEAM_1 if team == 1 else Teams.PROPS.TEAM_2
+	set_collision_layer_bit(team_props.collision_layer, true)
 
 
 func _claculate_stats() -> void:
@@ -58,11 +59,15 @@ func _on_stat_value_changed(_value: int, stat_name: String) -> void:
 	_calculate_stat(stat_name)
 
 
-func change_shield(value: int) -> void:
-	_stats.change_health(value)
+func take_damage(value: int) -> void:
+	var damage: int = stats.shield - value
+	if stats.shield > 0:
+		stats.shield = clamp(damage, 0, 99999)
+	if damage < 0:
+		_stats.change_health(damage)
 
 
-func change_health(value: int) -> void:
+func heal(value: int) -> void:
 	_stats.change_health(value)
 
 

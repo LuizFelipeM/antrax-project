@@ -22,3 +22,5 @@ mesh = SubResource( 2 )
 
 [node name="CollisionShape" type="CollisionShape" parent="DefuseArea"]
 shape = SubResource( 3 )
+
+[connection signal="body_entered" from="DefuseArea" to="." method="_on_DefuseArea_body_entered"]

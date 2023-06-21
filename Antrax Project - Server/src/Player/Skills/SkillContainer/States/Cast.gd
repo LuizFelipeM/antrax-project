@@ -17,12 +17,10 @@ func enter(msg: = {}) -> void:
 
 
 func start_cast(msg: Dictionary) -> void:
-	var cast_time: float = (
-		_parent.skill.cast_time * 
-			(1 - MathHelper.increasing_return(player.stats.ba_speed))
-			if _parent.is_basic_attack() else
-			1
-	)
+	var cast_time: float = _parent.skill.cast_time
+	if _parent.is_basic_attack():
+		cast_time *= (1 - MathHelper.increasing_return(player.stats.ba_speed))
+	
 	cast_debuff = StatModification.new(
 		StatsHelper.NAMES.move_speed,
 		_get_slow_value(),
@@ -36,7 +34,8 @@ func start_cast(msg: Dictionary) -> void:
 
 
 func exit() -> void:
-	cast_debuff.remove()
+	if cast_debuff != null:
+		cast_debuff.remove()
 	rpc("cast_ended")
 	if cast_timer != null:
 		cast_timer.disconnect("timeout", self, "_on_CastTimer_timeout")

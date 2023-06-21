@@ -1,16 +1,27 @@
 extends Node
 
-
-onready var shield_value: float = Buffs.get_buff("Shield").Value
-
-
-func execute(target: Player) -> void:
-	pass
+var buff: Buff
+var stat_modifier: StatModification
 
 
-func execute_on_damage(value: float) -> float:
-	shield_value -= value
-	return -shield_value if shield_value < 0 else 0.0
+func execute(dto: ExecuteBuffDto) -> void:
+	buff = Buffs.get_buff(dto.buff_id)
+	stat_modifier = StatModification.new(
+		buff.stat,
+		buff.value,
+		buff.value_type,
+		buff.duration,
+		dto.target
+	)
+#	If needed
+#	get_tree().create_timer(buff.duration)\
+#		.connect("timeout", self, "_on_duration_timer_timeout")
+	remove()
+
+
+func _on_duration_timer_timeout() -> void:
+	stat_modifier.remove()
+	remove()
 
 
 func remove() -> void:

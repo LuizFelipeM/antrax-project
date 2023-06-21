@@ -8,10 +8,10 @@ const AFFECT_ALLY_LIST: = [ALLY, BOTH]
 
 const PROPS = {
 	## Attackers
-	TEAM_1 = { name = "team_1", collision_layer = 3 },
+	TEAM_1 = { name = "team_1", collision_layer = 3, hex_collision_layer = 0x3 },
 	
 	## Defenders
-	TEAM_2 = { name = "team_2", collision_layer = 4 }
+	TEAM_2 = { name = "team_2", collision_layer = 4, hex_collision_layer = 0x4 }
 }
 
 static func get_team(target: Node) -> Dictionary:

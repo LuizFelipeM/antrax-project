@@ -4,6 +4,7 @@ extends Control
 onready var team_1_rounds: = $"%Team1Rounds"
 onready var team_2_rounds: = $"%Team2Rounds"
 onready var timer_label: = $"%TimerLabel"
+onready var player_id_label: = $"%PlayerId"
 onready var timer: = $"%TimerLabel/Timer"
 
 
@@ -18,6 +19,9 @@ func _process(delta: float) -> void:
 	
 	if GameState.rounds_won[2] != int(team_2_rounds.text):
 		team_2_rounds.text = str(GameState.rounds_won[2])
+	
+	if Network.own_player_id != int(player_id_label.text):
+		player_id_label.text = str(Network.own_player_id)
 	
 	if not timer.is_stopped():
 		timer_label.text = time_to_minutes_and_secs(timer.time_left)

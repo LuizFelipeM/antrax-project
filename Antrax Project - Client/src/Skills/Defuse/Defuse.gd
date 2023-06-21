@@ -2,8 +2,8 @@ extends Spatial
 
 
 func execute(command: ExecuteSkillCommand) -> void:
-	self.name = command.name
 	self.transform = command.transform
+	pass
 
 
 sync func remove() -> void:

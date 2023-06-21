@@ -8,4 +8,4 @@ func _init(value: int).(value) -> void:
 
 func execute(target: Player) -> void:
 	if not .can_execute(): return
-	target.change_health(value)
+	target.heal(value)

@@ -1,18 +1,18 @@
 extends Spatial
 
 
-const DURATION: = 45.0
-
 var caster: Player
 
 
 func _ready() -> void:
-	GameState.connect("round_ended", self, "_on_round_ended")
 	set_as_toplevel(true)
+	GameState.connect("round_ended", self, "_on_round_ended")
 
 
 func execute(dto: ExecuteSkillDto) -> void:
 	name = dto.skill_name
+	transform = Transform()
+	global_transform = dto.caster.global_transform
 	caster = dto.caster
 	caster.skills.state_machine.deploy_defuse.can_cast = false
 	caster.hold_point.get_node("Bomb").remove()
@@ -28,12 +28,12 @@ func _on_round_ended() -> void:
 
 
 func _on_DefuseArea_body_entered(body: Node) -> void:
-	if body is Player and Teams.get_team(caster).name != Teams.get_team(body).name:
+	if body is Player and Teams.are_enemies(caster, body):
 		toggle_skill(body)
 
 
 func _on_DefuseArea_body_exited(body: Node) -> void:
-	if body is Player and Teams.get_team(caster).name != Teams.get_team(body).name:
+	if body is Player and Teams.are_enemies(caster, body):
 		toggle_skill(body)
 
 

@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=2]
+
+[ext_resource path="res://src/Skills/Jump/Jump.gd" type="Script" id=1]
+
+[node name="Jump" type="Spatial"]
+script = ExtResource( 1 )
+height = 100.0
+time_to_peak = 0.5
+time_to_descent = 0.5

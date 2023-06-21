@@ -4,10 +4,10 @@
 
 [resource]
 script = ExtResource( 1 )
-data = [ [ "", "Deploy", "Defuse", "Bullet", "Punch", "Explosion" ], [ "Path", "res://src/Skills/Deploy/Deploy.tscn", "res://src/Skills/Defuse/Defuse.tscn", "res://src/Skills/Bullet/Bullet.tscn", "res://src/Skills/Punch/Punch.tscn" ], [ "Indicator", "", "", "res://src/Indicators/Arrow.tscn", "" ] ]
+data = [ [ "", "Deploy", "Defuse", "Bullet", "Punch", "Explosion" ], [ "Path", "res://src/Skills/Deploy/Deploy.tscn", "res://src/Skills/Defuse/Defuse.tscn", "res://src/Skills/Bullet/Bullet.tscn", "res://src/Skills/Punch/Punch.tscn", "res://src/Skills/Explosion/Explosion.tscn" ], [ "Indicator", "", "", "", "" ] ]
 hash_map = {
 "Bullet": {
-"Indicator": "res://src/Indicators/Arrow.tscn",
+"Indicator": "",
 "Path": "res://src/Skills/Bullet/Bullet.tscn"
 },
 "Defuse": {
@@ -19,13 +19,14 @@ hash_map = {
 "Path": "res://src/Skills/Deploy/Deploy.tscn"
 },
 "Explosion": {
+"Path": "res://src/Skills/Explosion/Explosion.tscn"
 },
 "Punch": {
 "Indicator": "",
 "Path": "res://src/Skills/Punch/Punch.tscn"
 }
 }
-header_sizes = [ 83.0, 242.0, 245.0 ]
+header_sizes = [ 83.0, 308.0, 245.0 ]
 id_sizes = [ null, 64.0, 30.0, 26.0, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ]
 columns = 3
 rows = 23

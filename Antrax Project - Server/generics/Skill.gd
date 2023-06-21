@@ -36,10 +36,13 @@ func _init(id: String, skill_dictionary: Dictionary) -> void:
 	self.cd = skill_dictionary.CD
 	self.cancel_cd = skill_dictionary.CancelCD
 	self.energy_cost_cd = skill_dictionary.EnergyCostCD
-	self.buff = Buffs.get_buff(str(skill_dictionary.Buff)) if not str(skill_dictionary.Buff).empty() else null
-	if not str(skill_dictionary.TypeCD).empty():
+	
+	self.buff = null
+	if skill_dictionary.has("Buff") and not str(skill_dictionary.Buff).empty():
+		self.buff = Buffs.get_buff(str(skill_dictionary.Buff))
+	if skill_dictionary.has("TypeCD") and not str(skill_dictionary.TypeCD).empty():
 		self.type_cd = CdType[skill_dictionary.TypeCD]
-	if not str(skill_dictionary.EnergyTypeCD).empty():
+	if skill_dictionary.has("EnergyTypeCD") and not str(skill_dictionary.EnergyTypeCD).empty():
 		self.energy_type_cd = CdType[skill_dictionary.EnergyTypeCD]
 
 
@@ -93,11 +96,7 @@ func heal(caster: Player, target: Player) -> bool:
 	return true
 
 
-func buff(caster: Player, target: Player, mouse_coordinates: Vector3) -> bool:
+func buff(caster: Player, target: Player) -> bool:
 	if players_are_valids(caster, target) or not can_buff(caster, target):
 		return false
-	return buff.execute(caster, target, mouse_coordinates)
-#
-#	if can_gain_energy and not _already_gain_energy:
-#		_caster.change_energy(_skill.energy_gain)
-#		_already_gain_energy = true
+	return buff.execute(caster, target)

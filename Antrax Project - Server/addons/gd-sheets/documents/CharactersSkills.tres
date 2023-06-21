@@ -4,7 +4,7 @@
 
 [resource]
 script = ExtResource( 1 )
-data = [ [ "", "Tank", "Ranged", "Assassin", "Support", "Fighter" ], [ "AutoAttack", "", "Bullet" ], [ "Skill1", "", "Punch" ], [ "Skill2", "", "Punch" ], [ "Skill3", "", "Bullet" ], [ "Skill4", "", "Shield" ], [ "Skill5", "", "Bullet" ] ]
+data = [ [ "", "Tank", "Ranged", "Assassin", "Support", "Fighter" ], [ "AutoAttack", "", "Bullet" ], [ "Skill1", "", "Punch" ], [ "Skill2", "", "Shield" ], [ "Skill3", "", "Explosion" ], [ "Skill4", "", "Dash" ], [ "Skill5", "", "Jump" ] ]
 hash_map = {
 "Assassin": {
 },
@@ -13,14 +13,20 @@ hash_map = {
 "Ranged": {
 "AutoAttack": "Bullet",
 "Skill1": "Punch",
-"Skill2": "Punch",
-"Skill3": "Bullet",
-"Skill4": "Bullet",
-"Skill5": "Bullet"
+"Skill2": "Shield",
+"Skill3": "Explosion",
+"Skill4": "Dash",
+"Skill5": "Jump"
 },
 "Support": {
 },
 "Tank": {
+"AutoAttack": "",
+"Skill1": "",
+"Skill2": "",
+"Skill3": "",
+"Skill4": "",
+"Skill5": ""
 }
 }
 header_sizes = [ null, null, null, null, null, null, null ]

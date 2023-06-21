@@ -15,9 +15,10 @@ team_1_spawn_path = NodePath("../Map/Team1Spawn/SpawnPoint")
 team_2_spawn_path = NodePath("../Map/Team2Spawn/SpawnPoint")
 
 [node name="Bomb" parent="." instance=ExtResource( 1 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 23, 2, 0 )
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 23 )
 
 [node name="Map" parent="." instance=ExtResource( 2 )]
+transform = Transform( -4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 0, 0, 0 )
 
 [node name="Store" parent="." instance=ExtResource( 5 )]
 players_path = NodePath("../Players")

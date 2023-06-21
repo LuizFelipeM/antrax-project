@@ -4,7 +4,7 @@
 
 [resource]
 script = ExtResource( 1 )
-data = [ [ "", "1", "2", "3", "4" ], [ "Name", "Burn", "Shield", "Armor reduction", "Slow" ], [ "Team", "ENEMY", "ALLY", "ENEMY", "ENEMY" ], [ "Stat", "", "shield", "armor", "move_speed" ], [ "Value", "2", "10", "-20", "0.3" ], [ "ValueType", "ABSOLUTE", "ABSOLUTE", "ABSOLUTE", "PERCENTAGE" ], [ "Duration", "5", "10", "5", "5" ], [ "Type", "P_SECOND", "INSTANTLY", "INSTANTLY", "INSTANTLY" ] ]
+data = [ [ "", "1", "2", "3", "4", "5", "6", "7", "8" ], [ "Name", "Burn", "Shield", "Armor reduction", "Slow", "Snipe", "Stealth", "DisablingShot", "BlastVault" ], [ "Team", "ENEMY", "ALLY", "ENEMY", "ENEMY", "ENEMY", "ALLY", "ENEMY", "ENEMY" ], [ "Stat", "", "shield", "armor", "move_speed", "", "move_speed", "move_speed" ], [ "Value", "2", "10", "-20", "0.3", "", "0.3", "-0.15" ], [ "ValueType", "ABSOLUTE", "ABSOLUTE", "ABSOLUTE", "PERCENTAGE", "", "PERCENTAGE", "PERCENTAGE" ], [ "Duration", "5", "10", "5", "5", "0.5", "1.5", "1.5", "0.25" ], [ "Type", "P_SECOND", "INSTANTLY", "INSTANTLY", "INSTANTLY", "INSTANTLY", "INSTANTLY", "INSTANTLY", "INSTANTLY" ] ]
 hash_map = {
 "1": {
 "Duration": 5.0,
@@ -41,10 +41,43 @@ hash_map = {
 "Type": "INSTANTLY",
 "Value": 0.3,
 "ValueType": "PERCENTAGE"
+},
+"5": {
+"Duration": 0.5,
+"Name": "Snipe",
+"Stat": "",
+"Team": "ENEMY",
+"Type": "INSTANTLY",
+"Value": "",
+"ValueType": ""
+},
+"6": {
+"Duration": 1.5,
+"Name": "Stealth",
+"Stat": "move_speed",
+"Team": "ALLY",
+"Type": "INSTANTLY",
+"Value": 0.3,
+"ValueType": "PERCENTAGE"
+},
+"7": {
+"Duration": 1.5,
+"Name": "DisablingShot",
+"Stat": "move_speed",
+"Team": "ENEMY",
+"Type": "INSTANTLY",
+"Value": -0.15,
+"ValueType": "PERCENTAGE"
+},
+"8": {
+"Duration": 0.25,
+"Name": "BlastVault",
+"Team": "ENEMY",
+"Type": "INSTANTLY"
 }
 }
 header_sizes = [ null, 130.0, null, 128.0, null, 115.0, null, 124.0 ]
-id_sizes = [ null, 79.0, null, 30.0, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ]
+id_sizes = [ null, 79.0, null, 30.0, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ]
 columns = 8
-rows = 21
+rows = 22
 is_dirty = false

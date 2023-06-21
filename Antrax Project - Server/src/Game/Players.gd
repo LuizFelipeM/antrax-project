@@ -35,15 +35,15 @@ func _on_match_started() -> void:
 	for id in GameState.players.keys():
 		var player_data: Dictionary = GameState.players[id]
 		var player: Player = PLAYER.instance()
-		var team: int = player_data.team
 		
 		player.name = str(id)
+		player.team = player_data.team
 		player.id = id
 		player.character = player_data.character
 		player.object_states = objects_states_handler.generate(player)
+		player.add_to_group(str("team_", player_data.team))
 		add_child(player)
-		player.add_to_group(str("team_", team))
-		player.skills.state_machine.player_skills.DeployDefuse = "Deploy" if team == 1 else "Defuse"
+		player.skills.state_machine.player_skills.DeployDefuse = "Deploy" if player_data.team == 1 else "Defuse"
 		player.skills.state_machine.deploy_defuse.set_skill_and_attributes(false)
 		set_player_team_position(player)
 		players_initial_transform[id] = player.global_transform

@@ -18,5 +18,11 @@ func enter(msg: = {}) -> void:
 remote func transforms_callback(transform: Transform, global_transform: Transform, mouse_coordinates: Vector3) -> void:
 	var dto: = ExecuteSkillDto.new(transform, global_transform, mouse_coordinates)
 	var skill_name: = _skill_handler.execute(dto)
-	rpc("cast_skill", _parent.skill.id, skill_name, transform)
+	rpc(
+		"cast_skill",
+		_parent.skill.id,
+		skill_name,
+		_skill_handler.skill_scene.global_transform,
+		_skill_handler.skill_scene.transform
+	)
 	state_machine.transition_to("Idle")

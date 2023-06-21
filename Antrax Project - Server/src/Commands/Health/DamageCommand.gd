@@ -32,7 +32,7 @@ func get_pen() -> int:
 
 
 func get_value() -> int:
-	return self.ba_damage if is_basic_attack() else self.skill_damage
+	return value + (self.ba_damage if is_basic_attack() else self.skill_damage)
 
 
 func get_armor(target: Player) -> int:
@@ -48,11 +48,4 @@ func execute(target: Player) -> void:
 		get_armor(target)
 	)
 	
-	if damage > 0:
-		var shield: int = target.stats.shield
-		if shield > 0:
-			var shield_delta_damage: = shield - damage
-			target.change_shield(-damage)
-			target.change_health(shield_delta_damage if shield_delta_damage < 0 else 0)
-		else:
-			target.change_health(-damage)
+	target.take_damage(damage)

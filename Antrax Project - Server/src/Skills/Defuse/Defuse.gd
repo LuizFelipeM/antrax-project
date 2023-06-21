@@ -2,7 +2,6 @@ extends Spatial
 
 
 const BOMB: = preload("res://src/Bombs/WorldBomb/Bomb.tscn")
-const DURATION: = 0
 
 var caster: Player
 

@@ -4,10 +4,10 @@ class_name ExecuteBuffDto
 
 var buff_id: String
 var caster: Player
-var mouse_coordinates: Vector3
+var target: Player
 
 
-func _init(buff_id: String, caster: Player, mouse_coordinates: Vector3) -> void:
+func _init(buff_id: String, caster: Player, target: Player) -> void:
 	self.buff_id = buff_id
 	self.caster = caster
-	self.mouse_coordinates = mouse_coordinates
+	self.target = target

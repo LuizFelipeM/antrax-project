@@ -6,8 +6,10 @@ func _ready() -> void:
 
 
 func execute(command: ExecuteSkillCommand) -> void:
-	self.name = command.name
+#	self.global_transform.basis.z  = -command.player.global_transform.basis.z
+	self.global_transform = command.global_transform
 	self.transform = command.transform
+	pass
 
 
 func update(origin: Vector3) -> void:

@@ -18,7 +18,7 @@ shape = SubResource( 2 )
 
 [node name="PickUpRange" type="Area" parent="."]
 collision_layer = 0
-collision_mask = 16
+collision_mask = 8
 monitorable = false
 
 [node name="CollisionShape" type="CollisionShape" parent="PickUpRange"]

@@ -14,14 +14,14 @@ func execute(dto: ExecuteBuffDto) -> void:
 		buff.value,
 		buff.value_type,
 		buff.duration,
-		target
+		dto.target
 	)
 	
 	get_tree().create_timer(buff.duration)\
 		.connect("timeout", self, "_on_duration_timer_timeout")
 
 
-func _on_duration_timer_timeout(is_to_remove: bool) -> void:
+func _on_duration_timer_timeout() -> void:
 	stat_modifier.remove()
 	remove()
 

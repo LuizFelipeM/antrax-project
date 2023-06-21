@@ -4,8 +4,25 @@
 
 [resource]
 script = ExtResource( 1 )
-data = [ [ "", "Deploy", "Defuse", "Bullet", "Punch", "Shield", "Explosion" ], [ "Name", "Deploy", "Defuse", "Bullet", "Punch", "Shield", "Explosion" ], [ "Team", "BOTH", "BOTH", "ENEMY", "ENEMY", "ALLY", "ENEMY" ], [ "Duration", "45", "0", "0.75", "0.13", "5", "0.2" ], [ "Charges", "1", "1", "6", "1", "2", "1" ], [ "EnergyGain", "0", "0", "3", "3", "5", "0" ], [ "EnergyCost", "0", "0", "0", "0", "0", "5" ], [ "Damage", "0", "0", "5", "10", "0", "18" ], [ "Heal", "0", "0", "0", "0", "0", "0" ], [ "Buff", "", "", "", "4", "2", "1" ], [ "CastTime", "3.2", "10", "0.1", "0.12", "0.1", "1" ], [ "CastSlow", "1", "1", "0", "0", "0.3", "0.5" ], [ "CancelCD", "3", "3", "0.1", "0.12", "0.1", "1.5" ], [ "CD", "0", "0", "1.3", "0.15", "10", "12" ], [ "TypeCD", "ALL", "ALL", "ALL", "ALL", "SINGLE", "ALL" ], [ "EnergyCostCD", "0", "0", "0", "0", "10", "15" ], [ "EnergyTypeCD", "", "", "", "", "SINGLE", "ALL" ] ]
+data = [ [ "", "Deploy", "Defuse", "Bullet", "Punch", "Shield", "Explosion", "Dash", "Jump", "RevolverShot", "Snipe", "Stealth", "DisablingShot", "BlastVault", "ExplosiveShells" ], [ "Name", "Deploy", "Defuse", "Bullet", "Punch", "Shield", "Explosion", "Dash", "Jump", "Revolver Shot", "Snipe", "Stealth", "Disabling Shot", "Blast Vault", "Explosive Shells" ], [ "Team", "BOTH", "BOTH", "ENEMY", "ENEMY", "ALLY", "ENEMY", "ALLY", "ALLY", "ENEMY", "ENEMY", "ALLY", "ENEMY", "ENEMY", "ENEMY" ], [ "Duration", "45", "0", "0.75", "0.13", "5", "0.5", "0.2", "0.8", "0.5", "0.8", "2.4", "0.8", "0.8", "0.8" ], [ "Charges", "1", "1", "6", "1", "2", "1", "2", "2", "4", "1", "1", "1", "1", "4" ], [ "EnergyGain", "0", "0", "3", "3", "5", "5", "0", "0", "3", "14", "0", "7", "5", "0" ], [ "EnergyCost", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "25" ], [ "Damage", "0", "0", "5", "10", "0", "18", "0", "0", "6", "38", "0", "0", "8", "50" ], [ "Heal", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0" ], [ "Buff", "", "", "", "4", "2", "1", "", "", "", "5", "6", "7", "8", "" ], [ "CastTime", "3.2", "10", "0.1", "0.12", "0.1", "1", "0.1", "0.1", "0.07", "1.6", "0.1", "0.2", "0.2", "0.6" ], [ "CastSlow", "1", "1", "0", "0", "0.3", "0.5", "0", "1", "0.75", "1", "0", "1", "1", "1" ], [ "CancelCD", "3", "3", "0.1", "0.12", "0.1", "1.5", "0.2", "0.2", "0", "1", "1", "1", "1", "1" ], [ "CD", "0", "0", "1.3", "0.15", "10", "10", "4", "1", "1", "6", "8", "8", "8", "20" ], [ "TypeCD", "ALL", "ALL", "ALL", "ALL", "SINGLE", "ALL", "SINGLE", "SINGLE", "ALL", "ALL", "ALL", "ALL", "ALL", "SINGLE" ], [ "EnergyCostCD", "0", "0", "0", "0", "10", "15", "0", "0", "0", "0", "0", "0", "0", "0" ], [ "EnergyTypeCD", "", "", "", "", "SINGLE", "ALL" ] ]
 hash_map = {
+"BlastVault": {
+"Buff": 8.0,
+"CD": 8.0,
+"CancelCD": 1.0,
+"CastSlow": 1.0,
+"CastTime": 0.2,
+"Charges": 1.0,
+"Damage": 8.0,
+"Duration": 0.8,
+"EnergyCost": 0.0,
+"EnergyCostCD": 0.0,
+"EnergyGain": 5.0,
+"Heal": 0.0,
+"Name": "Blast Vault",
+"Team": "ENEMY",
+"TypeCD": "ALL"
+},
 "Bullet": {
 "Buff": "",
 "CD": 1.3,
@@ -23,6 +40,23 @@ hash_map = {
 "Name": "Bullet",
 "Team": "ENEMY",
 "TypeCD": "ALL"
+},
+"Dash": {
+"Buff": "",
+"CD": 4.0,
+"CancelCD": 0.2,
+"CastSlow": 0.0,
+"CastTime": 0.1,
+"Charges": 2.0,
+"Damage": 0.0,
+"Duration": 0.2,
+"EnergyCost": 0.0,
+"EnergyCostCD": 0.0,
+"EnergyGain": 0.0,
+"Heal": 0.0,
+"Name": "Dash",
+"Team": "ALLY",
+"TypeCD": "SINGLE"
 },
 "Defuse": {
 "Buff": "",
@@ -60,23 +94,74 @@ hash_map = {
 "Team": "BOTH",
 "TypeCD": "ALL"
 },
+"DisablingShot": {
+"Buff": 7.0,
+"CD": 8.0,
+"CancelCD": 1.0,
+"CastSlow": 1.0,
+"CastTime": 0.2,
+"Charges": 1.0,
+"Damage": 0.0,
+"Duration": 0.8,
+"EnergyCost": 0.0,
+"EnergyCostCD": 0.0,
+"EnergyGain": 7.0,
+"Heal": 0.0,
+"Name": "Disabling Shot",
+"Team": "ENEMY",
+"TypeCD": "ALL"
+},
 "Explosion": {
 "Buff": 1.0,
-"CD": 12.0,
+"CD": 10.0,
 "CancelCD": 1.5,
 "CastSlow": 0.5,
 "CastTime": 1.0,
 "Charges": 1.0,
 "Damage": 18.0,
-"Duration": 0.2,
-"EnergyCost": 5.0,
+"Duration": 0.5,
+"EnergyCost": 0.0,
 "EnergyCostCD": 15.0,
-"EnergyGain": 0.0,
+"EnergyGain": 5.0,
 "EnergyTypeCD": "ALL",
 "Heal": 0.0,
 "Name": "Explosion",
 "Team": "ENEMY",
 "TypeCD": "ALL"
+},
+"ExplosiveShells": {
+"Buff": "",
+"CD": 20.0,
+"CancelCD": 1.0,
+"CastSlow": 1.0,
+"CastTime": 0.6,
+"Charges": 4.0,
+"Damage": 50.0,
+"Duration": 0.8,
+"EnergyCost": 25.0,
+"EnergyCostCD": 0.0,
+"EnergyGain": 0.0,
+"Heal": 0.0,
+"Name": "Explosive Shells",
+"Team": "ENEMY",
+"TypeCD": "SINGLE"
+},
+"Jump": {
+"Buff": "",
+"CD": 1.0,
+"CancelCD": 0.2,
+"CastSlow": 1.0,
+"CastTime": 0.1,
+"Charges": 2.0,
+"Damage": 0.0,
+"Duration": 0.8,
+"EnergyCost": 0.0,
+"EnergyCostCD": 0.0,
+"EnergyGain": 0.0,
+"Heal": 0.0,
+"Name": "Jump",
+"Team": "ALLY",
+"TypeCD": "SINGLE"
 },
 "Punch": {
 "Buff": 4.0,
@@ -93,6 +178,23 @@ hash_map = {
 "EnergyTypeCD": "",
 "Heal": 0.0,
 "Name": "Punch",
+"Team": "ENEMY",
+"TypeCD": "ALL"
+},
+"RevolverShot": {
+"Buff": "",
+"CD": 1.0,
+"CancelCD": 0.0,
+"CastSlow": 0.75,
+"CastTime": 0.07,
+"Charges": 4.0,
+"Damage": 6.0,
+"Duration": 0.5,
+"EnergyCost": 0.0,
+"EnergyCostCD": 0.0,
+"EnergyGain": 3.0,
+"Heal": 0.0,
+"Name": "Revolver Shot",
 "Team": "ENEMY",
 "TypeCD": "ALL"
 },
@@ -113,6 +215,40 @@ hash_map = {
 "Name": "Shield",
 "Team": "ALLY",
 "TypeCD": "SINGLE"
+},
+"Snipe": {
+"Buff": 5.0,
+"CD": 6.0,
+"CancelCD": 1.0,
+"CastSlow": 1.0,
+"CastTime": 1.6,
+"Charges": 1.0,
+"Damage": 38.0,
+"Duration": 0.8,
+"EnergyCost": 0.0,
+"EnergyCostCD": 0.0,
+"EnergyGain": 14.0,
+"Heal": 0.0,
+"Name": "Snipe",
+"Team": "ENEMY",
+"TypeCD": "ALL"
+},
+"Stealth": {
+"Buff": 6.0,
+"CD": 8.0,
+"CancelCD": 1.0,
+"CastSlow": 0.0,
+"CastTime": 0.1,
+"Charges": 1.0,
+"Damage": 0.0,
+"Duration": 2.4,
+"EnergyCost": 0.0,
+"EnergyCostCD": 0.0,
+"EnergyGain": 0.0,
+"Heal": 0.0,
+"Name": "Stealth",
+"Team": "ALLY",
+"TypeCD": "ALL"
 }
 }
 header_sizes = [ 113.0, 110.0, null, null, null, 93.0, 94.0, null, null, 86.0, null, null, 116.0, null, null, 124.0, 127.0 ]
