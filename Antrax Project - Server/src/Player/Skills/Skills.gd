@@ -17,6 +17,8 @@ func _physics_process(delta: float) -> void:
 
 
 remote func cast(action: String) -> void:
+	if player.is_stuned or player.is_silenced: return
+	
 	if action == "Throw":
 		var bomb: RigidBody = player.hold_point.get_node_or_null("Bomb")
 		if bomb != null:

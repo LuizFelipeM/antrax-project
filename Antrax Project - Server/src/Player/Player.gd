@@ -13,6 +13,8 @@ onready var _stats: = $Stats
 var id: int
 var character: String
 var team: int
+var is_stuned: = false
+var is_silenced: = false
 ## The output object states send for clients
 var object_states: ObjectStates
 ## The total stats sum for interface
@@ -84,6 +86,11 @@ func calculate_damage(damage: int, pen: int, armor: int) -> int:
 	var damage_multiplier: = MathHelper.diminishing_return(float(effective_armor))
 	var effective_damage: = float(damage) * damage_multiplier
 	return int(round(effective_damage))
+
+
+func toggle_visibility() -> void:
+	visible = not visible
+	rpc("toggle_visibility", visible)
 
 
 func remove() -> void:

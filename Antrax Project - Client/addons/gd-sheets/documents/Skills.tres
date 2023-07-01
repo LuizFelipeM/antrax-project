@@ -4,7 +4,7 @@
 
 [resource]
 script = ExtResource( 1 )
-data = [ [ "", "Deploy", "Defuse", "Bullet", "Punch", "Explosion" ], [ "Path", "res://src/Skills/Deploy/Deploy.tscn", "res://src/Skills/Defuse/Defuse.tscn", "res://src/Skills/Bullet/Bullet.tscn", "res://src/Skills/Punch/Punch.tscn", "res://src/Skills/Explosion/Explosion.tscn" ], [ "Indicator", "", "", "", "" ] ]
+data = [ [ "", "Deploy", "Defuse", "Bullet", "Punch", "Explosion", "RevolverShot", "Snipe", "DisablingShot", "ExplosiveShells" ], [ "Path", "res://src/Skills/Deploy/Deploy.tscn", "res://src/Skills/Defuse/Defuse.tscn", "res://src/Skills/Bullet/Bullet.tscn", "res://src/Skills/Punch/Punch.tscn", "res://src/Skills/Explosion/Explosion.tscn", "res://src/Skills/RevolverShot/RevolverShot.tscn", "res://src/Skills/Snipe/Snipe.tscn", "res://src/Skills/DisablingShot/DisablingShot.tscn", "res://src/Skills/ExplosiveShells/ExplosiveShells.tscn" ], [ "Indicator", "", "", "", "" ] ]
 hash_map = {
 "Bullet": {
 "Indicator": "",
@@ -18,16 +18,28 @@ hash_map = {
 "Indicator": "",
 "Path": "res://src/Skills/Deploy/Deploy.tscn"
 },
+"DisablingShot": {
+"Path": "res://src/Skills/DisablingShot/DisablingShot.tscn"
+},
 "Explosion": {
 "Path": "res://src/Skills/Explosion/Explosion.tscn"
+},
+"ExplosiveShells": {
+"Path": "res://src/Skills/ExplosiveShells/ExplosiveShells.tscn"
 },
 "Punch": {
 "Indicator": "",
 "Path": "res://src/Skills/Punch/Punch.tscn"
+},
+"RevolverShot": {
+"Path": "res://src/Skills/RevolverShot/RevolverShot.tscn"
+},
+"Snipe": {
+"Path": "res://src/Skills/Snipe/Snipe.tscn"
 }
 }
-header_sizes = [ 83.0, 308.0, 245.0 ]
-id_sizes = [ null, 64.0, 30.0, 26.0, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ]
+header_sizes = [ 115.0, 378.0, 245.0 ]
+id_sizes = [ null, 64.0, 30.0, 26.0, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ]
 columns = 3
-rows = 23
+rows = 21
 is_dirty = false

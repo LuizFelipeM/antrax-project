@@ -16,12 +16,13 @@ func _physics_process(delta: float) -> void:
 	if _forced_movement != null and not _forced_movement.is_valid():
 		set_forced_movement(null)
 	
-	if _forced_movement != null:
-		velocity = player.move_and_slide(_forced_movement.call_func(delta), Vector3.UP)
-	else:
-		if player.input_object_states.states.has("M"):
-			velocity = calculate_velocity(delta, velocity, player.input_object_states.states.M)
-			velocity = player.move_and_slide(velocity, Vector3.UP)
+	if not player.is_stuned:
+		if _forced_movement != null:
+			velocity = player.move_and_slide(_forced_movement.call_func(delta), Vector3.UP)
+		else:
+			if player.input_object_states.states.has("M"):
+				velocity = calculate_velocity(delta, velocity, player.input_object_states.states.M)
+				velocity = player.move_and_slide(velocity, Vector3.UP)
 	
 	if player.input_object_states.states.has("R"):
 		player.global_transform.basis = Basis(player.input_object_states.states.R)
