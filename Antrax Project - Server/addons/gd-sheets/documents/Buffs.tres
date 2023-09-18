@@ -15,6 +15,18 @@ hash_map = {
 "Value": 2.0,
 "ValueType": "ABSOLUTE"
 },
+"10": {
+"Duration": 1.0,
+"Name": "Berserk",
+"Team": "ALLY",
+"Type": "INSTANTLY"
+},
+"11": {
+"Duration": 0.4,
+"Name": "Rush",
+"Team": "ENEMY",
+"Type": "INSTANTLY"
+},
 "2": {
 "Duration": 10.0,
 "Name": "Shield",
@@ -72,12 +84,24 @@ hash_map = {
 "8": {
 "Duration": 0.25,
 "Name": "BlastVault",
+"Stat": "",
 "Team": "ENEMY",
-"Type": "INSTANTLY"
+"Type": "INSTANTLY",
+"Value": "",
+"ValueType": ""
+},
+"9": {
+"Duration": 0.4,
+"Name": "CrushingBlow",
+"Stat": "armor",
+"Team": "ENEMY",
+"Type": "INSTANTLY",
+"Value": 0.2,
+"ValueType": "PERCENTAGE"
 }
 }
 header_sizes = [ null, 130.0, null, 128.0, null, 115.0, null, 124.0 ]
 id_sizes = [ null, 79.0, null, 30.0, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ]
 columns = 8
 rows = 22
-is_dirty = true
+is_dirty = false

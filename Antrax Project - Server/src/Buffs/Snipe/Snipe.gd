@@ -9,7 +9,7 @@ var buff: Buff
 
 func execute(dto: ExecuteBuffDto) -> void:
 	buff = Buffs.get_buff(dto.buff_id)
-	target = dto.target	
+	target = dto.target
 	target.is_stuned = true
 	get_tree().create_timer(buff.duration)\
 		.connect("timeout", self, "_on_duration_timer_timeout")
